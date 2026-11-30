@@ -609,6 +609,58 @@ section:has(> h2 .n){padding-top:12px}
   if('mediaSession' in navigator){try{navigator.mediaSession.metadata=new MediaMetadata({title:'Cyber Brief, 23 Nov 2026',artist:'Daily threat intelligence'});}catch(e){}}
 })();
 </script>
+<style>
+.cb-col > h2{margin-bottom:0}
+.cb-col > h2 .cb-tog{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;width:100%;cursor:pointer;font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+.cb-col > h2 .cb-tog:focus-visible{outline:2px solid var(--warm);outline-offset:3px;border-radius:6px}
+.cb-col > h2 .cb-tog::after{content:"";margin-left:auto;flex:none;width:9px;height:9px;border-right:2.5px solid var(--muted);border-bottom:2.5px solid var(--muted);transform:rotate(45deg);transition:transform .18s}
+.cb-col.cb-open > h2 .cb-tog::after{transform:rotate(-135deg)}
+.cb-col > h2 .cb-hint{font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.cb-col.cb-open > h2 .cb-hint{display:none}
+.cb-col > .cb-body{margin-top:10px}
+.cb-col:not(.cb-open) > .cb-body{display:none}
+</style>
+<script>
+/* Glossary, Sources, the incident/story index, the full glossary and the archive start collapsed.
+   Tap the heading to open; links that point inside a closed section open it automatically. */
+(function(){
+  function wanted(s){
+    if(s.hidden||s.classList.contains('cb-col'))return false;
+    if(['incidents','glossary','archive'].indexOf(s.id)>=0||s.classList.contains('sources'))return true;
+    var h=s.querySelector(':scope > h2');return !!h&&h.textContent.trim()==='Glossary';
+  }
+  function setOpen(s,o){s.classList.toggle('cb-open',o);var b=s.querySelector(':scope > h2 .cb-tog');if(b)b.setAttribute('aria-expanded',o?'true':'false');}
+  function prep(s){
+    var h=s.querySelector(':scope > h2');if(!h)return;
+    s.classList.add('cb-col');
+    var body=document.createElement('div');body.className='cb-body';
+    while(h.nextSibling)body.appendChild(h.nextSibling);
+    s.appendChild(body);
+    var b=document.createElement('button');b.type='button';b.className='cb-tog';b.setAttribute('aria-expanded','false');
+    while(h.firstChild)b.appendChild(h.firstChild);
+    var hint=document.createElement('span');hint.className='cb-hint';hint.textContent='Tap to open';b.appendChild(hint);
+    h.appendChild(b);
+    b.addEventListener('click',function(){setOpen(s,!s.classList.contains('cb-open'));});
+  }
+  function scan(){[].forEach.call(document.querySelectorAll('section'),function(s){if(wanted(s))prep(s);});}
+  function reveal(){
+    var h=decodeURIComponent((location.hash||'').slice(1));if(!h)return;
+    var ids=[h,h.replace(/^d-\d{4}-\d{2}-\d{2}-?/,'')];
+    for(var i=0;i<ids.length;i++){
+      if(!ids[i])continue;var el=document.getElementById(ids[i]);if(!el)continue;
+      var s=el.classList.contains('cb-col')?el:el.closest('.cb-col');
+      if(s&&!s.classList.contains('cb-open')){setOpen(s,true);setTimeout(function(){el.scrollIntoView({block:'start'});},30);}
+      if(el.tagName==='DETAILS')el.open=true;
+      return;
+    }
+  }
+  scan();
+  new MutationObserver(function(){scan();}).observe(document.body,{childList:true,subtree:true});
+  window.addEventListener('hashchange',function(){setTimeout(reveal,80);});
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="#"]');if(a)setTimeout(reveal,120);});
+  setTimeout(reveal,150);
+})();
+</script>
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){});
   /* Save every brief for offline reading each time the app opens online; on Android also refresh in the background. */
   navigator.serviceWorker.ready.then(function(reg){
