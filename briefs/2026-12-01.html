@@ -1,0 +1,711 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cyber Brief 1 Dec 2026</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icons/icon-192-v3.png" type="image/png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon-v3.png">
+<meta name="theme-color" content="#2f1a5e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Cyber Brief">
+<meta name="description" content="Daily cyber threat intelligence brief for banking, with audio.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0}
+img{max-width:100%}
+[hidden]{display:none!important}
+/* Layout: one reading column under a plum masthead; sticky audio bar; severity stripes on incident cards.
+   Identity: plum + violet brand (from the sword icon), warm orange for highlights, calm graded severity colours. */
+:root{
+  --bg:#f7f5fb; --surface:#ffffff; --fg:#1f1a2e; --muted:#625a75; --line:#e4dff0;
+  --brand:#2f1a5e; --brand-2:#5b2fb0; --on-brand:#ffffff; --on-brand-muted:rgba(255,255,255,.78);
+  --warm:#ef8a2b; --warm-ink:#9a4d08; --warm-soft:#fff1e2; --warm-on-brand:#ffbf80;
+  --accent:#5530b0; --accent-soft:#efe9fb;
+  --crit:#a8436a; --high:#b5651d; --med:#7d6e18; --low:#3d7a57;
+  --crit-bg:#f8e8ef; --high-bg:#fcefe1; --med-bg:#f5f0d9; --low-bg:#e5f2ea;
+  --shadow:0 1px 2px rgba(47,26,94,.06),0 6px 20px rgba(47,26,94,.06);
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#141020; --surface:#1d182c; --fg:#ece8f6; --muted:#a69ebd; --line:#312a48;
+  --brand:#2a1754; --brand-2:#4a279a; --on-brand:#ffffff; --on-brand-muted:rgba(255,255,255,.75);
+  --warm:#ffa552; --warm-ink:#ffbf80; --warm-soft:#3a2614; --warm-on-brand:#ffc48c;
+  --accent:#b9a2ff; --accent-soft:#2a2244;
+  --crit:#f09ab8; --high:#f2b072; --med:#ddd07a; --low:#93d2ad;
+  --crit-bg:#3a1a29; --high-bg:#3a2715; --med-bg:#333015; --low-bg:#17301f;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 20px rgba(0,0,0,.25);
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#141020; --surface:#1d182c; --fg:#ece8f6; --muted:#a69ebd; --line:#312a48;
+  --brand:#2a1754; --brand-2:#4a279a; --on-brand:#ffffff; --on-brand-muted:rgba(255,255,255,.75);
+  --warm:#ffa552; --warm-ink:#ffbf80; --warm-soft:#3a2614; --warm-on-brand:#ffc48c;
+  --accent:#b9a2ff; --accent-soft:#2a2244;
+  --crit:#f09ab8; --high:#f2b072; --med:#ddd07a; --low:#93d2ad;
+  --crit-bg:#3a1a29; --high-bg:#3a2715; --med-bg:#333015; --low-bg:#17301f;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 20px rgba(0,0,0,.25);
+  color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.6}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 56px;display:flex;flex-direction:column;gap:34px}
+a{color:var(--accent);text-underline-offset:2px}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--warm);outline-offset:2px}
+
+/* Masthead */
+header{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:8px;padding:22px 22px 20px;border-radius:18px;color:var(--on-brand);
+  background:radial-gradient(120% 140% at 100% 0%,var(--brand-2) 0%,var(--brand) 60%);box-shadow:var(--shadow)}
+header::after{content:"";position:absolute;right:-14px;bottom:-18px;width:150px;height:150px;opacity:.16;pointer-events:none;
+  background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg transform='rotate(40 50 50)'%3E%3Cpolygon points='50,4 56,14 56,62 44,62 44,14' fill='white'/%3E%3Crect x='28' y='62' width='44' height='7' rx='3.5' fill='%23ef8a2b'/%3E%3Crect x='46' y='69' width='8' height='18' rx='2' fill='white'/%3E%3Ccircle cx='50' cy='91' r='6' fill='%23ef8a2b'/%3E%3C/g%3E%3C/svg%3E")}
+header .eyebrow{color:var(--warm-on-brand)}
+header .meta{color:var(--on-brand-muted)}
+header h1{color:var(--on-brand)}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:8px}
+.eyebrow::before{content:"";width:18px;height:2px;border-radius:2px;background:currentColor}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(30px,6.5vw,46px);line-height:1.04;letter-spacing:-.01em;margin:0;text-wrap:balance;max-width:16ch}
+h2{font-family:var(--display);font-weight:700;font-size:23px;letter-spacing:-.005em;margin:0 0 14px;text-wrap:balance;display:flex;gap:10px;align-items:center}
+h2 .n{flex:none;display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--warm-soft);color:var(--warm-ink);font:600 13px var(--mono)}
+h2:not(:has(.n))::before{content:"";flex:none;width:6px;height:20px;border-radius:3px;background:var(--warm)}
+h3{font-family:var(--display);font-size:18px;margin:0;font-weight:600;text-wrap:balance;line-height:1.3}
+p{margin:0}
+.meta{color:var(--muted);font-size:14px}
+code{font-family:var(--mono);font-size:.9em;background:var(--accent-soft);padding:1px 5px;border-radius:4px}
+
+/* Audio */
+.player{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--warm);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;box-shadow:var(--shadow)}
+.player .lbl{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.player .lbl strong{color:var(--fg);font-weight:600;font-family:var(--display);font-size:15px}
+audio{width:100%;height:40px;accent-color:var(--warm)}
+.speed{display:flex;gap:6px;flex-wrap:wrap}
+.speed button{font:500 12px var(--mono);border:1px solid var(--line);background:transparent;color:var(--fg);border-radius:999px;padding:4px 11px;cursor:pointer}
+.speed button[aria-pressed="true"]{background:var(--warm-soft);border-color:var(--warm);color:var(--warm-ink)}
+
+/* Lists and callouts */
+ul{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:9px}
+li::marker{color:var(--warm)}
+.relevance{margin-top:16px;padding:13px 16px;background:var(--accent-soft);border-radius:12px;font-size:15px;border-left:4px solid var(--brand-2)}
+
+/* Incident cards */
+.incidents{display:flex;flex-direction:column;gap:14px}
+.incident{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--sev);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--shadow)}
+.ctx{font-size:14.5px;color:var(--muted);background:var(--bg);border-radius:10px;padding:10px 12px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+.sev{background:var(--sevbg);color:var(--sev)}
+.crit{--sev:var(--crit);--sevbg:var(--crit-bg)}
+.high{--sev:var(--high);--sevbg:var(--high-bg)}
+.med{--sev:var(--med);--sevbg:var(--med-bg)}
+.low{--sev:var(--low);--sevbg:var(--low-bg)}
+dl{margin:0;display:grid;grid-template-columns:max-content 1fr;gap:7px 16px;font-size:15px}
+dt{font-weight:600;color:var(--muted);font-size:13px;padding-top:2px}
+dd{margin:0;min-width:0}
+@media (max-width:520px){dl{grid-template-columns:1fr}dt{padding-top:6px}}
+
+/* Tables */
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface);box-shadow:var(--shadow)}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:11px 13px;border-bottom:1px solid var(--line)}
+th{font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--bg)}
+tr:last-child td{border-bottom:0}
+.cve{font-family:var(--mono);font-size:13px;white-space:nowrap;color:var(--accent)}
+
+/* Actors */
+.actors{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.actor{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--brand-2);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;min-width:0;font-size:15px;box-shadow:var(--shadow)}
+
+/* Glossary inside a brief */
+.gloss{display:grid;grid-template-columns:max-content 1fr;gap:8px 16px;font-size:15px}
+.gloss dt{color:var(--fg);font-size:14px}
+@media (max-width:520px){.gloss{grid-template-columns:1fr}}
+
+/* Citations and sources */
+sup a{font-family:var(--mono);font-size:11px;text-decoration:none;color:var(--warm-ink);background:var(--warm-soft);border-radius:4px;padding:0 3px;margin-left:1px}
+.sources ol{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:8px;font-size:14px}
+.sources a{word-break:break-all}
+.tag{font:500 10px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:1px 5px;margin-left:4px}
+footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:16px}
+@media (prefers-reduced-motion:no-preference){a,button,.chip{transition:background-color .15s,color .15s,border-color .15s}}
+header .dateline{font-family:var(--display);font-weight:600;font-size:clamp(18px,4.2vw,22px);line-height:1.2;color:var(--on-brand);opacity:.9;margin-top:-2px}
+header .headmeta{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+header details.more{flex:none}
+header details.more[open]{flex-basis:100%}
+header details.more summary{display:inline-block;cursor:pointer;list-style:none;font:500 12px var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--warm-on-brand);border:1px solid currentColor;border-radius:999px;padding:1px 9px}
+header details.more summary::-webkit-details-marker{display:none}
+header details.more summary::after{content:" ▾"}
+header details.more[open] summary::after{content:" ▴"}
+header details.more p{flex-basis:100%;margin-top:4px}
+.viewing{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:14px;margin:0 0 10px;padding:8px 12px;border-radius:12px;background:var(--warm-soft);color:var(--warm-ink)}
+.viewing a{color:var(--warm-ink);font-weight:600}
+.viewing .btn{padding:4px 10px;font-size:13px;border-color:var(--warm-ink);color:var(--warm-ink)}
+.quickfix .fixroutes{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.quickfix .fixroutes details{background:var(--surface);border:1px solid var(--warm);border-radius:10px;padding:8px 12px}
+.quickfix .fixroutes summary{cursor:pointer;font-weight:600;font-family:var(--display);list-style:none;display:flex;justify-content:space-between;gap:8px}
+.quickfix .fixroutes summary::-webkit-details-marker{display:none}
+.quickfix .fixroutes summary::after{content:"+";color:var(--warm-ink);font-weight:700}
+.quickfix .fixroutes details[open] summary::after{content:"\2212"}
+.quickfix .fixroutes ol,.quickfix .fixroutes ul{margin:6px 0 2px;padding-left:22px;display:flex;flex-direction:column;gap:4px}
+
+.archive ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;background:var(--surface);box-shadow:var(--shadow);overflow:hidden}
+.archive li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.archive li:last-child{border-bottom:0}
+.archive li a{font-weight:500;text-decoration:none}
+.archive li a:hover{text-decoration:underline}
+.archive .today{font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--warm-ink);background:var(--warm-soft);border-radius:999px;padding:2px 9px}
+.backlink{font-size:14px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;font-size:14px}
+.toolbar a{border-radius:999px;padding:6px 14px;text-decoration:none;background:var(--accent-soft);color:var(--accent);font-weight:500}
+.toolbar a:hover{background:var(--warm-soft);color:var(--warm-ink)}
+.player .voices{display:flex;flex-wrap:wrap;align-items:center;gap:4px;font-size:12px;color:var(--muted);grid-column:1/-1}
+.player .voices span{margin-right:4px;font-family:var(--mono);text-transform:uppercase;letter-spacing:.05em;font-size:11px}
+.player .voices button{font:500 12px var(--body);border:1px solid var(--line);background:transparent;color:var(--fg);border-radius:999px;padding:2px 10px;cursor:pointer}
+.player .voices button[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.toolbar a[aria-expanded="true"]{background:var(--warm-soft);color:var(--warm-ink)}
+.search{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow)}
+.search form{display:flex;gap:8px;flex-wrap:wrap}
+.search input[type=search]{flex:1 1 240px;min-width:0;font:inherit;padding:11px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--fg)}
+.search input[type=search]:focus{outline:none;border-color:var(--brand-2);box-shadow:0 0 0 3px var(--accent-soft)}
+.btn{font:600 14px var(--body);border:1.5px solid var(--brand-2);background:var(--brand-2);color:#fff;border-radius:12px;padding:10px 16px;cursor:pointer}
+.btn:hover{background:var(--brand)}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn.ghost:hover{background:var(--accent-soft)}
+.btn[disabled]{opacity:.5;cursor:default}
+.results{display:flex;flex-direction:column;gap:16px;margin-top:16px}
+.results h3{font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:0 0 8px}
+.hits{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.hits li{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:11px 13px;font-size:14px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.hits .when{font:500 11px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.hits mark{background:var(--warm-soft);color:var(--fg);border-radius:3px;padding:0 2px}
+.weblinks{display:flex;gap:8px;flex-wrap:wrap}
+.weblinks a{font-size:14px;border-radius:999px;padding:6px 13px;text-decoration:none;background:var(--accent-soft);color:var(--accent)}
+.weblinks a::after{content:" ↗"}
+.ai{background:var(--bg);border:1px solid var(--line);border-left:4px solid var(--warm);border-radius:12px;padding:12px 14px;font-size:15px;white-space:pre-wrap;min-width:0}
+.ai-note{font-size:12px;color:var(--muted)}
+.idx{display:flex;flex-direction:column;gap:12px}
+.idx .row{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--sev,var(--brand-2));border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:7px;font-size:14.5px;min-width:0;box-shadow:var(--shadow)}
+.idx .row h3{font-size:17px}
+.idx .dates{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.idx .dates a{font:500 12px var(--mono);border-radius:999px;padding:3px 10px;text-decoration:none;background:var(--accent-soft);color:var(--accent)}
+.terms{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.terms a{font-size:13px;border-radius:999px;padding:4px 12px;text-decoration:none;background:var(--warm-soft);color:var(--warm-ink);font-weight:500}
+details.term{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:11px 15px;font-size:15px}
+details.term+details.term{margin-top:8px}
+details.term[open]{border-color:var(--brand-2);box-shadow:var(--shadow)}
+details.term summary{cursor:pointer;font-weight:600;font-family:var(--display)}
+details.term summary::marker{color:var(--warm)}
+details.term p{margin-top:6px}
+details.term .seen{font-size:13px;color:var(--muted);margin-top:6px}
+
+.quickfix{border:1px solid var(--warm);background:var(--warm-soft);border-radius:14px;padding:12px 15px;font-size:15px;box-shadow:var(--shadow)}
+.quickfix > b:first-child{font-family:var(--display);font-size:17px}
+.quickfix .fixmeta{display:block;font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--warm-ink);margin:2px 0 6px}
+.quickfix p{margin:6px 0 0}
+.quickfix ol{margin:8px 0 0;padding-left:22px;display:flex;flex-direction:column;gap:4px}
+.quickfix .fixnote{font-size:13px;color:var(--muted)}
+header .sisterpill{position:absolute;top:12px;right:12px;z-index:1;display:inline-flex;align-items:center;gap:6px;font:500 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:3px 9px 3px 8px;border-radius:999px;background:rgba(255,255,255,.14);color:var(--on-brand);text-decoration:none;border:1px solid rgba(255,255,255,.28);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+header .sisterpill::before{content:"";width:7px;height:7px;border-radius:50%;background:#e8761c;box-shadow:0 0 0 1.5px rgba(255,255,255,.7)}
+header .sisterpill:hover{background:rgba(255,255,255,.24)}
+.toolbar a.sister{background:#e8761c;color:#fff;margin-left:auto}
+.toolbar a.sister:hover{background:#e8761c;color:#fff;filter:brightness(1.1)}
+footer a.sister,.backlink a.sister{font-weight:600}
+
+.wrap{max-width:820px;gap:22px;padding-block:12px 40px}
+body{line-height:1.55}
+header{padding:16px 18px 14px;border-radius:14px;gap:4px}
+header::after{width:110px;height:110px;right:-10px;bottom:-14px}
+h1{font-size:clamp(26px,5.5vw,38px)}
+header .dateline{font-size:clamp(16px,3.6vw,19px)}
+h2{font-size:20px;margin:0 0 10px}
+h2 .n{width:24px;height:24px;font-size:12px}
+.player{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 10px;padding:10px 12px;border-radius:16px}
+.player .lbl{display:flex;align-items:baseline;gap:8px;min-width:0;font-size:12px;flex-wrap:nowrap}
+.player .lbl strong{font-size:14px;white-space:nowrap}
+.player .lbl span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.player audio{display:none}
+.player button{-webkit-tap-highlight-color:transparent;touch-action:manipulation;font-family:inherit}
+.player button:focus-visible,.player input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.player .rate{grid-column:2;grid-row:1;font:600 12px var(--mono);min-width:50px;height:26px;padding:0 10px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--fg);cursor:pointer;font-variant-numeric:tabular-nums;transition:background .15s,border-color .15s}
+.player .rate:hover{border-color:var(--accent);color:var(--accent)}
+.player .rate.on{background:var(--warm-soft);border-color:var(--warm);color:var(--warm-ink)}
+.player .transport{grid-column:1/-1;display:flex;align-items:center;gap:4px}
+.player .transport button{flex:none;display:grid;place-items:center;border:0;padding:0;cursor:pointer;transition:transform .12s ease,background .15s,color .15s}
+.player .transport button:active{transform:scale(.9)}
+.player .skip{width:40px;height:40px;border-radius:50%;background:transparent;color:var(--muted)}
+.player .skip:hover{background:var(--accent-soft);color:var(--accent)}
+.player .skip svg{width:26px;height:26px;overflow:visible}
+.player .skip text{font:600 6.6px var(--body);letter-spacing:-.2px;fill:currentColor;stroke:none}
+.player .pp{width:48px;height:48px;border-radius:50%;color:#fff;background:linear-gradient(140deg,var(--brand-2),var(--brand));box-shadow:0 3px 10px rgba(47,26,94,.28)}
+.player .pp svg{width:20px;height:20px}
+.player .pp .i-pause,.player.playing .pp .i-play{display:none}
+.player.playing .pp .i-pause{display:block}
+.player .scrub{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;margin-left:8px}
+.player .times{display:flex;justify-content:space-between;font:500 11px var(--mono);color:var(--muted);font-variant-numeric:tabular-nums}
+.player input[type=range]{--p:0%;-webkit-appearance:none;appearance:none;width:100%;height:22px;margin:0;background:transparent;cursor:pointer}
+.player input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:5px;background:linear-gradient(to right,var(--warm) var(--p),var(--line) var(--p))}
+.player input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:15px;height:15px;margin-top:-5px;border-radius:50%;background:var(--warm);border:2.5px solid var(--surface);box-shadow:0 1px 4px rgba(0,0,0,.25);transition:transform .12s}
+.player input[type=range]:active::-webkit-slider-thumb{transform:scale(1.25)}
+.player input[type=range]::-moz-range-track{height:5px;border-radius:5px;background:var(--line)}
+.player input[type=range]::-moz-range-progress{height:5px;border-radius:5px;background:var(--warm)}
+.player input[type=range]::-moz-range-thumb{width:11px;height:11px;border-radius:50%;background:var(--warm);border:2.5px solid var(--surface);box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.player .voices:not([hidden]){padding-top:8px;margin-top:2px;border-top:1px solid var(--line);flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.player .voices::-webkit-scrollbar{display:none}
+.player .voices button{flex:none}
+.toolbar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:6px;margin-block:-6px}
+.toolbar::-webkit-scrollbar{display:none}
+.toolbar a{flex:none;padding:5px 12px;font-size:13px}
+.search{padding:14px;border-radius:14px}
+.incidents,.idx{gap:10px}
+.incident{padding:12px 14px;gap:8px;border-radius:12px}
+.ctx{padding:8px 10px;font-size:14px}
+dl{gap:4px 14px}
+.relevance{margin-top:12px;padding:10px 12px}
+ul{gap:7px;padding-left:20px}
+.actor{padding:12px 14px}
+.idx .row{padding:12px 14px}
+.archive li{padding:10px 14px}
+.brief-swap{display:flex;flex-direction:column;gap:inherit}
+section:has(> h2 .n){padding-top:12px}
+@media (max-width:600px){
+  .wrap{gap:18px}
+  header .eyebrow{display:none}
+  header{padding:14px 16px 12px}
+  .incident,.idx .row,.actor{padding:11px 12px}
+  dl{grid-template-columns:1fr;gap:2px}
+  dt{padding-top:6px}
+  .search > .meta{display:none}
+  .search h2{margin-bottom:8px}
+  .tablewrap table{font-size:13px}
+  th,td{padding:9px 10px}
+}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<p class="backlink"><a href="/">← Latest brief, search, incident index and archive</a> · <a class="sister" href="https://ai.availabiliti.com/" target="_blank" rel="noopener">AI Brief ↗</a></p>
+<header data-voices="emma,boss">
+  <span class="eyebrow">Daily threat intelligence · Global banking</span>
+  <h1>Cyber Brief</h1>
+  <p class="dateline">Tuesday 1 December 2026 · Edition 14</p>
+  <div class="meta headmeta">Compiled ~05:50 UTC; covers roughly 30 Nov–1 Dec. <details class="more"><summary>More</summary><p>Built from live web search. Technical terms are explained in the glossary at the end.</p></details></div>
+<a class="sisterpill" href="https://ai.availabiliti.com/" target="_blank" rel="noopener" aria-label="Open the AI Brief">AI Brief ↗</a></header>
+<div class="player" role="region" aria-label="Audio briefing" data-date="2026-12-01" data-base="../" data-voices="emma,boss" data-voice="emma">
+  <div class="lbl"><strong>Listen to the brief</strong><span id="dur">Spoken summary</span></div>
+  <button type="button" class="rate" id="rate" aria-label="Playback speed, 1 times">1×</button>
+  <audio id="audio" preload="metadata" src="../audio/2026-12-01.mp3"></audio>
+  <div class="transport">
+    <button type="button" class="skip" data-s="-10" aria-label="Back 10 seconds"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3L4.5 8.9"/><path d="M4.5 4.4v4.5H9"/><text x="12.3" y="14.9" text-anchor="middle">10</text></svg></button>
+    <button type="button" class="pp" id="pp" aria-label="Play"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6c0 .8.9 1.3 1.6.8l10.2-6.8a1 1 0 0 0 0-1.6L9.6 4.4C8.9 3.9 8 4.4 8 5.2z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4.5" width="4.2" height="15" rx="1.3" fill="currentColor"/><rect x="13.8" y="4.5" width="4.2" height="15" rx="1.3" fill="currentColor"/></svg></button>
+    <button type="button" class="skip" data-s="10" aria-label="Forward 10 seconds"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3l2.2 2.2"/><path d="M19.5 4.4v4.5H15"/><text x="11.7" y="14.9" text-anchor="middle">10</text></svg></button>
+    <div class="scrub"><input type="range" id="seek" min="0" max="1000" step="1" value="0" aria-label="Position in the brief"><div class="times"><span id="tcur">0:00</span><span id="tdur">--:--</span></div></div>
+  </div>
+  <div class="voices" role="group" aria-label="Voice" hidden></div>
+</div>
+<script>
+/* Voice picker: Emma (British female), Louis (British male), Kim (American female),
+   Tony (old-school mob boss) and MC Patch (rapper over a generated beat) -- original characters.
+   The choice is remembered on this device; switching keeps your place in the brief. */
+(function(){
+  var p=document.querySelector('.player'), a=document.getElementById('audio'); if(!p||!a) return;
+  var KEYV='cyberbrief-voice', NAMES={emma:'Emma',fable:'Louis',heart:'Kim',boss:'Tony',rapper:'MC Patch'};
+  function get(){try{return localStorage.getItem(KEYV)||'emma';}catch(e){return 'emma';}}
+  function srcFor(d,v){return (p.dataset.base||'')+'audio/'+d+(v==='emma'?'':'-'+v)+'.mp3';}
+  function list(){return (p.dataset.voices||'emma').split(',');}
+  function render(){var box=p.querySelector('.voices');if(!box)return;var vs=list(),cur=p.dataset.voice||'emma';box.hidden=vs.length<2;
+    box.innerHTML='<span>Voice</span>'+vs.map(function(v){return '<button type="button" data-v="'+v+'" aria-pressed="'+(v===cur)+'">'+(NAMES[v]||v)+'</button>';}).join('');}
+  function pick(d,vs){var pref=get();return vs.indexOf(pref)>=0?pref:'emma';}
+  window.cbVoice={
+    forDay:function(d,voices){p.dataset.date=d;p.dataset.voices=voices||'emma';p.dataset.voice=pick(d,list());render();return srcFor(d,p.dataset.voice);},
+    sync:function(src){var m=(src||'').match(/(\d{4}-\d{2}-\d{2})(?:-([a-z]+))?\.mp3/);if(!m)return;var v=m[2]||'emma';
+      p.dataset.date=m[1];if(list().indexOf(v)<0)p.dataset.voices=list().concat(v).join(',');p.dataset.voice=v;render();}
+  };
+  var v0=pick(p.dataset.date,list());
+  if(v0!=='emma'){a.setAttribute('src',srcFor(p.dataset.date,v0));}
+  p.dataset.voice=v0; render();
+  p.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('.voices button'); if(!b) return;
+    var v=b.getAttribute('data-v'); if(v===p.dataset.voice) return;
+    var playing=!a.paused, ratio=(isFinite(a.duration)&&a.duration)?a.currentTime/a.duration:0, rate=a.playbackRate;
+    p.dataset.voice=v; try{localStorage.setItem(KEYV,v);}catch(err){} render();
+    a.setAttribute('src',srcFor(p.dataset.date,v)); a.load();
+    a.addEventListener('loadedmetadata',function f(){a.removeEventListener('loadedmetadata',f);
+      if(ratio){try{a.currentTime=ratio*a.duration;}catch(err){}} a.playbackRate=rate; if(playing) a.play().catch(function(){});});
+  });
+})();
+</script>
+
+<section>
+  <h2><span class="n">1</span>Top line</h2>
+  <ul>
+    <li><strong>Cyberattacks disrupted banking and digital payments in Ghana.</strong> The central bank says deposits look safe; banks have cut transaction limits and the President has ordered a one-week investigation.<sup><a href="https://therecord.media/ghana-cyberattack-financial-system" target="_blank" rel="noopener">[1]</a></sup></li>
+    <li><strong>An Android banking-malware kit sold on Telegram imitates 182 banks</strong>, including HSBC, Barclays, Lloyds, JPMorgan Chase and Deutsche Bank, and uses AI to pick the richest victims.<sup><a href="https://thehackernews.com/2026/11/android-malware-targets-182-banks-and.html" target="_blank" rel="noopener">[2]</a></sup></li>
+    <li><strong>Internet-domain provider easyDNS was breached</strong>; cloud keys its customers had stored with it were stolen and some were misused.<sup><a href="https://thehackernews.com/2026/11/easydns-breach-exposes-customer-aws.html" target="_blank" rel="noopener">[3]</a></sup></li>
+    <li><strong>Two critical flaws in widely used messaging software, not yet exploited:</strong> RabbitMQ (anyone who can reach its admin page can make themselves administrator) and Erlang/OTP (encrypted connections can be impersonated).<sup><a href="https://thehackernews.com/2026/11/critical-rabbitmq-oauth2-flaw-could.html" target="_blank" rel="noopener">[4]</a><a href="https://thehackernews.com/2026/11/critical-erlangotp-tls-flaw-could-let.html" target="_blank" rel="noopener">[5]</a></sup></li>
+    <li><strong>CISA added two exploited flaws to its must-patch list</strong>, including Rejetto file-server software used as a stepping stone in last week's Check Point attacks; US agencies must fix it by 3 Dec.<sup><a href="https://www.cisa.gov/news-events/alerts/2026/11/30/cisa-adds-two-known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">[6]</a><a href="https://thehackernews.com/2026/12/hackers-exploit-rejetto-hfs-to-target.html" target="_blank" rel="noopener">[7]</a></sup></li>
+  </ul>
+  <p class="relevance"><strong>Bank relevance:</strong> a national banking disruption, a malware kit aimed squarely at big-bank customers, and cloud keys stolen from a supplier all point the same way: check customer-fraud controls, rotate keys held by third parties, and patch messaging middleware that payment systems depend on.</p>
+</section>
+
+<section>
+  <h2><span class="n">2</span>New incidents (past 24 hours)</h2>
+  <div class="incidents">
+    <article class="incident crit" data-incident="ghana-banks" data-name="Ghana banking and payments cyberattacks" id="inc-ghana-banks">
+      <div class="chips"><span class="chip sev">Critical</span><span class="chip">Confidence: Medium</span><span class="chip">Banking</span></div>
+      <h3>Ghana: cyberattacks disrupt banks and payments</h3>
+      <p class="ctx"><b>Background:</b> The Bank of Ghana is the country's central bank and banking supervisor; the Cyber Security Authority (CSA) is the national cyber agency. "Mobile money" is a phone-based wallet widely used for payments in Ghana. The attack method has not been disclosed.</p>
+      <dl>
+        <dt>Officials confirmed</dt><dd>On 29 Nov the Bank of Ghana referred to recent cyberattacks on several sectors that disrupted some banking and digital payment services. It says there is nothing to suggest customer deposits were compromised. The CSA is working with the central bank and warned the public about suspicious calls, messages and emails. On 30 Nov President John Dramani Mahama set up a CSA-chaired task force to report within a week.<sup><a href="https://therecord.media/ghana-cyberattack-financial-system" target="_blank" rel="noopener">[1]</a></sup></dd>
+        <dt>Media reported</dt><dd>Fidelity Bank, First Atlantic Bank, GCB Bank and Access Bank had week-long outages, with some apps and internet banking taken offline. Banks extended branch hours and lowered daily limits on mobile-money wallets and accounts. Whether money was stolen is not known.<sup><a href="https://therecord.media/ghana-cyberattack-financial-system" target="_blank" rel="noopener">[1]</a></sup></dd>
+        <dt>Actor</dt><dd>Unknown; no group has claimed it.</dd>
+        <dt>Why it matters</dt><dd>A sector-wide banking disruption is rare. Banks with West African subsidiaries or correspondent links should check connections, watch for fraudulent payment instructions, and expect scams exploiting the outage.</dd>
+      </dl>
+    </article>
+
+    <article class="incident high" data-incident="godfather-tech" data-name="Godfather Tech Android banking malware kit" id="inc-godfather-tech">
+      <div class="chips"><span class="chip sev">High</span><span class="chip">Confidence: Medium</span><span class="chip">Mobile malware</span></div>
+      <h3>Godfather Tech: Android kit imitating 182 banks</h3>
+      <p class="ctx"><b>Background:</b> A banking trojan is a malicious app that steals banking logins. This one uses "overlays": when you open your real banking app, it lays a fake login screen on top and records what you type. It abuses Android "accessibility" permissions, meant for people with disabilities, to read and control the screen. It is not the older "GodFather" trojan.</p>
+      <dl>
+        <dt>Researchers found</dt><dd>Security firm CloudSEK found the kit's exposed development files. A Telegram seller called Godfather Tech offers it. It imitates 182 banks in 56 countries plus 38 crypto and payment apps; named banks include JPMorgan Chase, Bank of America, Citi, HSBC, Barclays, Lloyds, BNP Paribas, Santander, UBS and Deutsche Bank (no specific campaign against them reported).<sup><a href="https://thehackernews.com/2026/11/android-malware-targets-182-banks-and.html" target="_blank" rel="noopener">[2]</a></sup></dd>
+        <dt>How it works</dt><dd>Spread as fake apps (adult, dating, gambling, fake browser or government apps). It steals logins, card numbers, PINs and one-time codes from text messages, can stream and control the screen, and can record video to fool face checks. It sends the victim's text messages to an AI model to estimate how much money they have.<sup><a href="https://thehackernews.com/2026/11/android-malware-targets-182-banks-and.html" target="_blank" rel="noopener">[2]</a></sup></dd>
+        <dt>Why it matters</dt><dd>Text-message codes and face checks are both defeated. Check fraud teams detect overlay and remote-control sessions, and remind customers never to install apps from links.</dd>
+      </dl>
+    </article>
+
+    <article class="incident high" data-incident="easydns" data-name="easyDNS breach and AWS key theft" id="inc-easydns">
+      <div class="chips"><span class="chip sev">High</span><span class="chip">Confidence: High</span><span class="chip">Supplier breach</span></div>
+      <h3>easyDNS: customers' cloud keys stolen</h3>
+      <p class="ctx"><b>Background:</b> easyDNS is a Canadian company that registers web domains and runs DNS, the internet's address book. AWS (Amazon Web Services) is Amazon's cloud. An access key is a long-lived password that lets software act on a cloud account.</p>
+      <dl>
+        <dt>easyDNS confirmed</dt><dd>Someone logged into easyDNS's own AWS account around 26 Nov. They took AWS keys customers had stored for a DNS-syncing feature, contact details, partial card details (last four digits, expiry) and weakly protected email password hashes. Customers reported misuse of their keys. Full card numbers and control-panel passwords were not taken.<sup><a href="https://thehackernews.com/2026/11/easydns-breach-exposes-customer-aws.html" target="_blank" rel="noopener">[3]</a></sup></dd>
+        <dt>Actor</dt><dd>Unknown.</dd>
+        <dt>Why it matters</dt><dd>Another case of a supplier holding keys to customers' clouds. Customers should rotate any key stored there and review their AWS accounts for new users or activity.</dd>
+      </dl>
+    </article>
+
+    <article class="incident high" data-incident="rabbitmq-oauth2" data-name="RabbitMQ OAuth2 admin-token flaw (GHSA-cfvg-5q96-8mhm)" id="inc-rabbitmq-oauth2">
+      <div class="chips"><span class="chip sev">High</span><span class="chip">Confidence: High</span><span class="chip">New vulnerability</span></div>
+      <h3>RabbitMQ: anyone can mint an admin pass</h3>
+      <p class="ctx"><b>Background:</b> RabbitMQ is popular open-source "message broker" software, a post office that passes messages between applications, common in payment and trading systems. OAuth2 is a standard way of issuing login tokens. Here the admin page's token helper answered strangers and added the server's own secret to their request, so an outsider could get a valid admin token.</p>
+      <dl>
+        <dt>Status</dt><dd>Critical (CVSS 9.1), no CVE number yet; no attacks reported. Affects setups using the documented OAuth2 login for the management page. A researcher showed full takeover. <b>Upgrade to 4.4.1 or 4.3.8 or newer</b>; the 4.2 branch has no free fix. Upgrading does not remove admin accounts an attacker may already have created.<sup><a href="https://thehackernews.com/2026/11/critical-rabbitmq-oauth2-flaw-could.html" target="_blank" rel="noopener">[4]</a></sup></dd>
+        <dt>Who they are</dt><dd>RabbitMQ is maintained by Broadcom.</dd>
+        <dt>Why it matters</dt><dd>Admin control of a message broker means reading or changing payment messages. Keep management ports off open networks.</dd>
+      </dl>
+    </article>
+
+    <article class="incident high" data-incident="erlang-otp-tls" data-name="Erlang/OTP TLS client flaw (CVE-2026-124286)" id="inc-erlang-otp-tls">
+      <div class="chips"><span class="chip sev">High</span><span class="chip">Confidence: High</span><span class="chip">New vulnerability</span></div>
+      <h3>Erlang/OTP: encrypted connections can be faked</h3>
+      <p class="ctx"><b>Background:</b> Erlang/OTP is a programming platform for reliable systems, used in telecoms, messaging and software such as RabbitMQ. TLS is the padlock encryption on internet connections. In older TLS 1.2 handshakes, an affected Erlang client accepted a server that showed no ID certificate, so an attacker sitting in the middle (a "man-in-the-middle") could pose as the real server and read or alter traffic.</p>
+      <dl>
+        <dt>Status</dt><dd>CVE-2026-124286, critical (CVSS 9.1); exploitation not reported. Only Erlang programs acting as clients are affected; TLS 1.3 is safe. <b>Upgrade to OTP 29.0.3, 28.5.0.9 or 27.3.4.14 or newer</b>, or force TLS 1.3.<sup><a href="https://thehackernews.com/2026/11/critical-erlangotp-tls-flaw-could-let.html" target="_blank" rel="noopener">[5]</a></sup></dd>
+        <dt>Why it matters</dt><dd>A previous Erlang flaw was later widely exploited. Ask suppliers whether their products embed Erlang.</dd>
+      </dl>
+    </article>
+
+    <article class="incident med" data-incident="czechia-portals" data-name="Czech government portals cyberattack" id="inc-czechia-portals">
+      <div class="chips"><span class="chip sev">Medium</span><span class="chip">Confidence: Medium</span><span class="chip">Government</span></div>
+      <h3>Czechia takes citizen portals and digital ID offline</h3>
+      <p class="ctx"><b>Background:</b> The Citizen Portal is the Czech government's main online service; eDoklady is its digital ID app. A "defacement" is when attackers change what a website displays.</p>
+      <dl>
+        <dt>Confirmed</dt><dd>After an attempted attack spotted on 28 Nov, authorities took the Citizen Portal, Public Administration Portal and eDoklady offline; they were still down on 30 Nov. No data leak found so far.<sup><a href="https://therecord.media/czechia-cyberattack-europe-hackers" target="_blank" rel="noopener">[8]</a></sup></dd>
+        <dt>Claimed</dt><dd>The altered page read "Hacked by Gothic Panda enterprises", a message seen in other recent European attacks. Gothic Panda is a name for APT3, a group previously linked to Chinese intelligence, but there is no evidence linking this attack to it; the label may be borrowed.<sup><a href="https://therecord.media/czechia-cyberattack-europe-hackers" target="_blank" rel="noopener">[8]</a></sup></dd>
+        <dt>Why it matters</dt><dd>Banks that rely on digital ID for customer checks need a fallback when the national ID service is down.</dd>
+      </dl>
+    </article>
+
+    <article class="incident med" data-incident="pqc-lattice-quantum" data-name="AI-found quantum attack on post-quantum encryption maths" id="inc-pqc-lattice-quantum">
+      <div class="chips"><span class="chip sev">Medium</span><span class="chip">Confidence: High</span><span class="chip">Cryptography</span></div>
+      <h3>New theoretical attack on post-quantum encryption</h3>
+      <p class="ctx"><b>Background:</b> ML-KEM and ML-DSA are the new US-standard "post-quantum" algorithms banks are adopting to protect data from future quantum computers. They rest on hard maths problems involving "lattices".</p>
+      <dl>
+        <dt>Reported</dt><dd>Anthropic, an AI company, says an unreleased model of its Claude AI helped find a quantum attack on that maths that scales better than known methods. Independent cryptographers say it is wildly impractical at real key sizes; Anthropic says nothing in use today is broken.<sup><a href="https://thehackernews.com/2026/12/anthropics-ai-discovers-new-attack-on.html" target="_blank" rel="noopener">[10]</a></sup></dd>
+        <dt>Why it matters</dt><dd>Keep migrating, but choose the highest security level possible, consider "hybrid" schemes and make algorithms easy to swap ("crypto-agility").</dd>
+      </dl>
+    </article>
+
+    <article class="incident low" data-incident="jera" data-name="JERA power company breach" id="inc-jera">
+      <div class="chips"><span class="chip sev">Low</span><span class="chip">Confidence: Medium</span><span class="chip">Energy</span></div>
+      <h3>JERA: Japan's largest power generator hacked</h3>
+      <dl><dt>Confirmed</dt><dd>JERA said an outside party accessed 428 items, possibly including email addresses and business-partner information; no card data leak confirmed. Impact on power supply is still being assessed; no ransom demand or claim.<sup><a href="https://therecord.media/japan-jera-cyberattack-energy" target="_blank" rel="noopener">[9]</a></sup></dd></dl>
+    </article>
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">3</span>Updates to ongoing cases</h2>
+  <div class="incidents">
+    <article class="incident high" data-incident="checkpoint-gt13" data-name="Check Point management servers hacked (GT13)" id="inc-checkpoint-gt13">
+      <div class="chips"><span class="chip sev">High</span><span class="chip">Confidence: High</span><span class="chip">Update</span></div>
+      <h3>Check Point attacks: stepping-stone flaw on CISA list</h3>
+      <p class="ctx"><b>Background:</b> Rejetto HFS is free software for sharing files over the web. A crafted login trick lets an outsider work out the secret that signs admin logins (it is generated with weak randomness), forge an admin session and run code.</p>
+      <dl><dt>What's new</dt><dd>CISA added the Rejetto flaw, CVE-2026-61500, to its Known Exploited Vulnerabilities list on 30 Nov. Threat-intelligence firm GreyNoise had reported that the crew it calls GT13 hacked a Rejetto server and used it as a relay for AI-driven attacks on Check Point firewall management servers.<sup><a href="https://www.cisa.gov/news-events/alerts/2026/11/30/cisa-adds-two-known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">[6]</a><a href="https://thehackernews.com/2026/12/hackers-exploit-rejetto-hfs-to-target.html" target="_blank" rel="noopener">[7]</a></sup></dd></dl>
+    </article>
+
+    <article class="incident med" data-incident="cacti-guest-rce" data-name="Cacti guest-access zero-day (4HTTP2SHELL)" id="inc-cacti-guest-rce">
+      <div class="chips"><span class="chip sev">Medium</span><span class="chip">Confidence: High</span><span class="chip">Update</span></div>
+      <h3>Cacti: fix out, attacks growing</h3>
+      <p class="ctx"><b>Background:</b> Cacti is free network-monitoring software. The flaw lets a visitor using the "guest" account slip a database command into the system (SQL injection) that ends up running as a system command.</p>
+      <dl><dt>What's new</dt><dd>The fix is in version 1.2.32. Security firm Previdian has now seen nearly 1,800 attack attempts since 27 Nov.<sup><a href="https://www.securityweek.com/4http2shell-cacti-vulnerability-exploited-in-attacks/" target="_blank" rel="noopener">[11]</a></sup></dd></dl>
+    </article>
+
+    <article class="incident med" data-incident="boston-scientific-vishing" data-name="Boston Scientific vishing data breach" id="inc-boston-scientific-vishing">
+      <div class="chips"><span class="chip sev">Medium</span><span class="chip">Confidence: Medium</span><span class="chip">Update</span></div>
+      <h3>Boston Scientific: about 177,000 people affected</h3>
+      <p class="ctx"><b>Background:</b> Boston Scientific makes medical devices. Attackers used vishing (phone scams posing as trusted callers) to get logins.</p>
+      <dl><dt>What's new</dt><dd>State filings put the total at 177,789 people (one report says 117,789). Some had Social Security numbers, ID numbers or financial account details exposed.<sup><a href="https://www.securityweek.com/boston-scientific-data-breach-exposes-177000-people/" target="_blank" rel="noopener">[12]</a></sup></dd></dl>
+    </article>
+
+    <article class="incident low" data-incident="college-board" data-name="College Board cyberattack" id="inc-college-board">
+      <div class="chips"><span class="chip sev">Low</span><span class="chip">Confidence: Medium</span><span class="chip">Update</span></div>
+      <h3>College Board: "sophisticated AI tools" blamed</h3>
+      <p class="ctx"><b>Background:</b> College Board runs the SAT exam and a financial-aid application. ARTEX is an AI tool that automates stages of a hack.</p>
+      <dl><dt>What's new</dt><dd>College Board disabled accessed accounts, added an extra login check, contacted federal law enforcement and said the attack involved "sophisticated AI tools". A spokesperson told NPR it bore the markings of ARTEX. Numbers affected not given.<sup><a href="https://therecord.media/cyberattack-college-board-ai" target="_blank" rel="noopener">[13]</a></sup></dd></dl>
+    </article>
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">4</span>Vulnerabilities to act on</h2>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>Flaw</th><th>What the product is</th><th>What to know</th></tr></thead>
+    <tbody>
+      <tr><td class="cve" id="inc-cve-2026-61500">CVE-2026-61500</td><td><b>Rejetto HFS</b>, a simple web file server</td><td>Exploited (KEV). Admin logins can be forged. Fixed since July; <b>upgrade to the latest version</b> or remove it. US federal deadline 3 Dec.<sup><a href="https://www.cisa.gov/news-events/alerts/2026/11/30/cisa-adds-two-known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">[6]</a><a href="https://thehackernews.com/2026/12/hackers-exploit-rejetto-hfs-to-target.html" target="_blank" rel="noopener">[7]</a></sup></td></tr>
+      <tr><td class="cve" id="inc-cve-2026-125160">CVE-2026-125160</td><td><b>TYPO3</b>, a website content-management system</td><td>Exploited (KEV). Medium severity: reveals where uploaded files live, which can enable malicious scripts. <b>Upgrade to the latest fixed release</b>. Deadline 14 Dec.<sup><a href="https://thehackernews.com/2026/12/hackers-exploit-rejetto-hfs-to-target.html" target="_blank" rel="noopener">[7]</a></sup></td></tr>
+      <tr><td class="cve">No CVE (4HTTP2SHELL)</td><td><b>Cacti</b> 1.2.31, network monitoring</td><td>Exploited; about 1,800 attempts. <b>Upgrade to 1.2.32</b>; disable guest access.<sup><a href="https://www.securityweek.com/4http2shell-cacti-vulnerability-exploited-in-attacks/" target="_blank" rel="noopener">[11]</a></sup></td></tr>
+      <tr><td class="cve">GHSA-cfvg-5q96-8mhm</td><td><b>RabbitMQ</b> 4.2–4.4, message broker</td><td>Newly disclosed, critical, not exploited. <b>Upgrade to 4.4.1 / 4.3.8 or newer</b>; check for unknown admin accounts.<sup><a href="https://thehackernews.com/2026/11/critical-rabbitmq-oauth2-flaw-could.html" target="_blank" rel="noopener">[4]</a></sup></td></tr>
+      <tr><td class="cve" id="inc-cve-2026-124286">CVE-2026-124286</td><td><b>Erlang/OTP</b> TLS client</td><td>Newly disclosed, critical, not reported exploited. <b>Upgrade to the latest patched OTP</b> or use TLS 1.3 only.<sup><a href="https://thehackernews.com/2026/11/critical-erlangotp-tls-flaw-could-let.html" target="_blank" rel="noopener">[5]</a></sup></td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">5</span>Threat actors</h2>
+  <div class="actors">
+    <div class="actor">
+      <h3>Godfather Tech (教父科技)</h3>
+      <dl>
+        <dt>Type</dt><dd>Malware seller on Telegram (1,000+ subscribers)</dd>
+        <dt>Origin</dt><dd>Unknown; Chinese-language tooling, part of a family of tools researchers call China-nexus (medium confidence)</dd>
+        <dt>Motive</dt><dd>Financial</dd>
+        <dt>Lineage</dt><dd>Built on "Flying Eagle", an Android builder whose code was stolen in early 2026 and resold in many variants.<sup><a href="https://thehackernews.com/2026/11/android-malware-targets-182-banks-and.html" target="_blank" rel="noopener">[2]</a></sup></dd>
+      </dl>
+    </div>
+    <div class="actor">
+      <h3>GT13 (GreyNoise Threat 13)</h3>
+      <dl>
+        <dt>Type</dt><dd>Intrusion crew using AI-driven attack tools</dd>
+        <dt>Origin and motive</dt><dd>Unknown</dd>
+        <dt>Latest</dt><dd>Used a hacked Rejetto server as a relay against Check Point management servers.<sup><a href="https://thehackernews.com/2026/12/hackers-exploit-rejetto-hfs-to-target.html" target="_blank" rel="noopener">[7]</a></sup></dd>
+      </dl>
+    </div>
+    <div class="actor">
+      <h3>"Gothic Panda" (claimed label)</h3>
+      <dl>
+        <dt>Type</dt><dd>Name left on defaced European government sites</dd>
+        <dt>Origin</dt><dd>Unknown. The real Gothic Panda (APT3) is linked to Chinese intelligence, but no evidence ties it to these attacks.<sup><a href="https://therecord.media/czechia-cyberattack-europe-hackers" target="_blank" rel="noopener">[8]</a></sup></dd>
+        <dt>Latest</dt><dd>Czech portals; similar messages in Andorra and Portugal.</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">6</span>Regulators and governments</h2>
+  <ul>
+    <li><strong>Ghana:</strong> the Bank of Ghana and CSA are leading the response; the President's task force has a week to report, and the CSA will push stricter compliance with the 2020 cybersecurity law for critical systems.<sup><a href="https://therecord.media/ghana-cyberattack-financial-system" target="_blank" rel="noopener">[1]</a></sup></li>
+    <li><strong>US CISA</strong> (the federal cyber agency): two Known Exploited Vulnerabilities additions, above.<sup><a href="https://www.cisa.gov/news-events/alerts/2026/11/30/cisa-adds-two-known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">[6]</a></sup></li>
+    <li><strong>Czech Republic:</strong> key government digital services suspended while security is strengthened; no return date.<sup><a href="https://therecord.media/czechia-cyberattack-europe-hackers" target="_blank" rel="noopener">[8]</a></sup></li>
+  </ul>
+</section>
+
+<section>
+  <h2><span class="n">7</span>Watchlist: next 1–3 days</h2>
+  <ul>
+    <li><strong>Ghana:</strong> how attackers got in, whether money was taken, and when services return.</li>
+    <li><strong>RabbitMQ and Erlang:</strong> CVE assignment, public attack code or first exploitation.</li>
+    <li><strong>easyDNS:</strong> scale of AWS key misuse.</li>
+    <li><strong>Rejetto deadline</strong> for US agencies: 3 Dec.</li>
+    <li><strong>Czechia:</strong> restoration, and any further "Gothic Panda" defacements in Europe.</li>
+  </ul>
+</section>
+
+<section>
+  <h2><span class="n">8</span>Confidence and gaps</h2>
+  <ul>
+    <li>Ghana: which banks were hit and for how long rests on one media report; the attack type is unknown.</li>
+    <li>Godfather Tech: the bank list shows what the kit imitates, not confirmed attacks on those banks' customers.</li>
+    <li>The RabbitMQ affected-version range is not fully stated.</li>
+    <li>"Gothic Panda" is a self-applied label, not an attribution.</li>
+    <li>BleepingComputer blocked retrieval, so its reports are not cited.</li>
+  </ul>
+</section>
+
+<section>
+  <h2><span class="n">9</span>2-minute security fix</h2>
+  <div class="quickfix"><b>Check which apps can control your phone's screen</b>
+    <span class="fixmeta">2 minutes · phone · Android (iPhone check included)</span>
+    <p><b>Why now:</b> the Godfather Tech kit abuses Android's accessibility permission to put fake login screens over real banking apps and read your codes. A quick look shows whether any app you don't recognise has that power.</p>
+    <p class="fixwhere">Where it lives depends on your phone:</p>
+    <div class="fixroutes">
+      <details><summary>Android</summary><ol><li>Open <b>Settings</b> and tap <b>Accessibility</b> (search for it if you can't see it).</li><li>Look under <b>Installed apps</b> (may say "Downloaded apps" or "Installed services"). Only apps you knowingly set up, such as a password manager or screen reader, should be on.</li><li>Tap anything you don't recognise and switch it <b>off</b>, then uninstall that app.</li><li>Open the <b>Play Store</b>, tap your profile picture, then <b>Play Protect</b> and <b>Scan</b>.</li></ol></details>
+      <details><summary>iPhone</summary><ol><li>Open <b>Settings</b>, tap <b>General</b>, then <b>VPN &amp; Device Management</b>.</li><li>If you see a profile you didn't install (and the phone isn't from work), tap it and choose <b>Remove Profile</b>.</li></ol></details>
+    </div>
+    <p><b>Done when:</b> only apps you recognise have accessibility access and Play Protect reports no harmful apps. If an app won't let you turn it off or uninstall it, that's a red flag: call your bank from the number on your card and get the phone checked. Bonus: do the same on a parent's phone.</p>
+    <p class="fixnote">For your work devices and accounts, leave this to your IT team.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Glossary</h2>
+  <dl class="gloss">
+    <dt>Central bank</dt><dd>A country's main bank, which sets interest rates and usually supervises other banks.</dd>
+    <dt>Mobile money</dt><dd>A wallet on a phone number for sending and receiving money, common in Africa.</dd>
+    <dt>Banking trojan</dt><dd>A malicious app disguised as something harmless that steals banking details.</dd>
+    <dt>Overlay attack</dt><dd>A fake screen placed on top of a real app to capture what you type.</dd>
+    <dt>Accessibility permission</dt><dd>A phone setting that lets an app read and control the screen, meant for assistive tools.</dd>
+    <dt>One-time code</dt><dd>A short code sent by text or app to confirm a login or payment.</dd>
+    <dt>DNS</dt><dd>The internet's address book, turning names like bank.com into server addresses.</dd>
+    <dt>AWS access key</dt><dd>A long-lived secret that lets software act on an Amazon cloud account.</dd>
+    <dt>Password hash</dt><dd>A scrambled form of a password; weak scrambling can be reversed by guessing.</dd>
+    <dt>Message broker</dt><dd>Software that passes messages between applications, like a post office.</dd>
+    <dt>OAuth2 token</dt><dd>A digital pass issued after login that grants certain permissions.</dd>
+    <dt>TLS</dt><dd>The encryption behind the padlock on web and app connections.</dd>
+    <dt>Man-in-the-middle</dt><dd>An attacker secretly sitting between two parties, reading or changing their traffic.</dd>
+    <dt>CVE / CVSS</dt><dd>The ID number for a public security flaw, and its 0–10 severity score.</dd>
+    <dt>KEV catalog</dt><dd>CISA's list of flaws known to be exploited, with fix deadlines for US agencies.</dd>
+    <dt>SQL injection</dt><dd>Sneaking database commands into a form or web request.</dd>
+    <dt>Defacement</dt><dd>Changing what a website shows, often to leave a message.</dd>
+    <dt>Post-quantum cryptography</dt><dd>Encryption designed to resist future quantum computers.</dd>
+    <dt>Crypto-agility</dt><dd>Building systems so encryption methods can be swapped quickly.</dd>
+    <dt>Vishing</dt><dd>Voice phishing: phone calls that trick people into giving logins.</dd>
+    <dt>Play Protect</dt><dd>Google's built-in malware scanner for Android apps.</dd>
+  </dl>
+</section>
+
+<section class="sources">
+  <h2>Sources</h2>
+  <ol>
+    <li>The Record, "Ghana warns of cyberattacks on financial system amid banking disruptions", 30 Nov 2026 <span class="tag">Secondary</span><br><a href="https://therecord.media/ghana-cyberattack-financial-system" target="_blank" rel="noopener">therecord.media/ghana-cyberattack-financial-system</a></li>
+    <li>The Hacker News, "Android Malware Targets 182 Banks and Uses AI to Find Victims With the Most Money", 30 Nov 2026 <span class="tag">Secondary</span><br><a href="https://thehackernews.com/2026/11/android-malware-targets-182-banks-and.html" target="_blank" rel="noopener">thehackernews.com/2026/11/android-malware-targets-182-banks-and.html</a></li>
+    <li>The Hacker News, "easyDNS Breach Exposes Customer AWS Keys and Mail Password Hashes, with Key Misuse Reported", 30 Nov 2026 <span class="tag">Secondary</span><br><a href="https://thehackernews.com/2026/11/easydns-breach-exposes-customer-aws.html" target="_blank" rel="noopener">thehackernews.com/2026/11/easydns-breach-exposes-customer-aws.html</a></li>
+    <li>The Hacker News, "Critical RabbitMQ OAuth2 Flaw Could Grant Admin Access Without Credentials", 30 Nov 2026 <span class="tag">Secondary</span><br><a href="https://thehackernews.com/2026/11/critical-rabbitmq-oauth2-flaw-could.html" target="_blank" rel="noopener">thehackernews.com/2026/11/critical-rabbitmq-oauth2-flaw-could.html</a></li>
+    <li>The Hacker News, "Critical Erlang/OTP TLS Flaw Could Let Attackers Impersonate Servers and Intercept Encrypted Traffic", 30 Nov 2026 <span class="tag">Secondary</span><br><a href="https://thehackernews.com/2026/11/critical-erlangotp-tls-flaw-could-let.html" target="_blank" rel="noopener">thehackernews.com/2026/11/critical-erlangotp-tls-flaw-could-let.html</a></li>
+    <li>CISA, "CISA Adds Two Known Exploited Vulnerabilities to Catalog", 30 Nov 2026 <span class="tag">Primary</span><br><a href="https://www.cisa.gov/news-events/alerts/2026/11/30/cisa-adds-two-known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">cisa.gov/news-events/alerts/2026/11/30/cisa-adds-two-known-exploited-vulnerabilities-catalog</a></li>
+    <li>The Hacker News, "Hackers Exploit Rejetto HFS to Target Check Point Servers as CISA Flags Two Flaws", 1 Dec 2026 <span class="tag">Secondary</span><br><a href="https://thehackernews.com/2026/12/hackers-exploit-rejetto-hfs-to-target.html" target="_blank" rel="noopener">thehackernews.com/2026/12/hackers-exploit-rejetto-hfs-to-target.html</a></li>
+    <li>The Record, "Czechia suspends government portals, digital ID service after cyberattack", 30 Nov 2026 <span class="tag">Secondary</span><br><a href="https://therecord.media/czechia-cyberattack-europe-hackers" target="_blank" rel="noopener">therecord.media/czechia-cyberattack-europe-hackers</a></li>
+    <li>The Record, "Japan's JERA power company says it was hacked", 30 Nov 2026 <span class="tag">Secondary</span><br><a href="https://therecord.media/japan-jera-cyberattack-energy" target="_blank" rel="noopener">therecord.media/japan-jera-cyberattack-energy</a></li>
+    <li>The Hacker News, "Claude AI Finds Quantum Attack on ML-KEM and ML-DSA Math, but It Is Far From Practical", 1 Dec 2026 <span class="tag">Secondary</span><br><a href="https://thehackernews.com/2026/12/anthropics-ai-discovers-new-attack-on.html" target="_blank" rel="noopener">thehackernews.com/2026/12/anthropics-ai-discovers-new-attack-on.html</a></li>
+    <li>SecurityWeek, "'4HTTP2SHELL' Cacti Vulnerability Exploited in Attacks", 30 Nov 2026 <span class="tag">Secondary</span><br><a href="https://www.securityweek.com/4http2shell-cacti-vulnerability-exploited-in-attacks/" target="_blank" rel="noopener">securityweek.com/4http2shell-cacti-vulnerability-exploited-in-attacks/</a></li>
+    <li>SecurityWeek, "Boston Scientific Data Breach Exposes 177,000 People", 30 Nov 2026 <span class="tag">Secondary</span><br><a href="https://www.securityweek.com/boston-scientific-data-breach-exposes-177000-people/" target="_blank" rel="noopener">securityweek.com/boston-scientific-data-breach-exposes-177000-people/</a></li>
+    <li>The Record, "College Board says 'sophisticated AI tools' used to breach user accounts", 30 Nov 2026 <span class="tag">Secondary</span><br><a href="https://therecord.media/cyberattack-college-board-ai" target="_blank" rel="noopener">therecord.media/cyberattack-college-board-ai</a></li>
+  </ol>
+</section>
+
+<footer>Automated open-source intelligence; verify before acting. Audio is a machine-read summary of the page. <span class="sisterline">Also read the <a class="sister" href="https://ai.availabiliti.com/" target="_blank" rel="noopener">AI Brief ↗</a></span></footer>
+</div>
+<script>
+(function(){
+  var a=document.getElementById('audio'); if(!a) return;
+  var p=a.closest('.player'), pp=document.getElementById('pp'), seek=document.getElementById('seek'),
+      tcur=document.getElementById('tcur'), tdur=document.getElementById('tdur'), rate=document.getElementById('rate');
+  function fmt(t){t=Math.max(0,Math.floor(t||0));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0');}
+  // Speed: one button that cycles 1x -> 1.25x -> 1.5x, remembered on this device.
+  var RATES=[1,1.25,1.5], KR='cyberbrief-rate';
+  function setRate(r){a.playbackRate=r;a.defaultPlaybackRate=r;rate.textContent=r+'×';rate.classList.toggle('on',r!==1);
+    rate.setAttribute('aria-label','Playback speed, '+r+' times');try{localStorage.setItem(KR,String(r));}catch(e){}}
+  var r0=1;try{r0=parseFloat(localStorage.getItem(KR))||1;}catch(e){} if(RATES.indexOf(r0)<0)r0=1; setRate(r0);
+  rate.addEventListener('click',function(){setRate(RATES[(RATES.indexOf(a.playbackRate)+1)%RATES.length]||1);});
+  a.addEventListener('loadedmetadata',function(){a.playbackRate=a.defaultPlaybackRate;});
+  // Play / pause
+  pp.addEventListener('click',function(){if(a.paused){a.play().catch(function(){});}else{a.pause();}});
+  function state(){var on=!a.paused&&!a.ended;p.classList.toggle('playing',on);pp.setAttribute('aria-label',on?'Pause':'Play');}
+  ['play','playing','pause','ended','emptied'].forEach(function(ev){a.addEventListener(ev,state);});
+  // Scrubber and times
+  var dragging=false;
+  function paint(t){var d=a.duration;var f=(isFinite(d)&&d>0)?Math.min(1,t/d):0;seek.style.setProperty('--p',(f*100).toFixed(2)+'%');tcur.textContent=fmt(t);}
+  function tick(){if(dragging)return;var d=a.duration;seek.value=(isFinite(d)&&d>0)?Math.round(a.currentTime/d*1000):0;paint(a.currentTime);}
+  function durUp(){tdur.textContent=isFinite(a.duration)&&a.duration>0?fmt(a.duration):'--:--';tick();}
+  ['timeupdate','seeked','loadedmetadata','durationchange','emptied'].forEach(function(ev){a.addEventListener(ev,ev==='timeupdate'||ev==='seeked'?tick:durUp);});
+  durUp(); state();
+  seek.addEventListener('input',function(){dragging=true;var d=a.duration;if(isFinite(d))paint(seek.value/1000*d);});
+  seek.addEventListener('change',function(){var d=a.duration;if(isFinite(d)&&d>0){try{a.currentTime=seek.value/1000*d;}catch(e){} a.dispatchEvent(new Event('cb-userseek'));}dragging=false;tick();});
+  // Skip 10 seconds (buttons, lock screen and headphones)
+  function skip(s){var d=a.duration,t=(a.currentTime||0)+s;if(isFinite(d)&&d>0)t=Math.min(t,d-0.25);
+    try{a.currentTime=Math.max(0,t);}catch(e){} a.dispatchEvent(new Event('cb-userseek'));tick();}
+  document.querySelectorAll('.player .skip').forEach(function(b){b.addEventListener('click',function(){skip(parseFloat(b.dataset.s));});});
+  if('mediaSession' in navigator){try{
+    navigator.mediaSession.setActionHandler('seekbackward',function(e){skip(-((e&&e.seekOffset)||10));});
+    navigator.mediaSession.setActionHandler('seekforward',function(e){skip((e&&e.seekOffset)||10);});}catch(e){}}
+  if('mediaSession' in navigator){try{navigator.mediaSession.metadata=new MediaMetadata({title:'Cyber Brief, 1 Dec 2026',artist:'Daily threat intelligence'});}catch(e){}}
+})();
+</script>
+<style>
+.cb-col > h2{margin-bottom:0}
+.cb-col > h2 .cb-tog{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;width:100%;cursor:pointer;font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+.cb-col > h2 .cb-tog:focus-visible{outline:2px solid var(--warm);outline-offset:3px;border-radius:6px}
+.cb-col > h2 .cb-tog::after{content:"";margin-left:auto;flex:none;width:9px;height:9px;border-right:2.5px solid var(--muted);border-bottom:2.5px solid var(--muted);transform:rotate(45deg);transition:transform .18s}
+.cb-col.cb-open > h2 .cb-tog::after{transform:rotate(-135deg)}
+.cb-col > h2 .cb-hint{font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.cb-col.cb-open > h2 .cb-hint{display:none}
+.cb-col > .cb-body{margin-top:10px}
+.cb-col:not(.cb-open) > .cb-body{display:none}
+</style>
+<script>
+/* Glossary, Sources, the incident/story index, the full glossary and the archive start collapsed.
+   Tap the heading to open; links that point inside a closed section open it automatically. */
+(function(){
+  function wanted(s){
+    if(s.hidden||s.classList.contains('cb-col'))return false;
+    if(['incidents','glossary','archive'].indexOf(s.id)>=0||s.classList.contains('sources'))return true;
+    var h=s.querySelector(':scope > h2');return !!h&&h.textContent.trim()==='Glossary';
+  }
+  function setOpen(s,o){s.classList.toggle('cb-open',o);var b=s.querySelector(':scope > h2 .cb-tog');if(b)b.setAttribute('aria-expanded',o?'true':'false');}
+  function prep(s){
+    var h=s.querySelector(':scope > h2');if(!h)return;
+    s.classList.add('cb-col');
+    var body=document.createElement('div');body.className='cb-body';
+    while(h.nextSibling)body.appendChild(h.nextSibling);
+    s.appendChild(body);
+    var b=document.createElement('button');b.type='button';b.className='cb-tog';b.setAttribute('aria-expanded','false');
+    while(h.firstChild)b.appendChild(h.firstChild);
+    var hint=document.createElement('span');hint.className='cb-hint';hint.textContent='Tap to open';b.appendChild(hint);
+    h.appendChild(b);
+    b.addEventListener('click',function(){setOpen(s,!s.classList.contains('cb-open'));});
+  }
+  function scan(){[].forEach.call(document.querySelectorAll('section'),function(s){if(wanted(s))prep(s);});}
+  function reveal(){
+    var h=decodeURIComponent((location.hash||'').slice(1));if(!h)return;
+    var ids=[h,h.replace(/^d-\d{4}-\d{2}-\d{2}-?/,'')];
+    for(var i=0;i<ids.length;i++){
+      if(!ids[i])continue;var el=document.getElementById(ids[i]);if(!el)continue;
+      var s=el.classList.contains('cb-col')?el:el.closest('.cb-col');
+      if(s&&!s.classList.contains('cb-open')){setOpen(s,true);setTimeout(function(){el.scrollIntoView({block:'start'});},30);}
+      if(el.tagName==='DETAILS')el.open=true;
+      return;
+    }
+  }
+  scan();
+  new MutationObserver(function(){scan();}).observe(document.body,{childList:true,subtree:true});
+  window.addEventListener('hashchange',function(){setTimeout(reveal,80);});
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="#"]');if(a)setTimeout(reveal,120);});
+  setTimeout(reveal,150);
+})();
+</script>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){});
+  /* Save every brief for offline reading each time the app opens online; on Android also refresh in the background. */
+  navigator.serviceWorker.ready.then(function(reg){
+    if(navigator.onLine&&reg.active)reg.active.postMessage('save-briefs');
+    if('periodicSync' in reg){try{reg.periodicSync.register('save-briefs',{minInterval:12*60*60*1000}).catch(function(){});}catch(e){}}
+  }).catch(function(){});});}</script>
+</body>
+</html>
