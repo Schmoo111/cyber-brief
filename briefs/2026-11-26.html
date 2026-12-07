@@ -284,6 +284,12 @@ section:has(> h2 .n){padding-top:12px}
   th,td{padding:9px 10px}
 }
 
+header .briefnav{position:absolute;top:10px;right:10px;z-index:1;display:flex;gap:3px;padding:3px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.24);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+header .briefnav .bp{font:600 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;line-height:1.3;padding:5px 11px;border-radius:999px;color:var(--on-brand);text-decoration:none}
+header .briefnav a.bp:hover{background:rgba(255,255,255,.22)}
+header .briefnav .bp.on{background:#fff;color:var(--brand)}
+@media (max-width:420px){header .briefnav{top:8px;right:8px}header .briefnav .bp{padding:4px 8px;font-size:10px;letter-spacing:.04em}}
+
 </style>
 </head>
 <body>
@@ -294,7 +300,7 @@ section:has(> h2 .n){padding-top:12px}
   <h1>Cyber Brief</h1>
   <p class="dateline">Thursday 26 November 2026 · Edition 9</p>
   <div class="meta headmeta">Compiled ~05:55 UTC; covers roughly 25–26 Nov. <details class="more"><summary>More</summary><p>Built from live web search. Technical terms are explained in the glossary at the end.</p></details></div>
-<a class="sisterpill" href="https://ai.availabiliti.com/" target="_blank" rel="noopener" aria-label="Open the AI Brief">AI Brief ↗</a></header>
+<nav class="briefnav" aria-label="Briefs"><span class="bp on" aria-current="page">Cyber</span><a class="bp" href="https://ai.availabiliti.com/" target="_blank" rel="noopener">AI</a><a class="bp" href="https://claude.ai/artifact/UapVoT3C6QT6rS6EFGwAkz" target="_blank" rel="noopener">PQC</a></nav></header>
 <div class="player" role="region" aria-label="Audio briefing" data-date="2026-11-26" data-base="../" data-voices="emma" data-voice="emma">
   <div class="lbl"><strong>Listen to the brief</strong><span id="dur">Spoken summary</span></div>
   <button type="button" class="rate" id="rate" aria-label="Playback speed, 1 times">1×</button>
