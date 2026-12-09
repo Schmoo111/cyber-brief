@@ -32,6 +32,8 @@ img{max-width:100%}
   --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
   --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  /* Masthead banner: the violet of the key icon's background (same in light and dark mode) */
+  --banner:#7d08e1; --banner-2:#9216ea;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#141020; --surface:#1d182c; --fg:#ece8f6; --muted:#a69ebd; --line:#312a48;
@@ -61,7 +63,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--warm);outline-offse
 
 /* Masthead */
 header{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:8px;padding:22px 22px 20px;border-radius:18px;color:var(--on-brand);
-  background:radial-gradient(120% 140% at 100% 0%,var(--brand-2) 0%,var(--brand) 60%);box-shadow:var(--shadow)}
+  background:radial-gradient(120% 140% at 100% 0%,var(--banner-2) 0%,var(--banner) 60%);box-shadow:var(--shadow)}
 header::after{content:"";position:absolute;right:-14px;bottom:-18px;width:150px;height:150px;opacity:.16;pointer-events:none;
   background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg transform='rotate(40 50 50)'%3E%3Cpolygon points='50,4 56,14 56,62 44,62 44,14' fill='white'/%3E%3Crect x='28' y='62' width='44' height='7' rx='3.5' fill='%23ef8a2b'/%3E%3Crect x='46' y='69' width='8' height='18' rx='2' fill='white'/%3E%3Ccircle cx='50' cy='91' r='6' fill='%23ef8a2b'/%3E%3C/g%3E%3C/svg%3E")}
 header .eyebrow{color:var(--warm-on-brand)}
@@ -300,7 +302,7 @@ header .briefnav .bp.on{background:#fff;color:var(--brand)}
   <h1>Cyber Brief</h1>
   <p class="dateline">Tuesday 24 November 2026 · Edition 7</p>
   <div class="meta headmeta">Compiled ~05:50 UTC; covers roughly 23–24 Nov. <details class="more"><summary>More</summary><p>Built from live web search. Technical terms are explained in the glossary at the end.</p></details></div>
-<nav class="briefnav" aria-label="Briefs"><span class="bp on" aria-current="page">Cyber</span><a class="bp" href="https://ai.availabiliti.com/" target="_blank" rel="noopener">AI</a><a class="bp" href="https://claude.ai/artifact/UapVoT3C6QT6rS6EFGwAkz" target="_blank" rel="noopener">PQC</a></nav></header>
+<nav class="briefnav" aria-label="Briefs"><span class="bp on" aria-current="page">Cyber</span><a class="bp" href="https://ai.availabiliti.com/" target="_blank" rel="noopener">AI</a><a class="bp" href="https://pqc.availabiliti.com/" target="_blank" rel="noopener">PQC</a></nav></header>
 <div class="player" role="region" aria-label="Audio briefing" data-date="2026-11-24" data-base="../" data-voices="emma" data-voice="emma">
   <div class="lbl"><strong>Listen to the brief</strong><span id="dur">Spoken summary</span></div>
   <button type="button" class="rate" id="rate" aria-label="Playback speed, 1 times">1×</button>
