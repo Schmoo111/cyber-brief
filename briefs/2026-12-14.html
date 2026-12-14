@@ -301,7 +301,7 @@ header .briefnav .bp.on{background:#fff;color:var(--brand)}
   <span class="eyebrow">Daily threat intelligence · Global banking</span>
   <h1>Cyber Brief</h1>
   <p class="dateline">Monday 14 December 2026 · Edition 27</p>
-  <div class="meta headmeta">Compiled ~06:00 UTC; covers roughly 13–14 Dec, plus two UK financial stories not covered earlier. <details class="more"><summary>More</summary><p>Built from live web search. Technical terms are explained in the glossary at the end.</p></details></div>
+  <div class="meta headmeta">Compiled ~06:00 UTC; covers roughly 13–14 Dec, plus two UK financial stories not covered earlier. <details class="more"><summary>More</summary><p>Built from live web search. Technical terms are explained in the glossary at the end. · Updated 3:30 pm ET</p></details></div>
 <nav class="briefnav" aria-label="Briefs"><span class="bp on" aria-current="page">Cyber</span><a class="bp" href="https://ai.availabiliti.com/" target="_blank" rel="noopener">AI</a><a class="bp" href="https://pqc.availabiliti.com/" target="_blank" rel="noopener">PQC</a></nav></header>
 <div class="player" role="region" aria-label="Audio briefing" data-date="2026-12-14" data-base="../" data-voices="emma,boss" data-voice="emma">
   <div class="lbl"><strong>Listen to the brief</strong><span id="dur">Spoken summary</span></div>
@@ -348,6 +348,75 @@ header .briefnav .bp.on{background:#fff;color:var(--brand)}
 })();
 </script>
 
+<section class="latest">
+  <h2>Latest updates</h2>
+  <div class="update">
+    <h3>Update at 3:30 pm ET, 14 December</h3>
+    <ul>
+      <li><strong>Police took down the Akira ransomware gang</strong>, seizing about 300 servers and domains and over $3 million in crypto; one arrest in Romania.<sup><a href="https://therecord.media/akira-ransomware-takedown" target="_blank" rel="noopener">[17]</a></sup></li>
+      <li><strong>The NemesIIS web-server flaw has now led to confirmed breaches</strong> at crypto site Etherscan and on 81 US government servers.<sup><a href="https://thehackernews.com/2026/12/etherscan-says-attackers-exploited.html" target="_blank" rel="noopener">[19]</a><a href="https://www.securityweek.com/us-government-servers-hacked-via-nemesiis-flaw-in-ai-driven-attacks/" target="_blank" rel="noopener">[22]</a></sup></li>
+      <li><strong>The UK says Russia's FSB "almost certainly" attacked a British energy firm in June</strong> and sanctioned the unit.<sup><a href="https://therecord.media/uk-blames-fsb-for-energy-cyberattack" target="_blank" rel="noopener">[18]</a></sup></li>
+      <li><strong>Also new:</strong> a fixed Microsoft 365 loophole let scammers send "authenticated" email as UBS and 100+ brands; Deloitte payroll data (including bank details) was stolen; APEXX hit Jet2 and Virgin Atlantic too.<sup><a href="https://thehackernews.com/2026/12/microsoft-365-flaw-let-attackers-spoof.html" target="_blank" rel="noopener">[21]</a><a href="https://www.securityweek.com/deloitte-notifies-us-employees-of-payroll-data-breach/" target="_blank" rel="noopener">[20]</a><a href="https://therecord.media/poland-airline-cyberattack-europe" target="_blank" rel="noopener">[24]</a></sup></li>
+    </ul>
+    <div class="incidents">
+      <article class="incident high" data-incident="akira-takedown" data-name="Akira ransomware takedown (Dec 2026)" id="inc-akira-takedown">
+        <div class="chips"><span class="chip sev">High</span><span class="chip">Confidence: High</span><span class="chip">Law enforcement</span></div>
+        <h3>Akira ransomware gang disrupted</h3>
+        <p class="ctx"><b>Background:</b> Akira, active since 2023, breaks into networks (often through VPNs, the secure remote-access gateways staff use), steals data and locks files until paid. Europol says it extorted over $381 million; past victims include a South African state bank and London Capital Group, a foreign-exchange broker.</p>
+        <dl>
+          <dt>Confirmed</dt><dd>The US Justice Department, FBI, Europol, the UK's National Crime Agency and 12 countries acted on 9 Dec: about 300 servers and domains seized, over $3 million in crypto recovered, up to 1,650 likely victims warned. A Ukrainian man who allegedly ran "bulletproof hosting" for the gang was arrested in Romania. Europol thinks the gang is likely Russia-based.<sup><a href="https://therecord.media/akira-ransomware-takedown" target="_blank" rel="noopener">[17]</a></sup></dd>
+          <dt>Why it matters</dt><dd>Disrupted gangs often regroup under new names. <b>Keep VPN patching and multi-factor sign-in on remote access as priorities.</b></dd>
+        </dl>
+      </article>
+      <article class="incident crit" data-incident="nemesiis" data-name="NemesIIS .NET / IIS remote code execution (CVE-2026-142748)" id="inc-nemesiis">
+        <div class="chips"><span class="chip sev">Critical</span><span class="chip">Confidence: High</span><span class="chip">Update</span></div>
+        <h3>NemesIIS: Etherscan and US government servers breached</h3>
+        <p class="ctx"><b>Background:</b> NemesIIS is a flaw in Microsoft's .NET web software that lets an attacker take over a Windows web server (IIS) with one web request. Attackers then steal the server's "machine key" so they keep access even after patching.</p>
+        <dl>
+          <dt>Confirmed</dt><dd><b>Etherscan</b>, a widely used website for looking up Ethereum transactions, says attackers exploited NemesIIS and a related flaw on some servers; it is rotating keys and warns users about phishing. Scope unknown.<sup><a href="https://thehackernews.com/2026/12/etherscan-says-attackers-exploited.html" target="_blank" rel="noopener">[19]</a></sup></dd>
+          <dt>Reported</dt><dd>Security firm Infrawatch found web shells on 81 US government servers (65 bodies, including federal agencies and courts), planted within 13 hours on 9–10 Dec, likely using the ARTEX AI attack tool. It assesses a Chinese-speaking actor as "likely" (single source).<sup><a href="https://www.securityweek.com/us-government-servers-hacked-via-nemesiis-flaw-in-ai-driven-attacks/" target="_blank" rel="noopener">[22]</a></sup></dd>
+          <dt>Why it matters</dt><dd><b>Patching alone is not enough: change machine keys and hunt for web shells on every IIS server.</b></dd>
+        </dl>
+      </article>
+      <article class="incident high" data-incident="m365-softseal" data-name="Microsoft 365 email spoofing loophole (SoftSeal)" id="inc-m365-softseal">
+        <div class="chips"><span class="chip sev">High</span><span class="chip">Confidence: High</span><span class="chip">Phishing</span></div>
+        <h3>Microsoft 365 loophole let scammers impersonate UBS and 100+ brands</h3>
+        <p class="ctx"><b>Background:</b> Email "authentication" checks (SPF, DMARC) are how receiving systems confirm a message really comes from the domain it claims.</p>
+        <dl>
+          <dt>Reported</dt><dd>Guardio Labs, a browser-security firm, found a campaign it calls SoftSeal that abused a Microsoft 365 filtering feature so Microsoft's own servers relayed forged mail that passed these checks. Tens of millions of emails since October; brands included UBS, Cisco and GitHub. Microsoft fixed it on 6 Dec and says no customer data was accessed.<sup><a href="https://thehackernews.com/2026/12/microsoft-365-flaw-let-attackers-spoof.html" target="_blank" rel="noopener">[21]</a></sup></dd>
+          <dt>Why it matters</dt><dd>Customers may have received "authenticated" fake bank emails. <b>Check whether your domains were spoofed and do not treat a passed check alone as proof.</b></dd>
+        </dl>
+      </article>
+      <article class="incident med" data-incident="deloitte-payroll" data-name="Deloitte US payroll data breach" id="inc-deloitte-payroll">
+        <div class="chips"><span class="chip sev">Medium</span><span class="chip">Confidence: High</span><span class="chip">Supplier</span></div>
+        <h3>Deloitte: US staff payroll data stolen</h3>
+        <p class="ctx"><b>Background:</b> Deloitte is one of the "Big Four" audit and consulting firms, a supplier to most large banks.</p>
+        <dl><dt>Confirmed</dt><dd>An unauthorised party accessed US payroll records: Social Security numbers, birth dates, bank account and routing numbers and corporate card numbers. Found 21 Sept; staff told 10 Dec. Deloitte says no client data or systems were affected. Number affected and attacker unknown.<sup><a href="https://www.securityweek.com/deloitte-notifies-us-employees-of-payroll-data-breach/" target="_blank" rel="noopener">[20]</a></sup></dd></dl>
+      </article>
+      <article class="incident high" data-incident="apexx-ryanair" data-name="APEXX payment provider breach (Ryanair passengers)" id="inc-apexx-ryanair">
+        <div class="chips"><span class="chip sev">High</span><span class="chip">Confidence: High</span><span class="chip">Update</span></div>
+        <h3>APEXX breach widens; LOT hit through a different supplier</h3>
+        <dl><dt>Confirmed</dt><dd>Besides about 500,000 Ryanair passengers, APEXX's breach affected about 75,000 Jet2 customers (payment data for 23) and about 100 Virgin Atlantic customers. Separately, Poland's LOT airline lost data after attackers used logins stolen from a complaints-handling supplier; LOT says this is unrelated to APEXX.<sup><a href="https://therecord.media/poland-airline-cyberattack-europe" target="_blank" rel="noopener">[24]</a></sup></dd></dl>
+      </article>
+      <article class="incident med" data-incident="uk-fsb-energy" data-name="UK attributes June energy-sector attack to Russia's FSB" id="inc-uk-fsb-energy">
+        <div class="chips"><span class="chip sev">Medium</span><span class="chip">Confidence: High</span><span class="chip">State activity</span></div>
+        <h3>UK names Russia's FSB for energy attack</h3>
+        <dl><dt>Confirmed</dt><dd>The UK government says FSB Centre 16 (a Russian intelligence signals unit) "almost certainly" attacked an unnamed energy firm in June; impact was limited and supply was never at risk. The unit was sanctioned. Russia called the claims groundless.<sup><a href="https://therecord.media/uk-blames-fsb-for-energy-cyberattack" target="_blank" rel="noopener">[18]</a></sup></dd>
+        <dt>Why it matters</dt><dd>A rare public UK attribution of a destructive-intent attack on critical infrastructure; expect more scrutiny of operational resilience.</dd></dl>
+      </article>
+      <article class="incident med" data-incident="mitel-micollab" data-name="Mitel MiCollab exploited flaws (Dec 2026)" id="inc-mitel-micollab">
+        <div class="chips"><span class="chip sev">Medium</span><span class="chip">Confidence: High</span><span class="chip">Vulnerability</span></div>
+        <h3>Mitel phone-conferencing servers under attack, new fixes pending</h3>
+        <dl><dt>Confirmed</dt><dd>Mitel, which sells business phone systems, says newly found flaws in MiCollab (its calling and conferencing server) are being exploited; full patches are not out yet, so it issued a revised "hardening script" (a settings change that closes the gap). Researchers saw attempts to plant web shells on 13 Dec.<sup><a href="https://thehackernews.com/2026/12/mitel-issues-revised-micollab-hardening.html" target="_blank" rel="noopener">[23]</a></sup> <b>Run the script and keep the conferencing component off the internet.</b></dd></dl>
+      </article>
+      <article class="incident med" data-incident="mailbird-installer" data-name="Mailbird email app installers carried malware" id="inc-mailbird-installer">
+        <div class="chips"><span class="chip sev">Medium</span><span class="chip">Confidence: High</span><span class="chip">Supply chain</span></div>
+        <h3>Malware in official Mailbird email-app downloads</h3>
+        <dl><dt>Confirmed</dt><dd>Some official Windows installers and updates of the Mailbird Next email app (version 4.38.2) carried malware giving attackers access to the computer. Version 4.39.1 removes it.<sup><a href="https://thehackernews.com/2026/12/malware-found-in-official-mailbird.html" target="_blank" rel="noopener">[25]</a></sup> <b>Find any installs on staff machines and update.</b></dd></dl>
+      </article>
+    </div>
+  </div>
+</section>
 <section>
   <h2><span class="n">1</span>Top line</h2>
   <ul>
@@ -585,6 +654,12 @@ header .briefnav .bp.on{background:#fff;color:var(--brand)}
     <dt>Mitigation</dt><dd>A temporary setting that reduces risk until a proper fix is installed.</dd>
     <dt>Known Exploited Vulnerabilities (KEV)</dt><dd>CISA's list of flaws attackers are using, with fix deadlines for US agencies.</dd>
     <dt>Injunction</dt><dd>A court order stopping someone from doing something, such as sharing stolen data.</dd>
+    <dt>Bulletproof hosting</dt><dd>Web hosting that ignores abuse complaints and police requests, rented by criminals to run their servers.</dd>
+    <dt>Web shell</dt><dd>A small malicious file planted on a web server that lets an attacker send it commands through a browser.</dd>
+    <dt>Email authentication (SPF, DMARC)</dt><dd>Checks that confirm an email really comes from the domain it claims to be from.</dd>
+    <dt>Attribution</dt><dd>Publicly naming who is believed to be behind a cyberattack, usually with a stated level of confidence.</dd>
+    <dt>Hardening script</dt><dd>A vendor-supplied tool that changes settings to close a security gap until a full patch is ready.</dd>
+    <dt>Blockchain explorer</dt><dd>A website for looking up transactions and wallet addresses on a cryptocurrency network.</dd>
   </dl>
 </section>
 
@@ -607,6 +682,15 @@ header .briefnav .bp.on{background:#fff;color:var(--brand)}
     <li>The Hacker News, "NemesIIS Hackers Use ARTEX AI to Hunt for ASP.NET Keys That Could Preserve Post-Patch Access", 12 Dec 2026 <span class="tag">Secondary</span><br><a href="https://thehackernews.com/2026/12/nemesiis-hackers-use-artex-ai-to-hunt.html" target="_blank" rel="noopener">thehackernews.com/2026/12/nemesiis-hackers-use-artex-ai-to-hunt.html</a></li>
     <li>Microsoft Exchange Team, "Released: December 2026 Exchange Server Security Updates", updated 10 Dec 2026 <span class="tag">Primary</span><br><a href="https://techcommunity.microsoft.com/blog/exchange/released-december-2026-exchange-server-security-updates/4579442" target="_blank" rel="noopener">techcommunity.microsoft.com/blog/exchange/released-december-2026-exchange-server-security-updates/4579442</a></li>
     <li>CISA, "Cybersecurity Alerts &amp; Advisories" listing, checked 14 Dec 2026 <span class="tag">Primary</span><br><a href="https://www.cisa.gov/news-events/cybersecurity-advisories" target="_blank" rel="noopener">cisa.gov/news-events/cybersecurity-advisories</a></li>
+    <li>The Record, "International law enforcement maneuver takes down Akira ransomware gang", 14 Dec 2026 <span class="tag">Secondary</span><br><a href="https://therecord.media/akira-ransomware-takedown" target="_blank" rel="noopener">therecord.media/akira-ransomware-takedown</a></li>
+    <li>The Record, "UK blames Russia's FSB for cyberattack on energy sector, sanctions spy unit", 14 Dec 2026 <span class="tag">Secondary</span><br><a href="https://therecord.media/uk-blames-fsb-for-energy-cyberattack" target="_blank" rel="noopener">therecord.media/uk-blames-fsb-for-energy-cyberattack</a></li>
+    <li>The Hacker News, "Etherscan Says Attackers Exploited ASP.NET and IIS Flaws to Breach Some Servers", 14 Dec 2026 <span class="tag">Secondary</span><br><a href="https://thehackernews.com/2026/12/etherscan-says-attackers-exploited.html" target="_blank" rel="noopener">thehackernews.com/2026/12/etherscan-says-attackers-exploited.html</a></li>
+    <li>SecurityWeek, "Deloitte Notifies US Employees of Payroll Data Breach", 14 Dec 2026 <span class="tag">Secondary</span><br><a href="https://www.securityweek.com/deloitte-notifies-us-employees-of-payroll-data-breach/" target="_blank" rel="noopener">www.securityweek.com/deloitte-notifies-us-employees-of-payroll-data-breach/</a></li>
+    <li>The Hacker News, "Microsoft 365 Flaw Let Attackers Spoof Over 100 Brands and Bypass Email Authentication", 14 Dec 2026 <span class="tag">Secondary</span><br><a href="https://thehackernews.com/2026/12/microsoft-365-flaw-let-attackers-spoof.html" target="_blank" rel="noopener">thehackernews.com/2026/12/microsoft-365-flaw-let-attackers-spoof.html</a></li>
+    <li>SecurityWeek, "US Government Servers Hacked via NemesIIS Flaw in AI-Driven Attacks", 14 Dec 2026 <span class="tag">Secondary</span><br><a href="https://www.securityweek.com/us-government-servers-hacked-via-nemesiis-flaw-in-ai-driven-attacks/" target="_blank" rel="noopener">www.securityweek.com/us-government-servers-hacked-via-nemesiis-flaw-in-ai-driven-attacks/</a></li>
+    <li>The Hacker News, "Mitel Issues Revised MiCollab Hardening Script for Actively Exploited Flaws Ahead of Patches", 14 Dec 2026 <span class="tag">Secondary</span><br><a href="https://thehackernews.com/2026/12/mitel-issues-revised-micollab-hardening.html" target="_blank" rel="noopener">thehackernews.com/2026/12/mitel-issues-revised-micollab-hardening.html</a></li>
+    <li>The Record, "Poland's national airline confirms data theft as cyberattacks hit European aviation", 14 Dec 2026 <span class="tag">Secondary</span><br><a href="https://therecord.media/poland-airline-cyberattack-europe" target="_blank" rel="noopener">therecord.media/poland-airline-cyberattack-europe</a></li>
+    <li>The Hacker News, "Malware Found in Official Mailbird Email Client Installers and In-App Updates for Windows", 14 Dec 2026 <span class="tag">Secondary</span><br><a href="https://thehackernews.com/2026/12/malware-found-in-official-mailbird.html" target="_blank" rel="noopener">thehackernews.com/2026/12/malware-found-in-official-mailbird.html</a></li>
   </ol>
   <p class="meta" style="margin-top:10px">Automated open-source intelligence; verify before acting.</p>
 </section>
