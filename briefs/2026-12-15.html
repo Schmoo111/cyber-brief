@@ -301,7 +301,7 @@ header .briefnav .bp.on{background:#fff;color:var(--brand)}
   <span class="eyebrow">Daily threat intelligence · Global banking</span>
   <h1>Cyber Brief</h1>
   <p class="dateline">Tuesday 15 December 2026 · Edition 28</p>
-  <div class="meta headmeta">Compiled ~09:10 UTC; covers roughly 14–15 Dec, plus two bank-relevant stories from 10–11 Dec not covered earlier. <details class="more"><summary>More</summary><p>Built from live web search. Technical terms are explained in the glossary at the end.</p></details></div>
+  <div class="meta headmeta">Compiled ~09:10 UTC; covers roughly 14–15 Dec, plus two bank-relevant stories from 10–11 Dec not covered earlier. <details class="more"><summary>More</summary><p>Built from live web search. Technical terms are explained in the glossary at the end. · Updated 7:00 am ET</p></details></div>
 <nav class="briefnav" aria-label="Briefs"><span class="bp on" aria-current="page">Cyber</span><a class="bp" href="https://ai.availabiliti.com/" target="_blank" rel="noopener">AI</a><a class="bp" href="https://pqc.availabiliti.com/" target="_blank" rel="noopener">PQC</a></nav></header>
 <div class="player" role="region" aria-label="Audio briefing" data-date="2026-12-15" data-base="../" data-voices="emma,boss" data-voice="emma">
   <div class="lbl"><strong>Listen to the brief</strong><span id="dur">Spoken summary</span></div>
@@ -348,6 +348,40 @@ header .briefnav .bp.on{background:#fff;color:var(--brand)}
 })();
 </script>
 
+<section class="latest">
+  <h2>Latest updates</h2>
+  <div class="update">
+    <h3>Update at 7:00 am ET, 15 December</h3>
+    <ul>
+      <li><strong>NASA, the US Energy Department and the Patent Office are among about 80 US government bodies hacked through the NemesIIS web-server flaw</strong>, Reuters reports; NASA login details and mailbox files appear to have been taken. No banks are named.<sup><a href="https://www.yahoo.com/news/us/articles/cyber-attackers-exploit-microsoft-flaw-142005959.html" target="_blank" rel="noopener">[17]</a><a href="https://www.cityam.com/nasa-latest-victim-of-cyber-spree-as-hackers-exploit-microsoft-flaw/" target="_blank" rel="noopener">[18]</a></sup></li>
+      <li><strong>The EU sanctioned an Iranian military hacking unit</strong> over November attacks that switched off refrigeration at about 700 French supermarkets and caused at least 15 fires.<sup><a href="https://therecord.media/iran-cyberattacks-france-eu" target="_blank" rel="noopener">[19]</a></sup></li>
+      <li><strong>AJ Bell shares closed 3.2% lower</strong> after its breach disclosure; it has also reported the incident to Report Fraud, the UK's fraud reporting service.<sup><a href="https://www.asktraders.com/analysis/aj-bell-confirms-cyber-attack-shares-fall-3/" target="_blank" rel="noopener">[20]</a></sup></li>
+      <li>No new CISA exploited-flaw alerts this morning. Oracle's December security update is still expected later today, US time.</li>
+    </ul>
+    <div class="incidents">
+      <article class="incident crit" data-incident="nemesiis" data-name="NemesIIS .NET / IIS remote code execution (CVE-2026-142748)" id="inc-nemesiis">
+        <div class="chips"><span class="chip sev">Critical</span><span class="chip">Confidence: Medium</span><span class="chip">Update</span></div>
+        <h3>NemesIIS: NASA and Energy Department named among victims</h3>
+        <p class="ctx"><b>Background:</b> NemesIIS is a flaw in Microsoft's .NET web software that lets an attacker take over a Windows web server (IIS, Microsoft's web server software) with a single web request. Microsoft fixed it on 8 Dec; exploit instructions appeared publicly the next morning and the first break-in followed within hours.<sup><a href="https://www.yahoo.com/news/us/articles/cyber-attackers-exploit-microsoft-flaw-142005959.html" target="_blank" rel="noopener">[17]</a></sup></p>
+        <dl>
+          <dt>Reported</dt><dd>Reuters reviewed files two hackers accidentally left exposed online. They name NASA, the Department of Energy, the US Patent and Trademark Office, the National Park Service, federal courts and two nuclear research sites among nearly 80 government bodies; researchers link more than 300 potential victims to the pair. For NASA, the files appear to show stolen login credentials and mailbox files.<sup><a href="https://www.yahoo.com/news/us/articles/cyber-attackers-exploit-microsoft-flaw-142005959.html" target="_blank" rel="noopener">[17]</a><a href="https://www.cityam.com/nasa-latest-victim-of-cyber-spree-as-hackers-exploit-microsoft-flaw/" target="_blank" rel="noopener">[18]</a></sup></dd>
+          <dt>Confirmed</dt><dd>The Patent and Trademark Office says it suffered "a deliberate intrusion" on 11 Dec but its impact was "very limited". The Energy Department says it has taken steps to secure its systems; Kentucky's state government isolated an affected server. NASA had not commented.<sup><a href="https://www.yahoo.com/news/us/articles/cyber-attackers-exploit-microsoft-flaw-142005959.html" target="_blank" rel="noopener">[17]</a></sup></dd>
+          <dt>Actor</dt><dd>Unidentified. Security firm SOCRadar says some notes were partly in Simplified Chinese but that this alone does not show who is responsible, and it has low-to-moderate confidence that an AI attack tool (possibly ARTEX) did much of the work. Microsoft says it sees attackers using such tools to find vulnerable servers at scale.<sup><a href="https://www.yahoo.com/news/us/articles/cyber-attackers-exploit-microsoft-flaw-142005959.html" target="_blank" rel="noopener">[17]</a></sup></dd>
+          <dt>Why it matters</dt><dd>The flaw went from patch to mass break-ins in under a day. <b>Confirm every internet-facing IIS server, including suppliers' and test systems, is patched, has new machine keys and has been checked for web shells.</b></dd>
+        </dl>
+      </article>
+      <article class="incident med" data-incident="eu-iran-shahid-kaveh" data-name="EU sanctions Iran's Shahid Kaveh cyber unit (French refrigeration attacks)" id="inc-eu-iran-shahid-kaveh">
+        <div class="chips"><span class="chip sev">Medium</span><span class="chip">Confidence: High</span><span class="chip">Government · EU</span></div>
+        <h3>EU sanctions Iranian unit behind French supermarket attacks</h3>
+        <p class="ctx"><b>Background:</b> Shahid Kaveh is a cyber unit of Iran's Islamic Revolutionary Guard Corps (IRGC), the country's elite military force. The US has previously linked it to the "CyberAv3ngers" hacking persona, known for attacking industrial control systems (the computers that run physical equipment such as refrigeration plants).<sup><a href="https://therecord.media/iran-cyberattacks-france-eu" target="_blank" rel="noopener">[19]</a></sup></p>
+        <dl>
+          <dt>Confirmed</dt><dd>On 14 Dec the Council of the EU imposed an asset freeze and travel ban on the unit and three officers. The EU says its attacks on refrigeration at about 700 French supermarkets in November, and on small hydroelectric sites, caused heavy stock losses and at least 15 fires. French authorities attributed the attacks to the unit; Paris prosecutors have requested international arrest warrants. Iran did not publicly respond.<sup><a href="https://therecord.media/iran-cyberattacks-france-eu" target="_blank" rel="noopener">[19]</a></sup></dd>
+          <dt>Why it matters</dt><dd>A state-linked group is willing to cause physical damage in Europe. <b>Check that building systems at your offices and data centres (cooling, power, access control) are not reachable from the internet.</b></dd>
+        </dl>
+      </article>
+    </div>
+  </div>
+</section>
 <section>
   <h2><span class="n">1</span>Top line</h2>
   <ul>
@@ -570,6 +604,12 @@ header .briefnav .bp.on{background:#fff;color:var(--brand)}
     <dt>Post-quantum cryptography</dt><dd>New encryption designed to resist future quantum computers, which could break today's methods.</dd>
     <dt>Blackout period</dt><dd>A time when retirement-plan members cannot change or withdraw their savings.</dd>
     <dt>Two-step verification</dt><dd>A login that needs a second proof, such as a code or approval on your phone, as well as your password.</dd>
+    <dt>IIS</dt><dd>Internet Information Services, Microsoft's web server software for running websites on Windows.</dd>
+    <dt>Web shell</dt><dd>A small malicious program planted on a web server that lets an attacker control it remotely.</dd>
+    <dt>Login credentials</dt><dd>The usernames and passwords (or similar secrets) used to sign in to a system.</dd>
+    <dt>IRGC</dt><dd>Iran's Islamic Revolutionary Guard Corps, an elite military force that also runs cyber units.</dd>
+    <dt>Industrial control system</dt><dd>Computers that run physical equipment such as refrigeration, power or factory machinery.</dd>
+    <dt>Asset freeze and travel ban</dt><dd>Sanctions that block a person's or group's money in the sanctioning countries and bar them from entering.</dd>
   </dl>
 </section>
 
@@ -592,6 +632,10 @@ header .briefnav .bp.on{background:#fff;color:var(--brand)}
     <li>Kudelski Security, "IIS2Bleed: Microsoft Windows HTTP.sys out-of-bounds read", 9 Dec 2026 <span class="tag">Primary</span><br><a href="https://kudelskisecurity.com/research/iis2bleed" target="_blank" rel="noopener">kudelskisecurity.com/research/iis2bleed</a></li>
     <li>Help Net Security, "Exchange Server OWA zero-day exploited via crafted emails, no patch yet (CVE-2026-145693)", 7 Dec 2026 <span class="tag">Secondary</span><br><a href="https://www.helpnetsecurity.com/2026/12/07/exchange-server-zero-day-cve-2026-145693-exploited/" target="_blank" rel="noopener">helpnetsecurity.com/2026/12/07/exchange-server-zero-day-cve-2026-145693-exploited/</a></li>
     <li>ANE Asia, "Weekly CVE Watch — 15 December 2026" <span class="tag">Secondary</span><br><a href="https://aneasia.com/resources/news/weekly-cve-watch-2026-12-15/" target="_blank" rel="noopener">aneasia.com/resources/news/weekly-cve-watch-2026-12-15/</a></li>
+    <li>Newsweek via Yahoo News, "Cyber attackers exploit Microsoft flaw to hack federal agencies: report", 14 Dec 2026 (summarising Reuters) <span class="tag">Secondary</span><br><a href="https://www.yahoo.com/news/us/articles/cyber-attackers-exploit-microsoft-flaw-142005959.html" target="_blank" rel="noopener">yahoo.com/news/us/articles/cyber-attackers-exploit-microsoft-flaw-142005959.html</a></li>
+    <li>City AM, "Nasa latest victim of cyber spree as hackers exploit Microsoft flaw", 14 Dec 2026 <span class="tag">Secondary</span><br><a href="https://www.cityam.com/nasa-latest-victim-of-cyber-spree-as-hackers-exploit-microsoft-flaw/" target="_blank" rel="noopener">cityam.com/nasa-latest-victim-of-cyber-spree-as-hackers-exploit-microsoft-flaw/</a></li>
+    <li>The Record, "EU sanctions Iranian cyber unit over fridge sabotage attacks in France", 14 Dec 2026 <span class="tag">Secondary</span><br><a href="https://therecord.media/iran-cyberattacks-france-eu" target="_blank" rel="noopener">therecord.media/iran-cyberattacks-france-eu</a></li>
+    <li>AskTraders, "AJ Bell Confirms Cyber Attack, Shares Fall 3%", 14 Dec 2026 <span class="tag">Secondary</span><br><a href="https://www.asktraders.com/analysis/aj-bell-confirms-cyber-attack-shares-fall-3/" target="_blank" rel="noopener">asktraders.com/analysis/aj-bell-confirms-cyber-attack-shares-fall-3/</a></li>
   </ol>
   <p class="meta" style="margin-top:10px">Automated open-source intelligence; verify before acting.</p>
 </section>
