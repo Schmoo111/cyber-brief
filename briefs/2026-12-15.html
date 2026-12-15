@@ -301,7 +301,7 @@ header .briefnav .bp.on{background:#fff;color:var(--brand)}
   <span class="eyebrow">Daily threat intelligence · Global banking</span>
   <h1>Cyber Brief</h1>
   <p class="dateline">Tuesday 15 December 2026 · Edition 28</p>
-  <div class="meta headmeta">Compiled ~09:10 UTC; covers roughly 14–15 Dec, plus two bank-relevant stories from 10–11 Dec not covered earlier. <details class="more"><summary>More</summary><p>Built from live web search. Technical terms are explained in the glossary at the end. · Updated 7:00 am ET</p></details></div>
+  <div class="meta headmeta">Compiled ~09:10 UTC; covers roughly 14–15 Dec, plus two bank-relevant stories from 10–11 Dec not covered earlier. <details class="more"><summary>More</summary><p>Built from live web search. Technical terms are explained in the glossary at the end. · Updated 7:00 am ET · 12:00 pm ET</p></details></div>
 <nav class="briefnav" aria-label="Briefs"><span class="bp on" aria-current="page">Cyber</span><a class="bp" href="https://ai.availabiliti.com/" target="_blank" rel="noopener">AI</a><a class="bp" href="https://pqc.availabiliti.com/" target="_blank" rel="noopener">PQC</a></nav></header>
 <div class="player" role="region" aria-label="Audio briefing" data-date="2026-12-15" data-base="../" data-voices="emma,boss" data-voice="emma">
   <div class="lbl"><strong>Listen to the brief</strong><span id="dur">Spoken summary</span></div>
@@ -350,6 +350,64 @@ header .briefnav .bp.on{background:#fff;color:var(--brand)}
 
 <section class="latest">
   <h2>Latest updates</h2>
+  <div class="update">
+    <h3>Update at 12:00 pm ET, 15 December</h3>
+    <ul>
+      <li><strong>Redsys, the company that processes card payments for Spain's major banks, says card details for about 500,000 cards were stolen</strong> from online shop payment pages between 27 and 30 November. Bank sources quoted in Spanish media put the figure at two to three million (Unverified).<sup><a href="https://www.xataka.com/seguridad/redsys-confirma-ciberataque-unas-500-000-tarjetas-bancarias-potencialmente-afectadas-espana" target="_blank" rel="noopener">[21]</a></sup></li>
+      <li><strong>NemesIIS has become a self-spreading "worm"</strong>: security firm ESET found malware that scans the internet for unpatched Windows web servers and infects them automatically; one firm counts at least 3,395 hacked servers in about 3,066 organisations.<sup><a href="https://thehackernews.com/2026/12/self-spreading-worm-exploits-critical.html" target="_blank" rel="noopener">[22]</a></sup></li>
+      <li><strong>Hundreds of companies were hit by a poisoned software update</strong> from German engine maker Deutz, Microsoft says, and <strong>19 fake Firefox add-ons</strong> were caught stealing corporate banking logins and one-time codes from Banco do Brasil business customers.<sup><a href="https://www.securityweek.com/supply-chain-attack-on-engine-manufacturer-impacts-hundreds-of-organizations/" target="_blank" rel="noopener">[23]</a><a href="https://thehackernews.com/2026/12/19-malicious-firefox-extensions-target.html" target="_blank" rel="noopener">[25]</a></sup></li>
+      <li>Also: a suspected AI attack tool broke into a Citrix NetScaler device within hours using a recently fixed flaw, and Apple fixed 347 flaws across its devices.<sup><a href="https://thehackernews.com/2026/12/suspected-ai-agent-exploits-critical.html" target="_blank" rel="noopener">[24]</a><a href="https://www.securityweek.com/vulnerability-exploited-in-chrome-among-347-fixed-by-apple/" target="_blank" rel="noopener">[26]</a></sup> No new CISA exploited-flaw alerts today. Oracle's December update was due today but its contents could not be retrieved.</li>
+    </ul>
+    <div class="incidents">
+      <article class="incident crit" data-incident="redsys" data-name="Redsys card data theft (Spain)" id="inc-redsys">
+        <div class="chips"><span class="chip sev">Critical</span><span class="chip">Confidence: High</span><span class="chip">Payments · EU</span></div>
+        <h3>Redsys: card details stolen from online checkouts in Spain</h3>
+        <p class="ctx"><b>Background:</b> Redsys is a Spanish payments-technology company owned by banks; all major Spanish banks use it to issue and process cards, and it handled over 3.2 billion online payments in 2025. A "payment gateway" is the service that takes your card details when you pay on a shop's website and passes them to the bank. Here, attackers intercepted card details as shoppers typed them in, a technique often called "skimming" or "formjacking".<sup><a href="https://www.xataka.com/seguridad/redsys-confirma-ciberataque-unas-500-000-tarjetas-bancarias-potencialmente-afectadas-espana" target="_blank" rel="noopener">[21]</a></sup></p>
+        <dl>
+          <dt>Confirmed</dt><dd>Redsys says it detected and stopped the intrusion on 30 November but disclosed it only on 14 December. About 500,000 cards (under 0.34% of cards on its system) used for online purchases where the card number was typed in by hand between 27 and 30 November had the full card number, expiry date and three-digit security code (CVV) taken. It says names were not exposed, card-terminal payments, Bizum and saved-card purchases were not affected, and no fraud linked to the breach has been confirmed. It has informed the Bank of Spain, the data protection authority and national cyber bodies.<sup><a href="https://www.xataka.com/seguridad/redsys-confirma-ciberataque-unas-500-000-tarjetas-bancarias-potencialmente-afectadas-espana" target="_blank" rel="noopener">[21]</a></sup></dd>
+          <dt>Reported</dt><dd>Spanish newspaper El Confidencial, citing bank sources, says two to three million cards were affected, that names were exposed, and that banks blocked fraud attempts worth €200–300 million (Unverified; Redsys disputes the names). Some banks have reissued cards.<sup><a href="https://www.xataka.com/seguridad/redsys-confirma-ciberataque-unas-500-000-tarjetas-bancarias-potencialmente-afectadas-espana" target="_blank" rel="noopener">[21]</a></sup></dd>
+          <dt>Actor</dt><dd>Unknown; how the attackers got in has not been disclosed.</dd>
+          <dt>Why it matters</dt><dd>A shared processor for a whole national card market was breached during the Black Friday rush. <b>If your bank issues cards used in Spain, check with your card schemes whether your cards are on the compromised list, and expect "reset your card" phishing.</b></dd>
+        </dl>
+      </article>
+      <article class="incident crit" data-incident="nemesiis" data-name="NemesIIS .NET / IIS remote code execution (CVE-2026-142748)" id="inc-nemesiis">
+        <div class="chips"><span class="chip sev">Critical</span><span class="chip">Confidence: High</span><span class="chip">Update</span></div>
+        <h3>NemesIIS now spreads by itself</h3>
+        <p class="ctx"><b>Background:</b> A "worm" is malware that copies itself from one computer to the next with no human involved. This one picks a country at random, scans its internet addresses for Windows web servers (IIS) that lack the 8 December fix, breaks in and installs more malware.<sup><a href="https://thehackernews.com/2026/12/self-spreading-worm-exploits-critical.html" target="_blank" rel="noopener">[22]</a></sup></p>
+        <dl>
+          <dt>Reported</dt><dd>ESET disclosed the worm. Huntress counts at least 3,395 hacked servers in about 3,066 organisations as of 12 Dec. Payloads seen across NemesIIS campaigns include remote-control tools, cryptocurrency miners, password stealers and Mallox, Weaxor and Sorry ransomware; some attacks add a hidden administrator account called "nmsadm". Security firm Sophos warns planted web shells can read machine keys, so attackers may keep access after patching. No banks are named.<sup><a href="https://thehackernews.com/2026/12/self-spreading-worm-exploits-critical.html" target="_blank" rel="noopener">[22]</a></sup></dd>
+          <dt>Why it matters</dt><dd>Unpatched servers will now be found automatically. <b>Patch and restart, then look for web shells and unknown admin accounts, and change machine keys and passwords on any server that was exposed.</b></dd>
+        </dl>
+      </article>
+      <article class="incident high" data-incident="deutz-serdia" data-name="Deutz SerDia update supply-chain attack" id="inc-deutz-serdia">
+        <div class="chips"><span class="chip sev">High</span><span class="chip">Confidence: Medium</span><span class="chip">Supply chain</span></div>
+        <h3>Poisoned engine-diagnostic updates stole logins at hundreds of firms</h3>
+        <p class="ctx"><b>Background:</b> Deutz is a German maker of industrial engines; its SerDia software lets mechanics diagnose engines. In a "supply-chain attack", criminals poison a trusted supplier's software so that customers install the malware themselves.<sup><a href="https://www.securityweek.com/supply-chain-attack-on-engine-manufacturer-impacts-hundreds-of-organizations/" target="_blank" rel="noopener">[23]</a></sup></p>
+        <dl>
+          <dt>Reported</dt><dd>Attackers took over a separate website that serves SerDia updates (not deutz.com) and from 2 December pushed malicious updates. Microsoft estimates over a thousand devices at hundreds of companies were infected; the malware stole browser logins and cookies, VPN and email passwords, and cloud and developer keys. Microsoft says the attack was likely automated with an AI attack framework possibly derived from ARTEX. No financial-sector victims are named.<sup><a href="https://www.securityweek.com/supply-chain-attack-on-engine-manufacturer-impacts-hundreds-of-organizations/" target="_blank" rel="noopener">[23]</a></sup></dd>
+          <dt>Why it matters</dt><dd>Niche industrial software can reach banks' suppliers and leased equipment fleets. <b>Ask key suppliers whether they use SerDia, and treat logins from infected machines as stolen.</b></dd>
+        </dl>
+      </article>
+      <article class="incident high" data-incident="firefox-bb-extensions" data-name="Malicious Firefox add-ons targeting Banco do Brasil business banking" id="inc-firefox-bb-extensions">
+        <div class="chips"><span class="chip sev">High</span><span class="chip">Confidence: Medium</span><span class="chip">Banking fraud · Brazil</span></div>
+        <h3>Fake Firefox add-ons stole corporate banking codes</h3>
+        <p class="ctx"><b>Background:</b> Banco do Brasil is one of Brazil's largest banks; BB Digital PJ is its online banking service for businesses. A "man-in-the-browser" trojan is malware inside the web browser that can read and change what the user sees on a banking site, for example by showing a fake box asking for a one-time code.<sup><a href="https://thehackernews.com/2026/12/19-malicious-firefox-extensions-target.html" target="_blank" rel="noopener">[25]</a></sup></p>
+        <dl>
+          <dt>Reported</dt><dd>Security firm Socket found 19 add-ons, posing as "diagnostic" tools and published from throwaway accounts between February and 7 December. Victims were apparently talked into installing them by fake bank or support staff. They stole logins, session cookies and one-time codes, and could delete themselves on command. Socket links the campaign to a Portuguese-speaking actor; only one add-on is confirmed removed by Mozilla.<sup><a href="https://thehackernews.com/2026/12/19-malicious-firefox-extensions-target.html" target="_blank" rel="noopener">[25]</a></sup></dd>
+          <dt>Why it matters</dt><dd>Corporate banking customers are being socially engineered into installing browser malware. <b>Remind business clients that your bank will never ask them to install software, and watch for new-device logins followed by payments.</b></dd>
+        </dl>
+      </article>
+      <article class="incident high" data-incident="citrix-netscaler-dec26" data-name="Citrix NetScaler six critical flaws (Dec 2026)" id="inc-citrix-netscaler-dec26">
+        <div class="chips"><span class="chip sev">High</span><span class="chip">Confidence: Low</span><span class="chip">Update</span></div>
+        <h3>Suspected AI agent exploits Citrix NetScaler SVM flaw</h3>
+        <p class="ctx"><b>Background:</b> Citrix NetScaler devices sit at the edge of company networks and handle remote access; the SVM is the management software for NetScaler hardware. CVE-2026-141110, fixed last week, lets an attacker skip the login on the SVM's management screen if they can reach it.<sup><a href="https://thehackernews.com/2026/12/suspected-ai-agent-exploits-critical.html" target="_blank" rel="noopener">[24]</a></sup></p>
+        <dl>
+          <dt>Reported</dt><dd>Defused Cyber, a firm that runs decoy systems, says on social media that a single AI testing tool used public exploit code, then spent six hours exploring, stealing configuration files and planting backdoors (Unverified, single source).<sup><a href="https://thehackernews.com/2026/12/suspected-ai-agent-exploits-critical.html" target="_blank" rel="noopener">[24]</a></sup></dd>
+          <dt>Why it matters</dt><dd><b>Upgrade NetScaler SVM to the latest fixed version and make sure its management interface is not reachable from the internet.</b></dd>
+        </dl>
+      </article>
+    </div>
+  </div>
   <div class="update">
     <h3>Update at 7:00 am ET, 15 December</h3>
     <ul>
@@ -610,6 +668,14 @@ header .briefnav .bp.on{background:#fff;color:var(--brand)}
     <dt>IRGC</dt><dd>Iran's Islamic Revolutionary Guard Corps, an elite military force that also runs cyber units.</dd>
     <dt>Industrial control system</dt><dd>Computers that run physical equipment such as refrigeration, power or factory machinery.</dd>
     <dt>Asset freeze and travel ban</dt><dd>Sanctions that block a person's or group's money in the sanctioning countries and bar them from entering.</dd>
+    <dt>Payment gateway</dt><dd>The service that takes your card details when you pay on a shop's website and passes them on for approval.</dd>
+    <dt>Formjacking (card skimming online)</dt><dd>Secretly capturing card details as a shopper types them into a website's payment form.</dd>
+    <dt>CVV</dt><dd>The three-digit security code on the back of a payment card.</dd>
+    <dt>Worm</dt><dd>Malware that spreads from computer to computer by itself, without anyone clicking anything.</dd>
+    <dt>Supply-chain attack</dt><dd>Poisoning a trusted supplier's software or update so that its customers install the attacker's code themselves.</dd>
+    <dt>Man-in-the-browser</dt><dd>Malware inside a web browser that can read and alter what the user sees and types on websites such as online banking.</dd>
+    <dt>Browser extension (add-on)</dt><dd>A small program added to a web browser; malicious ones can see everything on the pages you visit.</dd>
+    <dt>Session cookie</dt><dd>A small file that keeps you logged in to a website; if stolen, it can let someone else use your session without a password.</dd>
   </dl>
 </section>
 
@@ -636,6 +702,12 @@ header .briefnav .bp.on{background:#fff;color:var(--brand)}
     <li>City AM, "Nasa latest victim of cyber spree as hackers exploit Microsoft flaw", 14 Dec 2026 <span class="tag">Secondary</span><br><a href="https://www.cityam.com/nasa-latest-victim-of-cyber-spree-as-hackers-exploit-microsoft-flaw/" target="_blank" rel="noopener">cityam.com/nasa-latest-victim-of-cyber-spree-as-hackers-exploit-microsoft-flaw/</a></li>
     <li>The Record, "EU sanctions Iranian cyber unit over fridge sabotage attacks in France", 14 Dec 2026 <span class="tag">Secondary</span><br><a href="https://therecord.media/iran-cyberattacks-france-eu" target="_blank" rel="noopener">therecord.media/iran-cyberattacks-france-eu</a></li>
     <li>AskTraders, "AJ Bell Confirms Cyber Attack, Shares Fall 3%", 14 Dec 2026 <span class="tag">Secondary</span><br><a href="https://www.asktraders.com/analysis/aj-bell-confirms-cyber-attack-shares-fall-3/" target="_blank" rel="noopener">asktraders.com/analysis/aj-bell-confirms-cyber-attack-shares-fall-3/</a></li>
+    <li>Xataka, "Redsys confirma un ciberataque con unas 500.000 tarjetas bancarias potencialmente afectadas en España", 15 Dec 2026 <span class="tag">Secondary</span><br><a href="https://www.xataka.com/seguridad/redsys-confirma-ciberataque-unas-500-000-tarjetas-bancarias-potencialmente-afectadas-espana" target="_blank" rel="noopener">xataka.com/seguridad/redsys-confirma-ciberataque-unas-500-000-tarjetas-bancarias-potencialmente-afectadas-espana</a></li>
+    <li>The Hacker News, "Self-Spreading Worm Exploits Critical ASP.NET RCE Flaw to Infect Microsoft IIS Servers", 15 Dec 2026 <span class="tag">Secondary</span><br><a href="https://thehackernews.com/2026/12/self-spreading-worm-exploits-critical.html" target="_blank" rel="noopener">thehackernews.com/2026/12/self-spreading-worm-exploits-critical.html</a></li>
+    <li>SecurityWeek, "Supply Chain Attack on Engine Manufacturer Impacts Hundreds of Organizations", 15 Dec 2026 <span class="tag">Secondary</span><br><a href="https://www.securityweek.com/supply-chain-attack-on-engine-manufacturer-impacts-hundreds-of-organizations/" target="_blank" rel="noopener">securityweek.com/supply-chain-attack-on-engine-manufacturer-impacts-hundreds-of-organizations/</a></li>
+    <li>The Hacker News, "Suspected AI Agent Exploits Critical Citrix NetScaler Flaw, Steals Configs in Six-Hour Attack", 15 Dec 2026 <span class="tag">Secondary</span><br><a href="https://thehackernews.com/2026/12/suspected-ai-agent-exploits-critical.html" target="_blank" rel="noopener">thehackernews.com/2026/12/suspected-ai-agent-exploits-critical.html</a></li>
+    <li>The Hacker News, "19 Malicious Firefox Extensions Target Corporate Banking Passwords, Cookies, and One-Time Codes", 15 Dec 2026 <span class="tag">Secondary</span><br><a href="https://thehackernews.com/2026/12/19-malicious-firefox-extensions-target.html" target="_blank" rel="noopener">thehackernews.com/2026/12/19-malicious-firefox-extensions-target.html</a></li>
+    <li>SecurityWeek, "Vulnerability Exploited in Chrome Among 347 Fixed by Apple", 15 Dec 2026 <span class="tag">Secondary</span><br><a href="https://www.securityweek.com/vulnerability-exploited-in-chrome-among-347-fixed-by-apple/" target="_blank" rel="noopener">securityweek.com/vulnerability-exploited-in-chrome-among-347-fixed-by-apple/</a></li>
   </ol>
   <p class="meta" style="margin-top:10px">Automated open-source intelligence; verify before acting.</p>
 </section>
