@@ -301,7 +301,7 @@ header .briefnav .bp.on{background:#fff;color:var(--brand)}
   <span class="eyebrow">Daily threat intelligence · Global banking</span>
   <h1>Cyber Brief</h1>
   <p class="dateline">Wednesday 16 December 2026 · Edition 29</p>
-  <div class="meta headmeta">Compiled ~09:40 UTC; covers roughly 15–16 Dec. <details class="more"><summary>More</summary><p>Built from live web search. Technical terms are explained in the glossary at the end. · Updated 7:00 am ET</p></details></div>
+  <div class="meta headmeta">Compiled ~09:40 UTC; covers roughly 15–16 Dec. <details class="more"><summary>More</summary><p>Built from live web search. Technical terms are explained in the glossary at the end. · Updated 7:00 am ET · 12:00 pm ET</p></details></div>
 <nav class="briefnav" aria-label="Briefs"><span class="bp on" aria-current="page">Cyber</span><a class="bp" href="https://ai.availabiliti.com/" target="_blank" rel="noopener">AI</a><a class="bp" href="https://pqc.availabiliti.com/" target="_blank" rel="noopener">PQC</a></nav></header>
 <div class="player" role="region" aria-label="Audio briefing" data-date="2026-12-16" data-base="../" data-voices="emma,boss" data-voice="emma">
   <div class="lbl"><strong>Listen to the brief</strong><span id="dur">Spoken summary</span></div>
@@ -350,6 +350,46 @@ header .briefnav .bp.on{background:#fff;color:var(--brand)}
 
 <section class="latest">
   <h2>Latest updates</h2>
+  <div class="update">
+    <h3>Update at 12:00 pm ET, 16 December</h3>
+    <ul>
+      <li><strong>Allstate, one of the largest US home and car insurers, says it suffered what it believes were AI-driven cyberattacks from 18 Nov</strong>, which forced it to take applications offline and disrupted customer service, agent support and new sales. It is the fourth US insurer or retirement firm to disclose an incident this month.<sup><a href="https://www.sec.gov/Archives/edgar/data/0000899051/000089905126000166/all-20261215.htm" target="_blank" rel="noopener">[20]</a><a href="https://www.insurancejournal.com/news/national/2026/12/15/895995.htm" target="_blank" rel="noopener">[21]</a></sup></li>
+      <li><strong>Attacks reported on the FortiWeb flaw</strong> listed in this morning's table (CVE-2026-142383): treat it as exploited and check for planted admin accounts (Unverified).<sup><a href="https://radar.offseq.com/threat/recently-patched-fortiweb-vulnerability-comes-under-attack-f9ae6215d41054c3" target="_blank" rel="noopener">[23]</a></sup></li>
+      <li><strong>Hijacked GitHub accounts of two Redis engineers</strong> were used to try to steal the key that signs Redis's Linux packages; no tampered release has been found.<sup><a href="https://thehackernews.com/2026/12/two-redis-engineers-github-accounts.html" target="_blank" rel="noopener">[22]</a></sup></li>
+      <li><strong>Czech Interior Ministry:</strong> an attack through a police trade union's web application, using a password unchanged since 2014, took the ministry's network offline; passport and ID services were disrupted and the attacker is unknown.<sup><a href="https://therecord.media/czech-republic-cyberattack-babis" target="_blank" rel="noopener">[25]</a></sup> No new CISA exploited-flaw alerts since 15 Dec.</li>
+    </ul>
+    <div class="incidents">
+      <article class="incident high" data-incident="allstate" data-name="Allstate AI-driven cyberattack and outage" id="inc-allstate">
+        <div class="chips"><span class="chip sev">High</span><span class="chip">Confidence: High</span><span class="chip">Insurance · US</span></div>
+        <h3>Allstate: weeks-long outage after suspected AI-driven attacks</h3>
+        <p class="ctx"><b>Background:</b> Allstate is one of the largest US property and car insurers, selling largely through a network of local agents. "AI-driven" attacks are ones where attackers use artificial-intelligence tools to automate steps such as scanning, breaking in and moving between systems at machine speed; Allstate has not said what it means by the term.</p>
+        <dl>
+          <dt>Confirmed</dt><dd>In an 8-K filing dated 15 Dec, Allstate says it saw "periods of suspicious activity" from 18 Nov, took applications offline and suspended access to some systems. It used backup plans for claims and roadside help, says customers will not lose cover or pay late fees, and does not expect a material financial impact. It has called in forensic experts, told police and is answering regulators' questions. It does not say whether data was taken; the full scope is not yet known.<sup><a href="https://www.sec.gov/Archives/edgar/data/0000899051/000089905126000166/all-20261215.htm" target="_blank" rel="noopener">[20]</a></sup></dd>
+          <dt>Reported</dt><dd>Insurance Journal says some agents still cannot reach Allstate's main agency system, and that agents complain of poor communication; anonymous sources say Allstate plans to reimburse agents about $10 million (Unverified).<sup><a href="https://www.insurancejournal.com/news/national/2026/12/15/895995.htm" target="_blank" rel="noopener">[21]</a></sup></dd>
+          <dt>Actor</dt><dd>Unknown; no group has claimed it. No link to MetLife, Athene or Principal has been shown.</dd>
+          <dt>Why it matters</dt><dd>Four US insurers and retirement providers have now disclosed attacks in one month. <b>Ask insurers and benefits providers you rely on whether they were affected, and expect fraudsters to impersonate Allstate during the outage.</b></dd>
+        </dl>
+      </article>
+      <article class="incident high" data-incident="fortiweb-cve-2026-142383" data-name="FortiWeb admin bypass (CVE-2026-142383)" id="inc-fortiweb-cve-2026-142383">
+        <div class="chips"><span class="chip sev">High</span><span class="chip">Confidence: Low</span><span class="chip">Reported exploitation</span></div>
+        <h3>FortiWeb admin bypass reportedly under attack</h3>
+        <p class="ctx"><b>Background:</b> Fortinet is a large US maker of firewalls; FortiWeb is its web application firewall, a filter that sits in front of websites. CVE-2026-142383, rated 9.8 and fixed on 9 Dec, is a "path traversal" flaw: a specially shaped web address tricks the management screen into running administrator functions without a login. Public proof-of-concept code exists.<sup><a href="https://brandefense.io/knowledge-hub/vulnerabilities/cve-2026-142383/" target="_blank" rel="noopener">[24]</a></sup></p>
+        <dl>
+          <dt>Reported</dt><dd>SecurityWeek (as summarised by OffSeq; the article itself could not be retrieved) reports exploitation attempts soon after the patch, with attackers planting admin accounts, stealing TLS keys (the secrets behind a site's padlock) and stored passwords, then moving into internal systems. Fortinet and CISA had not confirmed exploitation at the time of writing (Unverified).<sup><a href="https://radar.offseq.com/threat/recently-patched-fortiweb-vulnerability-comes-under-attack-f9ae6215d41054c3" target="_blank" rel="noopener">[23]</a></sup></dd>
+          <dt>Why it matters</dt><dd><b>Upgrade to the latest fixed version (8.0.6, 7.6.10, 7.4.14 or 7.2.13 or later), keep the management screen off the internet, and check for unknown admin accounts: upgrading does not remove ones already planted.</b></dd>
+        </dl>
+      </article>
+      <article class="incident med" data-incident="redis-github" data-name="Redis GitHub accounts hijacked (package-signing key)" id="inc-redis-github">
+        <div class="chips"><span class="chip sev">Medium</span><span class="chip">Confidence: Medium</span><span class="chip">Software supply chain</span></div>
+        <h3>Redis engineers' accounts used to target Linux package-signing key</h3>
+        <p class="ctx"><b>Background:</b> Redis is a hugely popular in-memory database used by banks for caching and session data. Linux systems trust software from a package repository only if it is signed with the publisher's signing key.</p>
+        <dl>
+          <dt>Reported</dt><dd>On 14 Dec an attacker used two Redis engineers' GitHub accounts to push 26 secret-dumping build jobs into nine Redis projects in about 15 minutes, two aimed at the job that holds the key signing Redis's Debian and Ubuntu packages. Security firm Aikido believes cloud and code-publishing secrets were probably taken; whether the signing key was is unresolved. No tampered release has been found, and Redis has not commented.<sup><a href="https://thehackernews.com/2026/12/two-redis-engineers-github-accounts.html" target="_blank" rel="noopener">[22]</a></sup></dd>
+          <dt>Why it matters</dt><dd>Third such attack this month (after HashiCorp and Bex). <b>Pin Redis packages and images to versions from before 14 Dec, install from your own mirror, and watch for a change of Redis's signing key.</b></dd>
+        </dl>
+      </article>
+    </div>
+  </div>
   <div class="update">
     <h3>Update at 7:00 am ET, 16 December</h3>
     <ul>
@@ -602,6 +642,10 @@ header .briefnav .bp.on{background:#fff;color:var(--brand)}
     <dt>SAML</dt><dd>Security Assertion Markup Language: a standard for single sign-on in which a trusted login service sends an application a signed message ("assertion") saying who the user is.</dd>
     <dt>SAP NetWeaver ABAP</dt><dd>The technical platform on which SAP's core business applications run; ABAP is SAP's programming language.</dd>
     <dt>Privileged account</dt><dd>An account with administrator-level powers, such as SAP's built-in DDIC and SAP* users.</dd>
+    <dt>AI-driven attack</dt><dd>An attack in which criminals use artificial-intelligence tools to automate steps such as scanning, breaking in and moving between systems.</dd>
+    <dt>Package-signing key</dt><dd>A secret key a software publisher uses to sign its packages, so computers can check that an update is genuine.</dd>
+    <dt>TLS key</dt><dd>The private key behind a website's padlock; if stolen, attackers can impersonate the site or read its traffic.</dd>
+    <dt>Proof-of-concept (PoC)</dt><dd>Published code showing a flaw can be exploited, which attackers often reuse.</dd>
   </dl>
 </section>
 
@@ -627,6 +671,12 @@ header .briefnav .bp.on{background:#fff;color:var(--brand)}
     <li>US Federal Trade Commission, "How To Recognize and Report Spam Text Messages" <span class="tag">Primary</span><br><a href="https://consumer.ftc.gov/articles/how-recognize-and-report-spam-text-messages" target="_blank" rel="noopener">consumer.ftc.gov/articles/how-recognize-and-report-spam-text-messages</a></li>
     <li>The Hacker News, "Hackers Exploit CVSS 10.0 SAP NetWeaver Flaw to Target Privileged Accounts", 16 Dec 2026 <span class="tag">Secondary</span><br><a href="https://thehackernews.com/2026/12/hackers-exploit-cvss-100-sap-netweaver.html" target="_blank" rel="noopener">thehackernews.com/2026/12/hackers-exploit-cvss-100-sap-netweaver.html</a></li>
     <li>stack.watch, "CVE-2026-120017: SAP NetWeaver AS ABAP Auth Assertion Bypass", published 10 Nov 2026 <span class="tag">Secondary</span><br><a href="https://stack.watch/vuln/CVE-2026-120017/" target="_blank" rel="noopener">stack.watch/vuln/CVE-2026-120017/</a></li>
+    <li>Allstate Corp., Form 8-K (Item 8.01), 15 Dec 2026 <span class="tag">Primary</span><br><a href="https://www.sec.gov/Archives/edgar/data/0000899051/000089905126000166/all-20261215.htm" target="_blank" rel="noopener">sec.gov/Archives/edgar/data/0000899051/000089905126000166/all-20261215.htm</a></li>
+    <li>Insurance Journal, "Allstate Says It Suffered AI-Driven Cyberattack in November", 15 Dec 2026 <span class="tag">Secondary</span><br><a href="https://www.insurancejournal.com/news/national/2026/12/15/895995.htm" target="_blank" rel="noopener">insurancejournal.com/news/national/2026/12/15/895995.htm</a></li>
+    <li>The Hacker News, "Two Redis Engineers' GitHub Accounts Hijacked in Attack Targeting Linux Package-Signing Key", 16 Dec 2026 <span class="tag">Secondary</span><br><a href="https://thehackernews.com/2026/12/two-redis-engineers-github-accounts.html" target="_blank" rel="noopener">thehackernews.com/2026/12/two-redis-engineers-github-accounts.html</a></li>
+    <li>OffSeq Radar, "Recently Patched FortiWeb Vulnerability Comes Under Attack" (summary of SecurityWeek report), 16 Dec 2026 <span class="tag">Secondary</span><br><a href="https://radar.offseq.com/threat/recently-patched-fortiweb-vulnerability-comes-under-attack-f9ae6215d41054c3" target="_blank" rel="noopener">radar.offseq.com/threat/recently-patched-fortiweb-vulnerability-comes-under-attack-f9ae6215d41054c3</a></li>
+    <li>Brandefense, "CVE-2026-142383: FortiWeb Auth Bypass, Fix Status", 10 Dec 2026 <span class="tag">Secondary</span><br><a href="https://brandefense.io/knowledge-hub/vulnerabilities/cve-2026-142383/" target="_blank" rel="noopener">brandefense.io/knowledge-hub/vulnerabilities/cve-2026-142383/</a></li>
+    <li>The Record, "Czech PM blames years of security failures for Interior Ministry cyberattack", 16 Dec 2026 <span class="tag">Secondary</span><br><a href="https://therecord.media/czech-republic-cyberattack-babis" target="_blank" rel="noopener">therecord.media/czech-republic-cyberattack-babis</a></li>
   </ol>
   <p class="meta" style="margin-top:10px">Automated open-source intelligence; verify before acting.</p>
 </section>
