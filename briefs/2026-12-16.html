@@ -301,7 +301,7 @@ header .briefnav .bp.on{background:#fff;color:var(--brand)}
   <span class="eyebrow">Daily threat intelligence · Global banking</span>
   <h1>Cyber Brief</h1>
   <p class="dateline">Wednesday 16 December 2026 · Edition 29</p>
-  <div class="meta headmeta">Compiled ~09:40 UTC; covers roughly 15–16 Dec. <details class="more"><summary>More</summary><p>Built from live web search. Technical terms are explained in the glossary at the end.</p></details></div>
+  <div class="meta headmeta">Compiled ~09:40 UTC; covers roughly 15–16 Dec. <details class="more"><summary>More</summary><p>Built from live web search. Technical terms are explained in the glossary at the end. · Updated 7:00 am ET</p></details></div>
 <nav class="briefnav" aria-label="Briefs"><span class="bp on" aria-current="page">Cyber</span><a class="bp" href="https://ai.availabiliti.com/" target="_blank" rel="noopener">AI</a><a class="bp" href="https://pqc.availabiliti.com/" target="_blank" rel="noopener">PQC</a></nav></header>
 <div class="player" role="region" aria-label="Audio briefing" data-date="2026-12-16" data-base="../" data-voices="emma,boss" data-voice="emma">
   <div class="lbl"><strong>Listen to the brief</strong><span id="dur">Spoken summary</span></div>
@@ -348,6 +348,29 @@ header .briefnav .bp.on{background:#fff;color:var(--brand)}
 })();
 </script>
 
+<section class="latest">
+  <h2>Latest updates</h2>
+  <div class="update">
+    <h3>Update at 7:00 am ET, 16 December</h3>
+    <ul>
+      <li><strong>Attackers are now using a maximum-severity SAP login flaw (CVE-2026-120017)</strong> to try to sign in as the most powerful accounts on SAP business systems, without a password. SAP fixed it in November; SAP security firm Onapsis says attacks began in the second week of December.<sup><a href="https://thehackernews.com/2026/12/hackers-exploit-cvss-100-sap-netweaver.html" target="_blank" rel="noopener">[18]</a></sup></li>
+      <li>No new CISA exploited-flaw alerts since this morning's edition, and no new statements found from MetLife, Trend Micro or Oracle.</li>
+    </ul>
+    <div class="incidents">
+      <article class="incident crit" data-incident="sap-netweaver-saml" data-name="SAP NetWeaver SAML login bypass exploited (CVE-2026-120017)" id="inc-sap-netweaver-saml">
+        <div class="chips"><span class="chip sev">Critical</span><span class="chip">Confidence: Medium</span><span class="chip">Exploited</span></div>
+        <h3>SAP flaw rated 10 out of 10 is being exploited a month after the fix</h3>
+        <p class="ctx"><b>Background:</b> SAP is a German maker of business software that runs finance, payments back-office, HR and supply chains at most large banks; NetWeaver ABAP is the platform its core business systems run on. Many firms let staff log in to SAP through single sign-on using SAML, a standard in which a trusted login service hands the application a digitally signed "assertion" saying who the user is. In certain set-ups SAP did not check that signature, so an attacker could write their own unsigned assertion and be accepted as any user, including all-powerful built-in accounts.<sup><a href="https://thehackernews.com/2026/12/hackers-exploit-cvss-100-sap-netweaver.html" target="_blank" rel="noopener">[18]</a><a href="https://stack.watch/vuln/CVE-2026-120017/" target="_blank" rel="noopener">[19]</a></sup></p>
+        <dl>
+          <dt>Confirmed</dt><dd>SAP rated CVE-2026-120017 the maximum 10.0 and fixed it on its November 2026 patch day. Affected: SAP NetWeaver AS ABAP and ABAP Platform where SAML 2.0 login is switched on, across many supported releases. An attacker needs to reach the SAP login service and know an existing user name.<sup><a href="https://stack.watch/vuln/CVE-2026-120017/" target="_blank" rel="noopener">[19]</a></sup></dd>
+          <dt>Reported</dt><dd>Onapsis told The Hacker News it saw exploitation in the second week of December using custom-built tools rather than a generic scanner: attackers fetched the system's SAML settings, then fired rapid forged logins naming the built-in super-user accounts DDIC and SAP*. No public exploit code is known and no group has been named. Onapsis's own write-up was not found, so this rests on one secondary report (Unverified in detail).<sup><a href="https://thehackernews.com/2026/12/hackers-exploit-cvss-100-sap-netweaver.html" target="_blank" rel="noopener">[18]</a></sup></dd>
+          <dt>Status</dt><dd>Not yet on CISA's list of exploited flaws at the time of writing.</dd>
+          <dt>Why it matters</dt><dd>A forged login as SAP* or DDIC can mean full control of the system that holds a bank's ledgers and vendor payments, and can spread to connected systems. <b>Apply SAP's November fix now; keep SAP login services off the internet; check recent logins by DDIC, SAP* and other privileged accounts, and look for new users or role changes. Patching blocks new forged logins but does not undo anything an attacker already changed.</b></dd>
+        </dl>
+      </article>
+    </div>
+  </div>
+</section>
 <section>
   <h2><span class="n">1</span>Top line</h2>
   <ul>
@@ -576,6 +599,9 @@ header .briefnav .bp.on{background:#fff;color:var(--brand)}
     <dt>Post-quantum encryption</dt><dd>New encryption designed to resist future quantum computers, which could break today's methods.</dd>
     <dt>Hashed password</dt><dd>A password stored in scrambled form; harder, but not always impossible, to reverse.</dd>
     <dt>Smishing</dt><dd>Phishing by text message, such as fake delivery or bank alerts.</dd>
+    <dt>SAML</dt><dd>Security Assertion Markup Language: a standard for single sign-on in which a trusted login service sends an application a signed message ("assertion") saying who the user is.</dd>
+    <dt>SAP NetWeaver ABAP</dt><dd>The technical platform on which SAP's core business applications run; ABAP is SAP's programming language.</dd>
+    <dt>Privileged account</dt><dd>An account with administrator-level powers, such as SAP's built-in DDIC and SAP* users.</dd>
   </dl>
 </section>
 
@@ -599,6 +625,8 @@ header .briefnav .bp.on{background:#fff;color:var(--brand)}
     <li>The Hacker News, "Microsoft Issues Emergency Patch for Another Actively Exploited IIS RCE Vulnerability", 11 Dec 2026 <span class="tag">Secondary</span><br><a href="https://thehackernews.com/2026/12/microsoft-releases-emergency-patch-for.html" target="_blank" rel="noopener">thehackernews.com/2026/12/microsoft-releases-emergency-patch-for.html</a></li>
     <li>NCSC (UK), "Report a scam text message" <span class="tag">Primary</span><br><a href="https://www.ncsc.gov.uk/collection/phishing-scams/report-scam-text-message" target="_blank" rel="noopener">ncsc.gov.uk/collection/phishing-scams/report-scam-text-message</a></li>
     <li>US Federal Trade Commission, "How To Recognize and Report Spam Text Messages" <span class="tag">Primary</span><br><a href="https://consumer.ftc.gov/articles/how-recognize-and-report-spam-text-messages" target="_blank" rel="noopener">consumer.ftc.gov/articles/how-recognize-and-report-spam-text-messages</a></li>
+    <li>The Hacker News, "Hackers Exploit CVSS 10.0 SAP NetWeaver Flaw to Target Privileged Accounts", 16 Dec 2026 <span class="tag">Secondary</span><br><a href="https://thehackernews.com/2026/12/hackers-exploit-cvss-100-sap-netweaver.html" target="_blank" rel="noopener">thehackernews.com/2026/12/hackers-exploit-cvss-100-sap-netweaver.html</a></li>
+    <li>stack.watch, "CVE-2026-120017: SAP NetWeaver AS ABAP Auth Assertion Bypass", published 10 Nov 2026 <span class="tag">Secondary</span><br><a href="https://stack.watch/vuln/CVE-2026-120017/" target="_blank" rel="noopener">stack.watch/vuln/CVE-2026-120017/</a></li>
   </ol>
   <p class="meta" style="margin-top:10px">Automated open-source intelligence; verify before acting.</p>
 </section>
