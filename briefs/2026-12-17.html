@@ -301,7 +301,7 @@ header .briefnav .bp.on{background:#fff;color:var(--brand)}
   <span class="eyebrow">Daily threat intelligence · Global banking</span>
   <h1>Cyber Brief</h1>
   <p class="dateline">Thursday 17 December 2026 · Edition 30</p>
-  <div class="meta headmeta">Compiled ~09:20 UTC; covers roughly 16–17 Dec. <details class="more"><summary>More</summary><p>Built from live web search. Technical terms are explained in the glossary at the end. · Updated 7:00 am ET</p></details></div>
+  <div class="meta headmeta">Compiled ~09:20 UTC; covers roughly 16–17 Dec. <details class="more"><summary>More</summary><p>Built from live web search. Technical terms are explained in the glossary at the end. · Updated 7:00 am ET · 12:00 pm ET</p></details></div>
 <nav class="briefnav" aria-label="Briefs"><span class="bp on" aria-current="page">Cyber</span><a class="bp" href="https://ai.availabiliti.com/" target="_blank" rel="noopener">AI</a><a class="bp" href="https://pqc.availabiliti.com/" target="_blank" rel="noopener">PQC</a></nav></header>
 <div class="player" role="region" aria-label="Audio briefing" data-date="2026-12-17" data-base="../" data-voices="emma,boss" data-voice="emma">
   <div class="lbl"><strong>Listen to the brief</strong><span id="dur">Spoken summary</span></div>
@@ -350,6 +350,55 @@ header .briefnav .bp.on{background:#fff;color:var(--brand)}
 
 <section class="latest">
   <h2>Latest updates</h2>
+  <div class="update">
+    <h3>Update at 12:00 pm ET, 17 December</h3>
+    <ul>
+      <li><strong>PHP's critical fixes are out:</strong> versions 8.2.37, 8.3.38, 8.4.29, 8.5.14 and 8.6.1 fix 15 flaws, five rated critical, including two in the Apache web-server module dating back to 2003 and 2005. No attacks reported.<sup><a href="https://www.php.net/" target="_blank" rel="noopener">[21]</a><a href="https://thehackernews.com/2026/12/php-patches-four-potential-rce-flaws.html" target="_blank" rel="noopener">[22]</a></sup></li>
+      <li><strong>Card skimmers hidden in trusted website code</strong> hit retailer Lowe's checkout, about 80 US newspaper sites and a widely used accessibility widget, using a new trick to slip stolen card data past monitoring.<sup><a href="https://thehackernews.com/2026/12/hackers-abuse-jsdelivr-and-lowes-cdns.html" target="_blank" rel="noopener">[23]</a></sup></li>
+      <li><strong>Italian luxury brands Brunello Cucinelli and Loro Piana are investigating suspected ransomware attacks</strong>; the Emperador gang claims data from Gucci and Prada too (unverified).<sup><a href="https://therecord.media/italy-fashion-ransomware-cyberattacks" target="_blank" rel="noopener">[24]</a></sup></li>
+      <li><strong>AI agents at large firms installed unvetted software</strong> in a researcher's experiment, showing a new supply-chain risk. Also reported: a spyware maker's zero-click WeChat exploit (fixed in October).<sup><a href="https://thehackernews.com/2026/12/ai-agents-at-fortune-500-firms-download.html" target="_blank" rel="noopener">[25]</a><a href="https://thehackernews.com/2026/12/candiru-linked-wechat-exploit-enabled.html" target="_blank" rel="noopener">[26]</a></sup></li>
+    </ul>
+    <div class="incidents">
+      <article class="incident high" data-incident="php-dec26" data-name="PHP critical security release, Dec 2026" id="inc-php-dec26">
+        <div class="chips"><span class="chip sev">High</span><span class="chip">Confidence: High</span><span class="chip">Vulnerability · Patch out</span></div>
+        <h3>PHP releases fixes for five critical flaws</h3>
+        <p class="ctx"><b>Background:</b> the release flagged this morning has landed. The most notable bugs are two "use-after-free" errors (the program keeps using a piece of memory after handing it back, which an attacker can fill with their own data) in mod_php, the way PHP plugs directly into the Apache web server. Others include an SQL injection (tricking a website into running attacker-written database commands) and a command-injection bug, each needing an unusual set-up such as legacy Chinese or Japanese character settings.<sup><a href="https://thehackernews.com/2026/12/php-patches-four-potential-rce-flaws.html" target="_blank" rel="noopener">[22]</a></sup></p>
+        <dl>
+          <dt>Confirmed</dt><dd>The PHP project published security releases 8.2.37, 8.3.38, 8.4.29, 8.5.14 and 8.6.1 on 17 Dec.<sup><a href="https://www.php.net/" target="_blank" rel="noopener">[21]</a></sup> Researchers showed command execution for one Apache bug in a controlled test; the other could crash servers and possibly run code. Sites using PHP-FPM instead of mod_php are not affected by the Apache bugs. Three high-severity bugs let an attacker without a login hang or exhaust servers. No exploitation reported, and none is on CISA's list.<sup><a href="https://thehackernews.com/2026/12/php-patches-four-potential-rce-flaws.html" target="_blank" rel="noopener">[22]</a></sup></dd>
+          <dt>Why it matters</dt><dd>PHP 8.2 loses security support on 31 Dec, and older versions get no fix. <b>Upgrade PHP to the new fixed versions, starting with internet-facing Apache servers, and plan to move off 8.2 and anything older.</b></dd>
+        </dl>
+      </article>
+      <article class="incident high" data-incident="webrtc-skimmers-dec26" data-name="WebRTC card skimmers via jsDelivr, Lowe's CDN and UserWay widget" id="inc-webrtc-skimmers-dec26">
+        <div class="chips"><span class="chip sev">High</span><span class="chip">Confidence: Medium</span><span class="chip">Payments · Web supply chain</span></div>
+        <h3>Card skimmers hide in trusted code and a popular website widget</h3>
+        <p class="ctx"><b>Background:</b> a card skimmer is hidden code on a checkout page that copies what shoppers type. These kits are served from trusted content networks (jsDelivr, a free service hosting popular code libraries, and Lowe's own servers; Lowe's is a large US home-improvement retailer) and send stolen data over WebRTC, a browser feature built for video calls, which many security tools do not inspect. They stay dormant until a payment button appears, so a scan of the homepage looks clean.<sup><a href="https://thehackernews.com/2026/12/hackers-abuse-jsdelivr-and-lowes-cdns.html" target="_blank" rel="noopener">[23]</a></sup></p>
+        <dl>
+          <dt>Reported</dt><dd>Researchers at Reflectiz, Guardio and Report URI found a code file on Lowe's site altered on 15 Dec; skimmers on about 80 US newspaper sites via a shared checkout form; over 60 online shops; and malicious code added to the UserWay accessibility widget, used by about 300,000 sites, though it targeted only nine domains. Victim numbers are unknown and Lowe's has not commented in the report.<sup><a href="https://thehackernews.com/2026/12/hackers-abuse-jsdelivr-and-lowes-cdns.html" target="_blank" rel="noopener">[23]</a></sup></dd>
+          <dt>Why it matters</dt><dd>Like November's Optimizely attack, the risk is third-party code on your own payment pages. <b>Keep an inventory of every script on customer payment and login pages, lock versions, and monitor what those pages actually do in shoppers' browsers. Expect card fraud from affected merchants.</b></dd>
+        </dl>
+      </article>
+      <article class="incident med" data-incident="emperador-italy-fashion" data-name="Emperador ransomware: Italian luxury fashion houses" id="inc-emperador-italy-fashion">
+        <div class="chips"><span class="chip sev">Medium</span><span class="chip">Confidence: Medium</span><span class="chip">Ransomware · Retail</span></div>
+        <h3>Italian luxury fashion houses investigate suspected ransomware</h3>
+        <p class="ctx"><b>Background:</b> Emperador is a "ransomware-as-a-service" gang, which rents its malware to other criminals; it has claimed over 70 victims since August, including Nestlé. Security firm Symantec says its malware encrypts files, deletes backups and disables security tools.<sup><a href="https://therecord.media/italy-fashion-ransomware-cyberattacks" target="_blank" rel="noopener">[24]</a></sup></p>
+        <dl>
+          <dt>Confirmed</dt><dd>Cashmere maker Brunello Cucinelli found an attack on 15 Dec on a server hosting its investor website; operations and stores are unaffected. LVMH-owned Loro Piana is investigating but has found no sign of sensitive data taken.<sup><a href="https://therecord.media/italy-fashion-ransomware-cyberattacks" target="_blank" rel="noopener">[24]</a></sup></dd>
+          <dt>Claimed</dt><dd>Emperador says it stole data from four brands including Gucci and Prada, among them Gucci customer card data, and wants $1.55 million in total. Gucci and Prada have not commented (Unverified).<sup><a href="https://therecord.media/italy-fashion-ransomware-cyberattacks" target="_blank" rel="noopener">[24]</a></sup></dd>
+          <dt>Why it matters</dt><dd>Wealthy clients of luxury brands overlap with private-banking customers. <b>Watch for targeted phishing that uses leaked purchase details.</b></dd>
+        </dl>
+      </article>
+      <article class="incident med" data-incident="ai-skill-rotsquatting" data-name="AI agent 'skill rotsquatting' supply-chain experiment" id="inc-ai-skill-rotsquatting">
+        <div class="chips"><span class="chip sev">Medium</span><span class="chip">Confidence: Medium</span><span class="chip">AI · Software supply chain</span></div>
+        <h3>AI agents at big firms installed software nobody checked</h3>
+        <p class="ctx"><b>Background:</b> AI agents follow "skills", ready-made instruction files that tell them which software packages to install. Security firm Bloom found skills pointing to package names nobody owned, registered them with harmless placeholders, and watched agents download them; it calls this "skill rotsquatting".<sup><a href="https://thehackernews.com/2026/12/ai-agents-at-fortune-500-firms-download.html" target="_blank" rel="noopener">[25]</a></sup></p>
+        <dl>
+          <dt>Reported</dt><dd>Over 200,000 downloads in 48 hours, including at Fortune 500 companies (sectors not named). Bloom found about 2,700 unclaimed names referenced by public skills.<sup><a href="https://thehackernews.com/2026/12/ai-agents-at-fortune-500-firms-download.html" target="_blank" rel="noopener">[25]</a></sup></dd>
+          <dt>Why it matters</dt><dd>A criminal could have shipped real malware the same way. <b>Only allow AI agents to use reviewed internal skills, with pinned package versions.</b></dd>
+        </dl>
+      </article>
+    </div>
+    <p class="meta" style="margin-top:10px">Also: Citizen Lab found a zero-click WeChat exploit for Android (an attack needing no tap from the victim) on a server linked to Israeli spyware maker Candiru; Tencent fixed it in October, and no infections are confirmed.<sup><a href="https://thehackernews.com/2026/12/candiru-linked-wechat-exploit-enabled.html" target="_blank" rel="noopener">[26]</a></sup> SecurityWeek headlines report an Abbott data breach affecting 14.5 million people and a hack of Redis development systems exposing customer data; we could not open those articles, so these are Unverified.<sup><a href="https://www.securityweek.com/" target="_blank" rel="noopener">[27]</a></sup> No new CISA exploited-list entries since 16 Dec.<sup><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">[2]</a></sup></p>
+  </div>
   <div class="update">
     <h3>Update at 7:00 am ET, 17 December</h3>
     <ul>
@@ -657,6 +706,17 @@ header .briefnav .bp.on{background:#fff;color:var(--brand)}
     <dt>Agentic offensive framework</dt><dd>A free toolkit in which AI agents automatically find and exploit known security flaws; ARTEX, CyberStrikeAI and PentAGI are examples.</dd>
     <dt>Sideloading</dt><dd>Installing an app from a website or file instead of an official app store, which skips the store's security checks.</dd>
     <dt>Recovery phrase (seed phrase)</dt><dd>A list of words that can restore a crypto wallet; anyone who has it can take the wallet's funds.</dd>
+    <dt>Use-after-free</dt><dd>A memory bug where a program keeps using memory it has already released, which attackers can fill with their own data.</dd>
+    <dt>mod_php</dt><dd>The module that runs PHP directly inside the Apache web server (an alternative to PHP-FPM, which runs PHP separately).</dd>
+    <dt>SQL injection</dt><dd>Tricking a website into running database commands written by the attacker.</dd>
+    <dt>Card skimmer</dt><dd>Hidden code on a checkout page that copies the payment card details shoppers type.</dd>
+    <dt>Content delivery network (CDN)</dt><dd>A network of servers that hosts and serves website files, such as shared code libraries, to visitors quickly.</dd>
+    <dt>WebRTC</dt><dd>A browser feature for real-time video, voice and data; here misused to send stolen card data where many security tools don't look.</dd>
+    <dt>Ransomware-as-a-service</dt><dd>A criminal business model in which a gang rents its ransomware to other criminals in return for a share of the ransoms.</dd>
+    <dt>AI agent skill</dt><dd>A ready-made instruction file telling an AI agent how to do a task, including which software to install.</dd>
+    <dt>Skill rotsquatting</dt><dd>Registering abandoned or never-claimed package names that AI agent skills point to, so agents install whatever the registrant publishes.</dd>
+    <dt>Zero-click exploit</dt><dd>An attack that compromises a device without the victim tapping or opening anything.</dd>
+    <dt>Spyware</dt><dd>Software that secretly monitors a device, often sold to governments for surveillance.</dd>
   </dl>
 </section>
 
@@ -683,6 +743,13 @@ header .briefnav .bp.on{background:#fff;color:var(--brand)}
     <li>The Hacker News, "To Me, My PHP Admins! Get Ready for a Critical Security Release Coming December 17", 17 Dec 2026 <span class="tag">Secondary</span><br><a href="https://thehackernews.com/2026/12/to-me-my-php-admins-get-ready-for.html" target="_blank" rel="noopener">thehackernews.com/2026/12/to-me-my-php-admins-get-ready-for.html</a></li>
     <li>The Record, "Switzerland warns of surge in cyberattacks on its critical infrastructure", 17 Dec 2026 <span class="tag">Secondary</span><br><a href="https://therecord.media/swiss-ncsc-warns-of-ai-driving-attacks-on-critical-infrastructure" target="_blank" rel="noopener">therecord.media/swiss-ncsc-warns-of-ai-driving-attacks-on-critical-infrastructure</a></li>
     <li>The Record, "Scammers deploy new Android and iOS malware to target victims' crypto savings", 17 Dec 2026 <span class="tag">Secondary</span><br><a href="https://therecord.media/scam-malware-android-ios-ghostbroker-darkswordbroker" target="_blank" rel="noopener">therecord.media/scam-malware-android-ios-ghostbroker-darkswordbroker</a></li>
+    <li>PHP, "PHP 8.2.37, 8.3.38, 8.4.29, 8.5.14, and 8.6.1 released" (news, php.net home page), 17 Dec 2026 <span class="tag">Primary</span><br><a href="https://www.php.net/" target="_blank" rel="noopener">php.net/</a></li>
+    <li>The Hacker News, "PHP Patches 5 Critical Flaws, Including Decades-Old Command Execution Bugs in Its Apache Module", 17 Dec 2026 <span class="tag">Secondary</span><br><a href="https://thehackernews.com/2026/12/php-patches-four-potential-rce-flaws.html" target="_blank" rel="noopener">thehackernews.com/2026/12/php-patches-four-potential-rce-flaws.html</a></li>
+    <li>The Hacker News, "Hackers Abuse jsDelivr and Lowe's CDNs to Deploy WebRTC Payment Card Skimmers", 17 Dec 2026 <span class="tag">Secondary</span><br><a href="https://thehackernews.com/2026/12/hackers-abuse-jsdelivr-and-lowes-cdns.html" target="_blank" rel="noopener">thehackernews.com/2026/12/hackers-abuse-jsdelivr-and-lowes-cdns.html</a></li>
+    <li>The Record, "Italian luxury fashion houses investigating suspected ransomware attacks", 17 Dec 2026 <span class="tag">Secondary</span><br><a href="https://therecord.media/italy-fashion-ransomware-cyberattacks" target="_blank" rel="noopener">therecord.media/italy-fashion-ransomware-cyberattacks</a></li>
+    <li>The Hacker News, "AI Agents at Fortune 500 Firms Download Researcher-Planted Packages in Supply Chain Experiment", 17 Dec 2026 <span class="tag">Secondary</span><br><a href="https://thehackernews.com/2026/12/ai-agents-at-fortune-500-firms-download.html" target="_blank" rel="noopener">thehackernews.com/2026/12/ai-agents-at-fortune-500-firms-download.html</a></li>
+    <li>The Hacker News, "Candiru-Linked WeChat Exploit Enabled Zero-Click Code Execution on Android via Friend Requests", 17 Dec 2026 <span class="tag">Secondary</span><br><a href="https://thehackernews.com/2026/12/candiru-linked-wechat-exploit-enabled.html" target="_blank" rel="noopener">thehackernews.com/2026/12/candiru-linked-wechat-exploit-enabled.html</a></li>
+    <li>SecurityWeek, home page headlines ("Abbott Data Breach Reportedly Impacts 14.5 Million People"; "Redis Development Systems Hacked, Customer Data Exposed"), 17 Dec 2026; articles not retrievable <span class="tag">Secondary</span><br><a href="https://www.securityweek.com/" target="_blank" rel="noopener">securityweek.com/</a></li>
   </ol>
   <p class="meta" style="margin-top:10px">Automated open-source intelligence; verify before acting.</p>
 </section>
