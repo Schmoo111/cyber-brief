@@ -301,7 +301,7 @@ header .briefnav .bp.on{background:#fff;color:var(--brand)}
   <span class="eyebrow">Daily threat intelligence · Global banking</span>
   <h1>Cyber Brief</h1>
   <p class="dateline">Thursday 17 December 2026 · Edition 30</p>
-  <div class="meta headmeta">Compiled ~09:20 UTC; covers roughly 16–17 Dec. <details class="more"><summary>More</summary><p>Built from live web search. Technical terms are explained in the glossary at the end.</p></details></div>
+  <div class="meta headmeta">Compiled ~09:20 UTC; covers roughly 16–17 Dec. <details class="more"><summary>More</summary><p>Built from live web search. Technical terms are explained in the glossary at the end. · Updated 7:00 am ET</p></details></div>
 <nav class="briefnav" aria-label="Briefs"><span class="bp on" aria-current="page">Cyber</span><a class="bp" href="https://ai.availabiliti.com/" target="_blank" rel="noopener">AI</a><a class="bp" href="https://pqc.availabiliti.com/" target="_blank" rel="noopener">PQC</a></nav></header>
 <div class="player" role="region" aria-label="Audio briefing" data-date="2026-12-17" data-base="../" data-voices="emma,boss" data-voice="emma">
   <div class="lbl"><strong>Listen to the brief</strong><span id="dur">Spoken summary</span></div>
@@ -348,6 +348,49 @@ header .briefnav .bp.on{background:#fff;color:var(--brand)}
 })();
 </script>
 
+<section class="latest">
+  <h2>Latest updates</h2>
+  <div class="update">
+    <h3>Update at 7:00 am ET, 17 December</h3>
+    <ul>
+      <li><strong>PHP will ship a critical security release today, between 14:00 and 14:30 UTC</strong>, fixing flaws in every supported version. The maintainers say the worst issues need an unusual or non-default set-up; no exploitation is reported.<sup><a href="https://thehackernews.com/2026/12/to-me-my-php-admins-get-ready-for.html" target="_blank" rel="noopener">[18]</a></sup></li>
+      <li><strong>Switzerland's national cyber centre warns of a surge in attacks on critical infrastructure</strong>, partly blamed on free AI attack tools such as ARTEX: 101 reports in the first two weeks of December against 82 in all of November.<sup><a href="https://therecord.media/swiss-ncsc-warns-of-ai-driving-attacks-on-critical-infrastructure" target="_blank" rel="noopener">[19]</a></sup></li>
+      <li><strong>Fake investment platform spread phone malware</strong> that can take over Android phones and steal passwords and crypto wallet keys from iPhones, according to Slovak security firm ESET.<sup><a href="https://therecord.media/scam-malware-android-ios-ghostbroker-darkswordbroker" target="_blank" rel="noopener">[20]</a></sup></li>
+      <li>No new entries on CISA's exploited list since this morning's edition<sup><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">[2]</a></sup>, and no new public detail found on the Cisco, Barracuda or Justice Department cases.</li>
+    </ul>
+    <div class="incidents">
+      <article class="incident high" data-incident="php-dec26" data-name="PHP critical security release, Dec 2026" id="inc-php-dec26">
+        <div class="chips"><span class="chip sev">High</span><span class="chip">Confidence: Medium</span><span class="chip">Vulnerability · Patch due today</span></div>
+        <h3>PHP: critical fixes land this afternoon (UK time)</h3>
+        <p class="ctx"><b>Background:</b> PHP is the programming language behind a large share of the world's websites, including many customer portals, content systems such as Drupal and WordPress, and internal web tools. The PHP Foundation, which maintains it, gave a day's warning so administrators can line up the upgrade. Last month's release fixed flaws that could let an attacker without a login run code on a web server.<sup><a href="https://thehackernews.com/2026/12/to-me-my-php-admins-get-ready-for.html" target="_blank" rel="noopener">[18]</a></sup></p>
+        <dl>
+          <dt>Confirmed</dt><dd>The release, due 17 Dec between 14:00 and 14:30 UTC, fixes flaws in all supported PHP versions, with the highest rated "critical". The Foundation says the critical issues need a non-default configuration or an uncommon set-up.<sup><a href="https://thehackernews.com/2026/12/to-me-my-php-admins-get-ready-for.html" target="_blank" rel="noopener">[18]</a></sup></dd>
+          <dt>Not known</dt><dd>The flaw details and CVE numbers; no exploitation has been reported.</dd>
+          <dt>Why it matters</dt><dd>Attackers have been turning fixes into attacks within hours this month. <b>Find where your bank and its suppliers run PHP, and plan to upgrade to the new fixed versions as soon as they are out.</b></dd>
+        </dl>
+      </article>
+      <article class="incident med" data-incident="swiss-ncsc-ai-surge" data-name="Swiss NCSC: AI-driven surge in attacks on critical infrastructure" id="inc-swiss-ncsc-ai-surge">
+        <div class="chips"><span class="chip sev">Medium</span><span class="chip">Confidence: Medium</span><span class="chip">Government · Switzerland</span></div>
+        <h3>Swiss warning: AI attack tools are driving a jump in incidents</h3>
+        <p class="ctx"><b>Background:</b> Switzerland's National Cyber Security Centre (NCSC) is the federal agency that receives mandatory incident reports from critical-infrastructure operators, which must report attacks within 24 hours. "Agentic offensive frameworks" are free, open-source tools in which AI agents (software that decides and acts on its own) find and exploit known flaws quickly and cheaply; ARTEX, the tool in this morning's Justice Department story, is one.<sup><a href="https://therecord.media/swiss-ncsc-warns-of-ai-driving-attacks-on-critical-infrastructure" target="_blank" rel="noopener">[19]</a></sup></p>
+        <dl>
+          <dt>Confirmed</dt><dd>Reports rose from 47 in October to 82 in November and 101 in the first two weeks of December. The NCSC found evidence of more than 1,000 incidents involving AI agents and notified 17 Swiss firms. It names ARTEX, CyberStrikeAI and PentAGI as the likely tools, says no sector appears singled out, and says none of the attacks itself caused an outage. Its advice: be ready to shut systems down to contain an attack, or "better down than pwned".<sup><a href="https://therecord.media/swiss-ncsc-warns-of-ai-driving-attacks-on-critical-infrastructure" target="_blank" rel="noopener">[19]</a></sup></dd>
+          <dt>Not known</dt><dd>Who is behind the attacks and why; the agency says it does not know.</dd>
+          <dt>Why it matters</dt><dd>It matches warnings from Australia, the UK and the US: these tools mostly reuse known, unpatched flaws at machine speed. <b>Shorten patch times for internet-facing systems and agree in advance who can order a system offline.</b></dd>
+        </dl>
+      </article>
+      <article class="incident med" data-incident="ghostbroker-scam-malware" data-name="GhostBroker / DarkSwordBroker crypto investment-scam phone malware" id="inc-ghostbroker-scam-malware">
+        <div class="chips"><span class="chip sev">Medium</span><span class="chip">Confidence: Medium</span><span class="chip">Fraud · Mobile malware</span></div>
+        <h3>Fake trading platform hands victims phone-stealing apps</h3>
+        <p class="ctx"><b>Background:</b> AuroraEx is an invitation-only website that advertised investments in crypto, currencies and precious metals; victims deposit money but cannot withdraw it. Since late October it has also handed out apps downloaded straight from its website rather than an official app store ("sideloading"), apparently with its "customer support" talking victims through the installation.<sup><a href="https://therecord.media/scam-malware-android-ios-ghostbroker-darkswordbroker" target="_blank" rel="noopener">[20]</a></sup></p>
+        <dl>
+          <dt>Reported by ESET</dt><dd>The Android app, GhostBroker, exploits two Android flaws (GhostLock and Dirty Frag) to give itself full control, then lets criminals watch the screen and operate the phone remotely. ESET says it is the first documented real-world use of GhostLock. The iPhone app, DarkSwordBroker, posed as a free VPN called AuraTunnel and steals saved passwords, Apple Notes and data from 150 crypto wallet apps, potentially including recovery phrases. Victim numbers are unknown; Chinese-language elements suggest it began with Chinese speakers before reaching Western markets.<sup><a href="https://therecord.media/scam-malware-android-ios-ghostbroker-darkswordbroker" target="_blank" rel="noopener">[20]</a></sup></dd>
+          <dt>Why it matters</dt><dd>A phone under remote control can also open banking apps. <b>Watch for customers reporting "investment platforms" that asked them to install apps, and remind customers never to install apps from links sent by investment contacts.</b></dd>
+        </dl>
+      </article>
+    </div>
+  </div>
+</section>
 <section>
   <h2><span class="n">1</span>Top line</h2>
   <ul>
@@ -609,6 +652,11 @@ header .briefnav .bp.on{background:#fff;color:var(--brand)}
     <dt>Post-quantum cryptography</dt><dd>New encryption designed to resist future quantum computers, which could break today's methods.</dd>
     <dt>Router firmware</dt><dd>The built-in software that runs a home or office router; updates fix security flaws.</dd>
     <dt>Voice phishing (vishing)</dt><dd>Phone calls in which criminals pose as trusted people to trick victims into giving access.</dd>
+    <dt>PHP</dt><dd>A programming language used to build a large share of the world's websites and web applications.</dd>
+    <dt>AI agent</dt><dd>Software driven by an AI model that decides on and carries out a series of steps by itself.</dd>
+    <dt>Agentic offensive framework</dt><dd>A free toolkit in which AI agents automatically find and exploit known security flaws; ARTEX, CyberStrikeAI and PentAGI are examples.</dd>
+    <dt>Sideloading</dt><dd>Installing an app from a website or file instead of an official app store, which skips the store's security checks.</dd>
+    <dt>Recovery phrase (seed phrase)</dt><dd>A list of words that can restore a crypto wallet; anyone who has it can take the wallet's funds.</dd>
   </dl>
 </section>
 
@@ -632,6 +680,9 @@ header .briefnav .bp.on{background:#fff;color:var(--brand)}
     <li>The Hacker News, "Suspected Hack-for-Hire Group Targets Gulf Strategic Sectors With Targeted Credential Phishing", 17 Dec 2026 <span class="tag">Secondary</span><br><a href="https://thehackernews.com/2026/12/suspected-hack-for-hire-group-targets.html" target="_blank" rel="noopener">thehackernews.com/2026/12/suspected-hack-for-hire-group-targets.html</a></li>
     <li>New York State (via NYDFS), "Governor Hochul calls for stronger federal cybersecurity support" press release, 14 Dec 2026 <span class="tag">Primary</span><br><a href="https://www.dfs.ny.gov/reports_and_publications/press_releases/pr20261214" target="_blank" rel="noopener">dfs.ny.gov/reports_and_publications/press_releases/pr20261214</a></li>
     <li>The Hacker News, "Hackers Begin Probing Microsoft IIS2Bleed Flaw as NemesIIS Attacks Hit Over 3,200 Servers", 11 Dec 2026, updated 16 Dec <span class="tag">Secondary</span><br><a href="https://thehackernews.com/2026/12/hackers-begin-probing-microsoft.html" target="_blank" rel="noopener">thehackernews.com/2026/12/hackers-begin-probing-microsoft.html</a></li>
+    <li>The Hacker News, "To Me, My PHP Admins! Get Ready for a Critical Security Release Coming December 17", 17 Dec 2026 <span class="tag">Secondary</span><br><a href="https://thehackernews.com/2026/12/to-me-my-php-admins-get-ready-for.html" target="_blank" rel="noopener">thehackernews.com/2026/12/to-me-my-php-admins-get-ready-for.html</a></li>
+    <li>The Record, "Switzerland warns of surge in cyberattacks on its critical infrastructure", 17 Dec 2026 <span class="tag">Secondary</span><br><a href="https://therecord.media/swiss-ncsc-warns-of-ai-driving-attacks-on-critical-infrastructure" target="_blank" rel="noopener">therecord.media/swiss-ncsc-warns-of-ai-driving-attacks-on-critical-infrastructure</a></li>
+    <li>The Record, "Scammers deploy new Android and iOS malware to target victims' crypto savings", 17 Dec 2026 <span class="tag">Secondary</span><br><a href="https://therecord.media/scam-malware-android-ios-ghostbroker-darkswordbroker" target="_blank" rel="noopener">therecord.media/scam-malware-android-ios-ghostbroker-darkswordbroker</a></li>
   </ol>
   <p class="meta" style="margin-top:10px">Automated open-source intelligence; verify before acting.</p>
 </section>
