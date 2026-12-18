@@ -301,7 +301,7 @@ header .briefnav .bp.on{background:#fff;color:var(--brand)}
   <span class="eyebrow">Daily threat intelligence · Global banking</span>
   <h1>Cyber Brief</h1>
   <p class="dateline">Friday 18 December 2026 · Edition 31</p>
-  <div class="meta headmeta">Compiled ~09:30 UTC; covers roughly 17–18 Dec. <details class="more"><summary>More</summary><p>Built from live web search. Technical terms are explained in the glossary at the end. · Updated 7:00 am ET</p></details></div>
+  <div class="meta headmeta">Compiled ~09:30 UTC; covers roughly 17–18 Dec. <details class="more"><summary>More</summary><p>Built from live web search. Technical terms are explained in the glossary at the end. · Updated 7:00 am ET · 12:00 pm ET</p></details></div>
 <nav class="briefnav" aria-label="Briefs"><span class="bp on" aria-current="page">Cyber</span><a class="bp" href="https://ai.availabiliti.com/" target="_blank" rel="noopener">AI</a><a class="bp" href="https://pqc.availabiliti.com/" target="_blank" rel="noopener">PQC</a></nav></header>
 <div class="player" role="region" aria-label="Audio briefing" data-date="2026-12-18" data-base="../" data-voices="emma,boss" data-voice="emma">
   <div class="lbl"><strong>Listen to the brief</strong><span id="dur">Spoken summary</span></div>
@@ -350,6 +350,55 @@ header .briefnav .bp.on{background:#fff;color:var(--brand)}
 
 <section class="latest">
   <h2>Latest updates</h2>
+  <div class="update">
+    <h3>Update at 12:00 pm ET, 18 December</h3>
+    <ul>
+      <li><strong>Critical flaws in LiteLLM, a popular open-source "AI gateway"</strong> that holds a firm's keys to AI services, could let anyone with a basic access key steal those keys or take admin control. They are fixed; no attacks reported yet.<sup><a href="https://thehackernews.com/2026/12/critical-litellm-proxy-flaws-enable.html" target="_blank" rel="noopener">[18]</a></sup></li>
+      <li><strong>Card processor Thredd, which runs cards for many fintechs, has had a breach</strong> exposing names and delivery details of some Bybit crypto-card holders; card numbers were not taken, Bybit says.<sup><a href="https://www.trendingtopics.eu/bybit-card-data-breach-thredd/" target="_blank" rel="noopener">[20]</a><a href="https://fintechnews.sg/144129/crypto/thredd-data-breach-bybit-cardholders/" target="_blank" rel="noopener">[21]</a></sup></li>
+      <li><strong>Apache Traffic Server fixes 39 flaws</strong>, two rated 10 out of 10, in web caching software used in front of many websites; none known to be exploited.<sup><a href="https://thehackernews.com/2026/12/apache-traffic-server-patches-39.html" target="_blank" rel="noopener">[19]</a></sup></li>
+      <li><strong>Simpology now confirms customer data was taken</strong>, reversing its first statement; its software is used by more than 70 firms, including some of Australia's largest banks. Separately, researchers report a suspected Iranian spying campaign using fake think-tank and news sites (low direct bank relevance).<sup><a href="https://www.mpamag.com/au/news/general/lender-data-accessed-in-simpology-cyber-incident/601576" target="_blank" rel="noopener">[22]</a><a href="https://www.news24.com/business/tech/one-obscure-hack-hit-a-long-list-of-retailers-worldwide-and-sa-wasnt-spared-20261218/" target="_blank" rel="noopener">[23]</a><a href="https://thehackernews.com/2026/12/suspected-iranian-hackers-use-fake.html" target="_blank" rel="noopener">[24]</a></sup></li>
+    </ul>
+    <div class="incidents">
+      <article class="incident high" data-incident="litellm-dec26" data-name="LiteLLM AI gateway critical flaws (Dec 2026)" id="inc-litellm-dec26">
+        <div class="chips"><span class="chip sev">High</span><span class="chip">Confidence: High</span><span class="chip">Vulnerability · Not exploited · AI</span></div>
+        <h3>LiteLLM: a basic AI access key could unlock the master keys</h3>
+        <p class="ctx"><b>Background:</b> LiteLLM is free, open-source software that many firms put between their own apps and AI providers such as OpenAI or Anthropic. It stores the firm's real API keys (the passwords that let software use a paid AI service) and hands out limited "virtual keys" to internal users. On 18 December its maintainers published five security advisories.<sup><a href="https://thehackernews.com/2026/12/critical-litellm-proxy-flaws-enable.html" target="_blank" rel="noopener">[18]</a></sup></p>
+        <dl>
+          <dt>Confirmed</dt><dd>The worst flaw (rated 9.9 of 10) lets anyone holding even a narrow virtual key send a request to an address they choose and get back the real provider key; internal systems and settings, including the master key, can also be reached. A second chain (9.8) abuses log fields that are not checked properly, a form of SQL injection, to create an admin account and then run commands on the server. Other flaws let a caller burn through a spending budget to lock everyone out, or trick the proxy into contacting internal services.<sup><a href="https://thehackernews.com/2026/12/critical-litellm-proxy-flaws-enable.html" target="_blank" rel="noopener">[18]</a></sup></dd>
+          <dt>Status</dt><dd>Fixed in the latest releases on each supported line; no CVE numbers yet and no reported exploitation. A different LiteLLM flaw was exploited within about 36 hours of disclosure in April.<sup><a href="https://thehackernews.com/2026/12/critical-litellm-proxy-flaws-enable.html" target="_blank" rel="noopener">[18]</a></sup></dd>
+          <dt>Why it matters</dt><dd>Banks experimenting with AI often run LiteLLM quietly inside data-science or engineering teams. <b>Find any LiteLLM proxies, upgrade to the latest fixed version, check for unexpected admin users, and rotate the AI provider keys they hold.</b></dd>
+        </dl>
+      </article>
+      <article class="incident med" data-incident="thredd-bybit-dec26" data-name="Thredd card processor breach (Bybit Card)" id="inc-thredd-bybit-dec26">
+        <div class="chips"><span class="chip sev">Medium</span><span class="chip">Confidence: Medium</span><span class="chip">Third party · Card processing</span></div>
+        <h3>Thredd: card-processor breach exposes Bybit cardholders' details</h3>
+        <p class="ctx"><b>Background:</b> Thredd (formerly Global Processing Services) is a London-based payment processor that sits between card issuers, often fintechs, and the Visa and Mastercard networks. Bybit is a large cryptocurrency exchange that offers a payment card, managed in Europe by Lithuanian firm Onlychain Fintech.<sup><a href="https://www.trendingtopics.eu/bybit-card-data-breach-thredd/" target="_blank" rel="noopener">[20]</a></sup></p>
+        <dl>
+          <dt>Confirmed</dt><dd>Bybit told cardholders that unauthorised parties accessed personal data of some current and former Bybit Card holders through Thredd's systems; Thredd reported the access to Onlychain last week. Notices mention names and, in some reports, email addresses, phone numbers and card delivery addresses. Bybit says card numbers and security codes were not compromised and customer assets are safe.<sup><a href="https://www.trendingtopics.eu/bybit-card-data-breach-thredd/" target="_blank" rel="noopener">[20]</a><a href="https://fintechnews.sg/144129/crypto/thredd-data-breach-bybit-cardholders/" target="_blank" rel="noopener">[21]</a></sup></dd>
+          <dt>Not known</dt><dd>How the breach happened, how many people are affected, and whether other Thredd clients were hit. No public statement from Thredd was found.</dd>
+          <dt>Actor</dt><dd>Unknown.</dd>
+          <dt>Why it matters</dt><dd>One processor serves many card programmes, so a single breach can spread across brands. <b>If your bank or its fintech partners use Thredd, ask whether your cardholders' data is affected, and watch for phishing that mimics card delivery.</b></dd>
+        </dl>
+      </article>
+      <article class="incident med" data-incident="apache-trafficserver-dec26" data-name="Apache Traffic Server 39 flaws, two rated 10.0 (Dec 2026)" id="inc-apache-trafficserver-dec26">
+        <div class="chips"><span class="chip sev">Medium</span><span class="chip">Confidence: High</span><span class="chip">Vulnerability · Not exploited</span></div>
+        <h3>Apache Traffic Server: 39 fixes, including request smuggling</h3>
+        <p class="ctx"><b>Background:</b> Apache Traffic Server is free software that sits in front of websites as a caching proxy, storing and serving pages to speed them up; content delivery networks and large sites use it. The worst flaw (CVE-2026-150577) is "request smuggling": a request built in an unusual way is misread, so a hidden second request slips through and can bypass security checks. Another 10.0 flaw skips IP-address access rules in one set-up.<sup><a href="https://thehackernews.com/2026/12/apache-traffic-server-patches-39.html" target="_blank" rel="noopener">[19]</a></sup></p>
+        <dl>
+          <dt>Confirmed</dt><dd>The Apache Software Foundation fixed 39 flaws in versions 9.2.17 and 10.2.2. The project itself rates the top two "Important" rather than critical. No exploitation or public exploit code reported.<sup><a href="https://thehackernews.com/2026/12/apache-traffic-server-patches-39.html" target="_blank" rel="noopener">[19]</a></sup></dd>
+          <dt>Why it matters</dt><dd><b>Ask your web and CDN teams whether Traffic Server is in use, directly or by a supplier, and upgrade to 9.2.17 or 10.2.2 or newer.</b></dd>
+        </dl>
+      </article>
+      <article class="incident high" data-incident="simpology-amp" data-name="Simpology Loanapp breach: AMP Bank and Australian lenders" id="inc-simpology-amp">
+        <div class="chips"><span class="chip sev">High</span><span class="chip">Confidence: Medium</span><span class="chip">Update · Mortgages · Australia</span></div>
+        <h3>Simpology now admits data was taken; dozens of lenders exposed to the outage</h3>
+        <dl>
+          <dt>New</dt><dd>Simpology first said no data was retrieved; it now confirms one lender customer's data (AMP Bank's) was taken. Services stay offline with no restart date. Other lenders said little: People First Bank declined to comment. Granite Home Loans is prioritising loans due to settle before Christmas.<sup><a href="https://www.mpamag.com/au/news/general/lender-data-accessed-in-simpology-cyber-incident/601576" target="_blank" rel="noopener">[22]</a></sup> Simpology's technology is used by more than 70 companies, including some of Australia's largest banks.<sup><a href="https://www.news24.com/business/tech/one-obscure-hack-hit-a-long-list-of-retailers-worldwide-and-sa-wasnt-spared-20261218/" target="_blank" rel="noopener">[23]</a></sup></dd>
+          <dt>Why it matters</dt><dd>The outage, not just the data loss, is now the wider risk for lenders relying on the platform in the busy pre-Christmas settlement period. <b>Check fallback processes for broker-submitted applications.</b></dd>
+        </dl>
+      </article>
+    </div>
+  </div>
   <div class="update">
     <h3>Update at 7:00 am ET, 18 December</h3>
     <ul>
@@ -617,6 +666,13 @@ header .briefnav .bp.on{background:#fff;color:var(--brand)}
     <dt>Password manager</dt><dd>An app that stores your passwords in an encrypted vault and fills them in for you.</dd>
     <dt>Loan origination platform</dt><dd>Software that brokers and lenders use to collect, check and submit loan applications.</dd>
     <dt>Account takeover</dt><dd>When a criminal gets into someone's online account, often by guessing or reusing stolen passwords.</dd>
+    <dt>AI gateway (LLM proxy)</dt><dd>Software that sits between a firm's apps and AI services, holding the real access keys and controlling who can use which AI model.</dd>
+    <dt>API key</dt><dd>A secret code that lets a program use an online service; whoever holds it can use (and run up bills on) that service.</dd>
+    <dt>SQL injection</dt><dd>Sneaking database commands into data a program accepts, so the database does something it should not.</dd>
+    <dt>Caching proxy</dt><dd>A server in front of a website that keeps copies of pages to serve them faster.</dd>
+    <dt>Request smuggling</dt><dd>Crafting a web request that two systems read differently, so a hidden extra request slips past security checks.</dd>
+    <dt>Card processor</dt><dd>A company that runs the technology behind a card programme, connecting the card issuer to networks such as Visa and Mastercard.</dd>
+    <dt>ClickFix lure</dt><dd>A fake "verify you are human" or error prompt that tricks people into pasting and running a command that installs malware.</dd>
   </dl>
 </section>
 
@@ -640,6 +696,13 @@ header .briefnav .bp.on{background:#fff;color:var(--brand)}
     <li>MPA (Mortgage Professional Australia), "Major loan platform used by brokers taken down in cyber incident", 18 Dec 2026 <span class="tag">Secondary</span><br><a href="https://www.mpamag.com/au/news/general/major-loan-platform-used-by-brokers-taken-down-in-cyber-incident/601568" target="_blank" rel="noopener">mpamag.com/au/news/general/major-loan-platform-used-by-brokers-taken-down-in-cyber-incident/601568</a></li>
     <li>The Adviser, "Mortgage platform breach exposes details of nearly 5,000 individuals", 18 Dec 2026 <span class="tag">Secondary</span><br><a href="https://www.theadviser.com.au/lender/49434-major-broker-lending-platform-suspended-amid-cyber-security-incident" target="_blank" rel="noopener">theadviser.com.au/lender/49434-major-broker-lending-platform-suspended-amid-cyber-security-incident</a></li>
     <li>TechCentral, "PSG back online, says some client data was accessed", 17 Dec 2026 <span class="tag">Secondary</span><br><a href="https://techcentral.co.za/psg-back-online-client-data-accessed/289692/" target="_blank" rel="noopener">techcentral.co.za/psg-back-online-client-data-accessed/289692/</a></li>
+    <li>The Hacker News, "Critical LiteLLM Proxy Flaws Enable Admin Takeover and AI Provider API Key Theft", 18 Dec 2026 <span class="tag">Secondary</span><br><a href="https://thehackernews.com/2026/12/critical-litellm-proxy-flaws-enable.html" target="_blank" rel="noopener">thehackernews.com/2026/12/critical-litellm-proxy-flaws-enable.html</a></li>
+    <li>The Hacker News, "Apache Traffic Server Patches 39 Vulnerabilities, Including Two CVSS 3.1 Flaws Scoring 10.0", 18 Dec 2026 <span class="tag">Secondary</span><br><a href="https://thehackernews.com/2026/12/apache-traffic-server-patches-39.html" target="_blank" rel="noopener">thehackernews.com/2026/12/apache-traffic-server-patches-39.html</a></li>
+    <li>Trending Topics, "Bybit Card Customer Data Exposed in Breach at Payment Processor Thredd", 17 Dec 2026 <span class="tag">Secondary</span><br><a href="https://www.trendingtopics.eu/bybit-card-data-breach-thredd/" target="_blank" rel="noopener">trendingtopics.eu/bybit-card-data-breach-thredd/</a></li>
+    <li>Fintech News Singapore, "Data Breach at Thredd Exposes Bybit Cardholders' Personal Data", 17 Dec 2026 <span class="tag">Secondary</span><br><a href="https://fintechnews.sg/144129/crypto/thredd-data-breach-bybit-cardholders/" target="_blank" rel="noopener">fintechnews.sg/144129/crypto/thredd-data-breach-bybit-cardholders/</a></li>
+    <li>MPA (Mortgage Professional Australia), "Lender data accessed in Simpology cyber incident", 18 Dec 2026 <span class="tag">Secondary</span><br><a href="https://www.mpamag.com/au/news/general/lender-data-accessed-in-simpology-cyber-incident/601576" target="_blank" rel="noopener">mpamag.com/au/news/general/lender-data-accessed-in-simpology-cyber-incident/601576</a></li>
+    <li>News24, "One obscure hack hit a long list of retailers worldwide - and SA wasn't spared", 18 Dec 2026 <span class="tag">Secondary</span><br><a href="https://www.news24.com/business/tech/one-obscure-hack-hit-a-long-list-of-retailers-worldwide-and-sa-wasnt-spared-20261218/" target="_blank" rel="noopener">news24.com/business/tech/one-obscure-hack-hit-a-long-list-of-retailers-worldwide-and-sa-wasnt-spared-20261218/</a></li>
+    <li>The Hacker News, "Suspected Iranian Hackers Use Fake Atlantic Council and CBS News Sites to Deliver Backdoors", 18 Dec 2026 <span class="tag">Secondary</span><br><a href="https://thehackernews.com/2026/12/suspected-iranian-hackers-use-fake.html" target="_blank" rel="noopener">thehackernews.com/2026/12/suspected-iranian-hackers-use-fake.html</a></li>
   </ol>
   <p class="meta" style="margin-top:10px">Automated open-source intelligence; verify before acting.</p>
 </section>
