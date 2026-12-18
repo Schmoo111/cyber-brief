@@ -301,7 +301,7 @@ header .briefnav .bp.on{background:#fff;color:var(--brand)}
   <span class="eyebrow">Daily threat intelligence · Global banking</span>
   <h1>Cyber Brief</h1>
   <p class="dateline">Friday 18 December 2026 · Edition 31</p>
-  <div class="meta headmeta">Compiled ~09:30 UTC; covers roughly 17–18 Dec. <details class="more"><summary>More</summary><p>Built from live web search. Technical terms are explained in the glossary at the end.</p></details></div>
+  <div class="meta headmeta">Compiled ~09:30 UTC; covers roughly 17–18 Dec. <details class="more"><summary>More</summary><p>Built from live web search. Technical terms are explained in the glossary at the end. · Updated 7:00 am ET</p></details></div>
 <nav class="briefnav" aria-label="Briefs"><span class="bp on" aria-current="page">Cyber</span><a class="bp" href="https://ai.availabiliti.com/" target="_blank" rel="noopener">AI</a><a class="bp" href="https://pqc.availabiliti.com/" target="_blank" rel="noopener">PQC</a></nav></header>
 <div class="player" role="region" aria-label="Audio briefing" data-date="2026-12-18" data-base="../" data-voices="emma,boss" data-voice="emma">
   <div class="lbl"><strong>Listen to the brief</strong><span id="dur">Spoken summary</span></div>
@@ -348,6 +348,41 @@ header .briefnav .bp.on{background:#fff;color:var(--brand)}
 })();
 </script>
 
+<section class="latest">
+  <h2>Latest updates</h2>
+  <div class="update">
+    <h3>Update at 7:00 am ET, 18 December</h3>
+    <ul>
+      <li><strong>Australian lender AMP Bank confirms customer data was taken through a supplier.</strong> Simpology, whose Loanapp software many Australian lenders use to process mortgage applications, was breached; about 4,950 people's records were reachable and the platform is offline for all users.<sup><a href="https://www.abc.net.au/news/2026-12-18/amp-confirms-cyber-attack-affecting-nearly-5000-people/107518942" target="_blank" rel="noopener">[14]</a><a href="https://www.mpamag.com/au/news/general/major-loan-platform-used-by-brokers-taken-down-in-cyber-incident/601568" target="_blank" rel="noopener">[15]</a></sup></li>
+      <li><strong>South Africa's PSG Financial Services confirms some client data was accessed</strong> after a "targeted" run of login attempts on its client websites; it says no money moved and regulators have been told.<sup><a href="https://techcentral.co.za/psg-back-online-client-data-accessed/289692/" target="_blank" rel="noopener">[17]</a></sup></li>
+      <li>No new exploited-flaw listings from CISA, and no major new vendor advisories, since this morning's edition.</li>
+    </ul>
+    <div class="incidents">
+      <article class="incident high" data-incident="simpology-amp" data-name="Simpology Loanapp breach: AMP Bank and Australian lenders" id="inc-simpology-amp">
+        <div class="chips"><span class="chip sev">High</span><span class="chip">Confidence: High</span><span class="chip">Third party · Mortgages · Australia</span></div>
+        <h3>Mortgage software supplier breach hits AMP Bank customers</h3>
+        <p class="ctx"><b>Background:</b> Simpology is a Sydney fintech whose Loanapp platform lets mortgage brokers and lenders fill in and lodge home-loan applications; it serves dozens of lending partners. AMP Bank is the banking arm of AMP, a long-established Australian wealth and super (pension) group. It is the second Australian broker platform taken offline in a week, after AFG's BrokerEngine on 12 December.<sup><a href="https://www.mpamag.com/au/news/general/major-loan-platform-used-by-brokers-taken-down-in-cyber-incident/601568" target="_blank" rel="noopener">[15]</a></sup></p>
+        <dl>
+          <dt>Confirmed</dt><dd>Simpology spotted unauthorised activity on 17 December, stopped it and suspended Loanapp for all users. AMP Bank says home-loan customers' identity document details (driving licences, passports, Medicare cards), names, contact details and mortgage application records were accessed; its savings and transaction accounts were not affected.<sup><a href="https://www.abc.net.au/news/2026-12-18/amp-confirms-cyber-attack-affecting-nearly-5000-people/107518942" target="_blank" rel="noopener">[14]</a><a href="https://www.theadviser.com.au/lender/49434-major-broker-lending-platform-suspended-amid-cyber-security-incident" target="_blank" rel="noopener">[16]</a></sup></dd>
+          <dt>Numbers</dt><dd>Information on about 4,950 people was accessed, per Simpology's early findings; AMP says only a "relatively small proportion" were its customers. Simpology's chief executive says data from one lender's customers was extracted; reports do not square the two figures.<sup><a href="https://www.abc.net.au/news/2026-12-18/amp-confirms-cyber-attack-affecting-nearly-5000-people/107518942" target="_blank" rel="noopener">[14]</a><a href="https://www.theadviser.com.au/lender/49434-major-broker-lending-platform-suspended-amid-cyber-security-incident" target="_blank" rel="noopener">[16]</a></sup></dd>
+          <dt>Knock-on effects</dt><dd>Other Loanapp users include Teachers Mutual Bank, People First Bank, Athena and Granite Home Loans; none has confirmed data loss. Granite has paused broker access and warned brokers not to email documents directly to lender staff. No restore date.<sup><a href="https://www.mpamag.com/au/news/general/major-loan-platform-used-by-brokers-taken-down-in-cyber-incident/601568" target="_blank" rel="noopener">[15]</a><a href="https://www.theadviser.com.au/lender/49434-major-broker-lending-platform-suspended-amid-cyber-security-incident" target="_blank" rel="noopener">[16]</a></sup></dd>
+          <dt>Actor</dt><dd>Unknown; no group has claimed it.</dd>
+          <dt>Why it matters</dt><dd>Stolen identity documents fuel fraudulent account openings and loan applications. <b>If you lend in Australia, check whether you or your brokers use Loanapp, tighten identity checks on new applications, and expect phishing that mimics brokers.</b></dd>
+        </dl>
+      </article>
+      <article class="incident med" data-incident="psg-dec26" data-name="PSG Financial Services client data accessed (South Africa)" id="inc-psg-dec26">
+        <div class="chips"><span class="chip sev">Medium</span><span class="chip">Confidence: High</span><span class="chip">Wealth management · South Africa</span></div>
+        <h3>PSG: client data accessed on local investment platform</h3>
+        <p class="ctx"><b>Background:</b> PSG Financial Services is a South African investment, advice and insurance group. It took its websites offline on 15 December after spotting "unusual activity".<sup><a href="https://techcentral.co.za/psg-back-online-client-data-accessed/289692/" target="_blank" rel="noopener">[17]</a></sup></p>
+        <dl>
+          <dt>Confirmed</dt><dd>On 17 December PSG told shareholders that personal information of "a limited subset of clients" on its local investment platform was accessed, after repeated attempts to break into client-facing services "escalated" into a targeted campaign. It has not said how many clients or which data. Client assets were protected and no fraudulent transaction went through, it says. It has informed the Information Regulator, the Financial Sector Conduct Authority and the Prudential Authority, and websites are back up.<sup><a href="https://techcentral.co.za/psg-back-online-client-data-accessed/289692/" target="_blank" rel="noopener">[17]</a></sup></dd>
+          <dt>Actor</dt><dd>Unknown.</dd>
+          <dt>Why it matters</dt><dd>A reminder that customer portals face persistent password-guessing and account-takeover attempts. <b>Check that your client portals limit repeated login attempts and flag unusual sign-ins.</b></dd>
+        </dl>
+      </article>
+    </div>
+  </div>
+</section>
 <section>
   <h2><span class="n">1</span>Top line</h2>
   <ul>
@@ -580,6 +615,8 @@ header .briefnav .bp.on{background:#fff;color:var(--brand)}
     <dt>Authenticator app</dt><dd>An app that confirms your logins with a code or tap; adding one to an account gives that device sign-in power.</dd>
     <dt>Sinkholing</dt><dd>Redirecting malware's communications to servers controlled by defenders.</dd>
     <dt>Password manager</dt><dd>An app that stores your passwords in an encrypted vault and fills them in for you.</dd>
+    <dt>Loan origination platform</dt><dd>Software that brokers and lenders use to collect, check and submit loan applications.</dd>
+    <dt>Account takeover</dt><dd>When a criminal gets into someone's online account, often by guessing or reusing stolen passwords.</dd>
   </dl>
 </section>
 
@@ -599,6 +636,10 @@ header .briefnav .bp.on{background:#fff;color:var(--brand)}
     <li>The Hacker News, "ThreatsDay: 18-Second Account Hijack, AI-Powered Bank Hacks, 100+ Critical Flaws and 17 More Stories", 17 Dec 2026 <span class="tag">Secondary</span><br><a href="https://thehackernews.com/2026/12/threatsday-18-second-account-hijack-ai.html" target="_blank" rel="noopener">thehackernews.com/2026/12/threatsday-18-second-account-hijack-ai.html</a></li>
     <li>The Record, "Germany commandeers Android malware to alert victims to device infections", 17 Dec 2026 <span class="tag">Secondary</span><br><a href="https://therecord.media/germany-android-malware-infection" target="_blank" rel="noopener">therecord.media/germany-android-malware-infection</a></li>
     <li>LinkedIn Help, "Manage who can see or download your email address" <span class="tag">Primary</span><br><a href="https://www.linkedin.com/help/linkedin/answer/261" target="_blank" rel="noopener">linkedin.com/help/linkedin/answer/261</a></li>
+    <li>ABC News (Australia), "Financial services giant AMP Bank confirms cyber attack affecting nearly 5,000 people", 18 Dec 2026 <span class="tag">Secondary</span><br><a href="https://www.abc.net.au/news/2026-12-18/amp-confirms-cyber-attack-affecting-nearly-5000-people/107518942" target="_blank" rel="noopener">abc.net.au/news/2026-12-18/amp-confirms-cyber-attack-affecting-nearly-5000-people/107518942</a></li>
+    <li>MPA (Mortgage Professional Australia), "Major loan platform used by brokers taken down in cyber incident", 18 Dec 2026 <span class="tag">Secondary</span><br><a href="https://www.mpamag.com/au/news/general/major-loan-platform-used-by-brokers-taken-down-in-cyber-incident/601568" target="_blank" rel="noopener">mpamag.com/au/news/general/major-loan-platform-used-by-brokers-taken-down-in-cyber-incident/601568</a></li>
+    <li>The Adviser, "Mortgage platform breach exposes details of nearly 5,000 individuals", 18 Dec 2026 <span class="tag">Secondary</span><br><a href="https://www.theadviser.com.au/lender/49434-major-broker-lending-platform-suspended-amid-cyber-security-incident" target="_blank" rel="noopener">theadviser.com.au/lender/49434-major-broker-lending-platform-suspended-amid-cyber-security-incident</a></li>
+    <li>TechCentral, "PSG back online, says some client data was accessed", 17 Dec 2026 <span class="tag">Secondary</span><br><a href="https://techcentral.co.za/psg-back-online-client-data-accessed/289692/" target="_blank" rel="noopener">techcentral.co.za/psg-back-online-client-data-accessed/289692/</a></li>
   </ol>
   <p class="meta" style="margin-top:10px">Automated open-source intelligence; verify before acting.</p>
 </section>
