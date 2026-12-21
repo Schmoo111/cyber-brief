@@ -1,0 +1,675 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cyber Brief 21 Dec 2026</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icons/icon-192-v3.png" type="image/png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon-v3.png">
+<meta name="theme-color" content="#2f1a5e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Cyber Brief">
+<meta name="description" content="Daily cyber threat intelligence brief for banking, with audio.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0}
+img{max-width:100%}
+[hidden]{display:none!important}
+/* Layout: one reading column under a plum masthead; sticky audio bar; severity stripes on incident cards.
+   Identity: plum + violet brand (from the sword icon), warm orange for highlights, calm graded severity colours. */
+:root{
+  --bg:#f7f5fb; --surface:#ffffff; --fg:#1f1a2e; --muted:#625a75; --line:#e4dff0;
+  --brand:#2f1a5e; --brand-2:#5b2fb0; --on-brand:#ffffff; --on-brand-muted:rgba(255,255,255,.78);
+  --warm:#ef8a2b; --warm-ink:#9a4d08; --warm-soft:#fff1e2; --warm-on-brand:#ffbf80;
+  --accent:#5530b0; --accent-soft:#efe9fb;
+  --crit:#a8436a; --high:#b5651d; --med:#7d6e18; --low:#3d7a57;
+  --crit-bg:#f8e8ef; --high-bg:#fcefe1; --med-bg:#f5f0d9; --low-bg:#e5f2ea;
+  --shadow:0 1px 2px rgba(47,26,94,.06),0 6px 20px rgba(47,26,94,.06);
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  /* Masthead banner: the violet of the key icon's background (same in light and dark mode) */
+  --banner:#7d08e1; --banner-2:#9216ea;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#141020; --surface:#1d182c; --fg:#ece8f6; --muted:#a69ebd; --line:#312a48;
+  --brand:#2a1754; --brand-2:#4a279a; --on-brand:#ffffff; --on-brand-muted:rgba(255,255,255,.75);
+  --warm:#ffa552; --warm-ink:#ffbf80; --warm-soft:#3a2614; --warm-on-brand:#ffc48c;
+  --accent:#b9a2ff; --accent-soft:#2a2244;
+  --crit:#f09ab8; --high:#f2b072; --med:#ddd07a; --low:#93d2ad;
+  --crit-bg:#3a1a29; --high-bg:#3a2715; --med-bg:#333015; --low-bg:#17301f;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 20px rgba(0,0,0,.25);
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#141020; --surface:#1d182c; --fg:#ece8f6; --muted:#a69ebd; --line:#312a48;
+  --brand:#2a1754; --brand-2:#4a279a; --on-brand:#ffffff; --on-brand-muted:rgba(255,255,255,.75);
+  --warm:#ffa552; --warm-ink:#ffbf80; --warm-soft:#3a2614; --warm-on-brand:#ffc48c;
+  --accent:#b9a2ff; --accent-soft:#2a2244;
+  --crit:#f09ab8; --high:#f2b072; --med:#ddd07a; --low:#93d2ad;
+  --crit-bg:#3a1a29; --high-bg:#3a2715; --med-bg:#333015; --low-bg:#17301f;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 20px rgba(0,0,0,.25);
+  color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.6}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 56px;display:flex;flex-direction:column;gap:34px}
+a{color:var(--accent);text-underline-offset:2px}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--warm);outline-offset:2px}
+
+/* Masthead */
+header{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:8px;padding:22px 22px 20px;border-radius:18px;color:var(--on-brand);
+  background:radial-gradient(120% 140% at 100% 0%,var(--banner-2) 0%,var(--banner) 60%);box-shadow:var(--shadow)}
+header::after{content:"";position:absolute;right:-14px;bottom:-18px;width:150px;height:150px;opacity:.16;pointer-events:none;
+  background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg transform='rotate(40 50 50)'%3E%3Cpolygon points='50,4 56,14 56,62 44,62 44,14' fill='white'/%3E%3Crect x='28' y='62' width='44' height='7' rx='3.5' fill='%23ef8a2b'/%3E%3Crect x='46' y='69' width='8' height='18' rx='2' fill='white'/%3E%3Ccircle cx='50' cy='91' r='6' fill='%23ef8a2b'/%3E%3C/g%3E%3C/svg%3E")}
+header .eyebrow{color:var(--warm-on-brand)}
+header .meta{color:var(--on-brand-muted)}
+header h1{color:var(--on-brand)}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:8px}
+.eyebrow::before{content:"";width:18px;height:2px;border-radius:2px;background:currentColor}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(30px,6.5vw,46px);line-height:1.04;letter-spacing:-.01em;margin:0;text-wrap:balance;max-width:16ch}
+h2{font-family:var(--display);font-weight:700;font-size:23px;letter-spacing:-.005em;margin:0 0 14px;text-wrap:balance;display:flex;gap:10px;align-items:center}
+h2 .n{flex:none;display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--warm-soft);color:var(--warm-ink);font:600 13px var(--mono)}
+h2:not(:has(.n))::before{content:"";flex:none;width:6px;height:20px;border-radius:3px;background:var(--warm)}
+h3{font-family:var(--display);font-size:18px;margin:0;font-weight:600;text-wrap:balance;line-height:1.3}
+p{margin:0}
+.meta{color:var(--muted);font-size:14px}
+code{font-family:var(--mono);font-size:.9em;background:var(--accent-soft);padding:1px 5px;border-radius:4px}
+
+/* Audio */
+.player{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--warm);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;box-shadow:var(--shadow)}
+.player .lbl{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.player .lbl strong{color:var(--fg);font-weight:600;font-family:var(--display);font-size:15px}
+audio{width:100%;height:40px;accent-color:var(--warm)}
+.speed{display:flex;gap:6px;flex-wrap:wrap}
+.speed button{font:500 12px var(--mono);border:1px solid var(--line);background:transparent;color:var(--fg);border-radius:999px;padding:4px 11px;cursor:pointer}
+.speed button[aria-pressed="true"]{background:var(--warm-soft);border-color:var(--warm);color:var(--warm-ink)}
+
+/* Lists and callouts */
+ul{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:9px}
+li::marker{color:var(--warm)}
+.relevance{margin-top:16px;padding:13px 16px;background:var(--accent-soft);border-radius:12px;font-size:15px;border-left:4px solid var(--brand-2)}
+
+/* Incident cards */
+.incidents{display:flex;flex-direction:column;gap:14px}
+.incident{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--sev);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--shadow)}
+.ctx{font-size:14.5px;color:var(--muted);background:var(--bg);border-radius:10px;padding:10px 12px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+.sev{background:var(--sevbg);color:var(--sev)}
+.crit{--sev:var(--crit);--sevbg:var(--crit-bg)}
+.high{--sev:var(--high);--sevbg:var(--high-bg)}
+.med{--sev:var(--med);--sevbg:var(--med-bg)}
+.low{--sev:var(--low);--sevbg:var(--low-bg)}
+dl{margin:0;display:grid;grid-template-columns:max-content 1fr;gap:7px 16px;font-size:15px}
+dt{font-weight:600;color:var(--muted);font-size:13px;padding-top:2px}
+dd{margin:0;min-width:0}
+@media (max-width:520px){dl{grid-template-columns:1fr}dt{padding-top:6px}}
+
+/* Tables */
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface);box-shadow:var(--shadow)}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:11px 13px;border-bottom:1px solid var(--line)}
+th{font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--bg)}
+tr:last-child td{border-bottom:0}
+.cve{font-family:var(--mono);font-size:13px;white-space:nowrap;color:var(--accent)}
+
+/* Actors */
+.actors{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.actor{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--brand-2);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;min-width:0;font-size:15px;box-shadow:var(--shadow)}
+
+/* Glossary inside a brief */
+.gloss{display:grid;grid-template-columns:max-content 1fr;gap:8px 16px;font-size:15px}
+.gloss dt{color:var(--fg);font-size:14px}
+@media (max-width:520px){.gloss{grid-template-columns:1fr}}
+
+/* Citations and sources */
+sup a{font-family:var(--mono);font-size:11px;text-decoration:none;color:var(--warm-ink);background:var(--warm-soft);border-radius:4px;padding:0 3px;margin-left:1px}
+.sources ol{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:8px;font-size:14px}
+.sources a{word-break:break-all}
+.tag{font:500 10px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:1px 5px;margin-left:4px}
+footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:16px}
+@media (prefers-reduced-motion:no-preference){a,button,.chip{transition:background-color .15s,color .15s,border-color .15s}}
+header .dateline{font-family:var(--display);font-weight:600;font-size:clamp(18px,4.2vw,22px);line-height:1.2;color:var(--on-brand);opacity:.9;margin-top:-2px}
+header .headmeta{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+header details.more{flex:none}
+header details.more[open]{flex-basis:100%}
+header details.more summary{display:inline-block;cursor:pointer;list-style:none;font:500 12px var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--warm-on-brand);border:1px solid currentColor;border-radius:999px;padding:1px 9px}
+header details.more summary::-webkit-details-marker{display:none}
+header details.more summary::after{content:" ▾"}
+header details.more[open] summary::after{content:" ▴"}
+header details.more p{flex-basis:100%;margin-top:4px}
+.viewing{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:14px;margin:0 0 10px;padding:8px 12px;border-radius:12px;background:var(--warm-soft);color:var(--warm-ink)}
+.viewing a{color:var(--warm-ink);font-weight:600}
+.viewing .btn{padding:4px 10px;font-size:13px;border-color:var(--warm-ink);color:var(--warm-ink)}
+.quickfix .fixroutes{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.quickfix .fixroutes details{background:var(--surface);border:1px solid var(--warm);border-radius:10px;padding:8px 12px}
+.quickfix .fixroutes summary{cursor:pointer;font-weight:600;font-family:var(--display);list-style:none;display:flex;justify-content:space-between;gap:8px}
+.quickfix .fixroutes summary::-webkit-details-marker{display:none}
+.quickfix .fixroutes summary::after{content:"+";color:var(--warm-ink);font-weight:700}
+.quickfix .fixroutes details[open] summary::after{content:"\2212"}
+.quickfix .fixroutes ol,.quickfix .fixroutes ul{margin:6px 0 2px;padding-left:22px;display:flex;flex-direction:column;gap:4px}
+
+.archive ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;background:var(--surface);box-shadow:var(--shadow);overflow:hidden}
+.archive li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.archive li:last-child{border-bottom:0}
+.archive li a{font-weight:500;text-decoration:none}
+.archive li a:hover{text-decoration:underline}
+.archive .today{font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--warm-ink);background:var(--warm-soft);border-radius:999px;padding:2px 9px}
+.backlink{font-size:14px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;font-size:14px}
+.toolbar a{border-radius:999px;padding:6px 14px;text-decoration:none;background:var(--accent-soft);color:var(--accent);font-weight:500}
+.toolbar a:hover{background:var(--warm-soft);color:var(--warm-ink)}
+.player .voices{display:flex;flex-wrap:wrap;align-items:center;gap:4px;font-size:12px;color:var(--muted);grid-column:1/-1}
+.player .voices span{margin-right:4px;font-family:var(--mono);text-transform:uppercase;letter-spacing:.05em;font-size:11px}
+.player .voices button{font:500 12px var(--body);border:1px solid var(--line);background:transparent;color:var(--fg);border-radius:999px;padding:2px 10px;cursor:pointer}
+.player .voices button[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.toolbar a[aria-expanded="true"]{background:var(--warm-soft);color:var(--warm-ink)}
+.search{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow)}
+.search form{display:flex;gap:8px;flex-wrap:wrap}
+.search input[type=search]{flex:1 1 240px;min-width:0;font:inherit;padding:11px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--fg)}
+.search input[type=search]:focus{outline:none;border-color:var(--brand-2);box-shadow:0 0 0 3px var(--accent-soft)}
+.btn{font:600 14px var(--body);border:1.5px solid var(--brand-2);background:var(--brand-2);color:#fff;border-radius:12px;padding:10px 16px;cursor:pointer}
+.btn:hover{background:var(--brand)}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn.ghost:hover{background:var(--accent-soft)}
+.btn[disabled]{opacity:.5;cursor:default}
+.results{display:flex;flex-direction:column;gap:16px;margin-top:16px}
+.results h3{font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:0 0 8px}
+.hits{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.hits li{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:11px 13px;font-size:14px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.hits .when{font:500 11px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.hits mark{background:var(--warm-soft);color:var(--fg);border-radius:3px;padding:0 2px}
+.weblinks{display:flex;gap:8px;flex-wrap:wrap}
+.weblinks a{font-size:14px;border-radius:999px;padding:6px 13px;text-decoration:none;background:var(--accent-soft);color:var(--accent)}
+.weblinks a::after{content:" ↗"}
+.ai{background:var(--bg);border:1px solid var(--line);border-left:4px solid var(--warm);border-radius:12px;padding:12px 14px;font-size:15px;white-space:pre-wrap;min-width:0}
+.ai-note{font-size:12px;color:var(--muted)}
+.idx{display:flex;flex-direction:column;gap:12px}
+.idx .row{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--sev,var(--brand-2));border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:7px;font-size:14.5px;min-width:0;box-shadow:var(--shadow)}
+.idx .row h3{font-size:17px}
+.idx .dates{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.idx .dates a{font:500 12px var(--mono);border-radius:999px;padding:3px 10px;text-decoration:none;background:var(--accent-soft);color:var(--accent)}
+.terms{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.terms a{font-size:13px;border-radius:999px;padding:4px 12px;text-decoration:none;background:var(--warm-soft);color:var(--warm-ink);font-weight:500}
+details.term{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:11px 15px;font-size:15px}
+details.term+details.term{margin-top:8px}
+details.term[open]{border-color:var(--brand-2);box-shadow:var(--shadow)}
+details.term summary{cursor:pointer;font-weight:600;font-family:var(--display)}
+details.term summary::marker{color:var(--warm)}
+details.term p{margin-top:6px}
+details.term .seen{font-size:13px;color:var(--muted);margin-top:6px}
+
+.quickfix{border:1px solid var(--warm);background:var(--warm-soft);border-radius:14px;padding:12px 15px;font-size:15px;box-shadow:var(--shadow)}
+.quickfix > b:first-child{font-family:var(--display);font-size:17px}
+.quickfix .fixmeta{display:block;font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--warm-ink);margin:2px 0 6px}
+.quickfix p{margin:6px 0 0}
+.quickfix ol{margin:8px 0 0;padding-left:22px;display:flex;flex-direction:column;gap:4px}
+.quickfix .fixnote{font-size:13px;color:var(--muted)}
+header .sisterpill{position:absolute;top:12px;right:12px;z-index:1;display:inline-flex;align-items:center;gap:6px;font:500 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:3px 9px 3px 8px;border-radius:999px;background:rgba(255,255,255,.14);color:var(--on-brand);text-decoration:none;border:1px solid rgba(255,255,255,.28);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+header .sisterpill::before{content:"";width:7px;height:7px;border-radius:50%;background:#e8761c;box-shadow:0 0 0 1.5px rgba(255,255,255,.7)}
+header .sisterpill:hover{background:rgba(255,255,255,.24)}
+.toolbar a.sister{background:#e8761c;color:#fff;margin-left:auto}
+.toolbar a.sister:hover{background:#e8761c;color:#fff;filter:brightness(1.1)}
+footer a.sister,.backlink a.sister{font-weight:600}
+
+.wrap{max-width:820px;gap:22px;padding-block:12px 40px}
+body{line-height:1.55}
+header{padding:16px 18px 14px;border-radius:14px;gap:4px}
+header::after{width:110px;height:110px;right:-10px;bottom:-14px}
+h1{font-size:clamp(26px,5.5vw,38px)}
+header .dateline{font-size:clamp(16px,3.6vw,19px)}
+h2{font-size:20px;margin:0 0 10px}
+h2 .n{width:24px;height:24px;font-size:12px}
+.player{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 10px;padding:10px 12px;border-radius:16px}
+.player .lbl{display:flex;align-items:baseline;gap:8px;min-width:0;font-size:12px;flex-wrap:nowrap}
+.player .lbl strong{font-size:14px;white-space:nowrap}
+.player .lbl span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.player audio{display:none}
+.player button{-webkit-tap-highlight-color:transparent;touch-action:manipulation;font-family:inherit}
+.player button:focus-visible,.player input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.player .rate{grid-column:2;grid-row:1;font:600 12px var(--mono);min-width:50px;height:26px;padding:0 10px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--fg);cursor:pointer;font-variant-numeric:tabular-nums;transition:background .15s,border-color .15s}
+.player .rate:hover{border-color:var(--accent);color:var(--accent)}
+.player .rate.on{background:var(--warm-soft);border-color:var(--warm);color:var(--warm-ink)}
+.player .transport{grid-column:1/-1;display:flex;align-items:center;gap:4px}
+.player .transport button{flex:none;display:grid;place-items:center;border:0;padding:0;cursor:pointer;transition:transform .12s ease,background .15s,color .15s}
+.player .transport button:active{transform:scale(.9)}
+.player .skip{width:40px;height:40px;border-radius:50%;background:transparent;color:var(--muted)}
+.player .skip:hover{background:var(--accent-soft);color:var(--accent)}
+.player .skip svg{width:26px;height:26px;overflow:visible}
+.player .skip text{font:600 6.6px var(--body);letter-spacing:-.2px;fill:currentColor;stroke:none}
+.player .pp{width:48px;height:48px;border-radius:50%;color:#fff;background:linear-gradient(140deg,var(--brand-2),var(--brand));box-shadow:0 3px 10px rgba(47,26,94,.28)}
+.player .pp svg{width:20px;height:20px}
+.player .pp .i-pause,.player.playing .pp .i-play{display:none}
+.player.playing .pp .i-pause{display:block}
+.player .scrub{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;margin-left:8px}
+.player .times{display:flex;justify-content:space-between;font:500 11px var(--mono);color:var(--muted);font-variant-numeric:tabular-nums}
+.player input[type=range]{--p:0%;-webkit-appearance:none;appearance:none;width:100%;height:22px;margin:0;background:transparent;cursor:pointer}
+.player input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:5px;background:linear-gradient(to right,var(--warm) var(--p),var(--line) var(--p))}
+.player input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:15px;height:15px;margin-top:-5px;border-radius:50%;background:var(--warm);border:2.5px solid var(--surface);box-shadow:0 1px 4px rgba(0,0,0,.25);transition:transform .12s}
+.player input[type=range]:active::-webkit-slider-thumb{transform:scale(1.25)}
+.player input[type=range]::-moz-range-track{height:5px;border-radius:5px;background:var(--line)}
+.player input[type=range]::-moz-range-progress{height:5px;border-radius:5px;background:var(--warm)}
+.player input[type=range]::-moz-range-thumb{width:11px;height:11px;border-radius:50%;background:var(--warm);border:2.5px solid var(--surface);box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.player .voices:not([hidden]){padding-top:8px;margin-top:2px;border-top:1px solid var(--line);flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.player .voices::-webkit-scrollbar{display:none}
+.player .voices button{flex:none}
+.toolbar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:6px;margin-block:-6px}
+.toolbar::-webkit-scrollbar{display:none}
+.toolbar a{flex:none;padding:5px 12px;font-size:13px}
+.search{padding:14px;border-radius:14px}
+.incidents,.idx{gap:10px}
+.incident{padding:12px 14px;gap:8px;border-radius:12px}
+.ctx{padding:8px 10px;font-size:14px}
+dl{gap:4px 14px}
+.relevance{margin-top:12px;padding:10px 12px}
+ul{gap:7px;padding-left:20px}
+.actor{padding:12px 14px}
+.idx .row{padding:12px 14px}
+.archive li{padding:10px 14px}
+.brief-swap{display:flex;flex-direction:column;gap:inherit}
+section:has(> h2 .n){padding-top:12px}
+@media (max-width:600px){
+  .wrap{gap:18px}
+  header .eyebrow{display:none}
+  header{padding:14px 16px 12px}
+  .incident,.idx .row,.actor{padding:11px 12px}
+  dl{grid-template-columns:1fr;gap:2px}
+  dt{padding-top:6px}
+  .search > .meta{display:none}
+  .search h2{margin-bottom:8px}
+  .tablewrap table{font-size:13px}
+  th,td{padding:9px 10px}
+}
+
+header .briefnav{position:absolute;top:10px;right:10px;z-index:1;display:flex;gap:3px;padding:3px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.24);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+header .briefnav .bp{font:600 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;line-height:1.3;padding:5px 11px;border-radius:999px;color:var(--on-brand);text-decoration:none}
+header .briefnav a.bp:hover{background:rgba(255,255,255,.22)}
+header .briefnav .bp.on{background:#fff;color:var(--brand)}
+@media (max-width:420px){header .briefnav{top:8px;right:8px}header .briefnav .bp{padding:4px 8px;font-size:10px;letter-spacing:.04em}}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<p class="backlink"><a href="/">← Latest brief, search, incident index and archive</a> · <a class="sister" href="https://ai.availabiliti.com/" target="_blank" rel="noopener">AI Brief ↗</a></p>
+<header data-voices="emma,boss">
+  <span class="eyebrow">Daily threat intelligence · Global banking</span>
+  <h1>Cyber Brief</h1>
+  <p class="dateline">Monday 21 December 2026 · Edition 34</p>
+  <div class="meta headmeta">Compiled ~06:30 UTC; covers roughly 20–21 Dec. <details class="more"><summary>More</summary><p>Built from live web search. Technical terms are explained in the glossary at the end.</p></details></div>
+<nav class="briefnav" aria-label="Briefs"><span class="bp on" aria-current="page">Cyber</span><a class="bp" href="https://ai.availabiliti.com/" target="_blank" rel="noopener">AI</a><a class="bp" href="https://pqc.availabiliti.com/" target="_blank" rel="noopener">PQC</a></nav></header>
+<div class="player" role="region" aria-label="Audio briefing" data-date="2026-12-21" data-base="../" data-voices="emma,boss" data-voice="emma">
+  <div class="lbl"><strong>Listen to the brief</strong><span id="dur">Spoken summary</span></div>
+  <button type="button" class="rate" id="rate" aria-label="Playback speed, 1 times">1×</button>
+  <audio id="audio" preload="metadata" src="../audio/2026-12-21.mp3"></audio>
+  <div class="transport">
+    <button type="button" class="skip" data-s="-10" aria-label="Back 10 seconds"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3L4.5 8.9"/><path d="M4.5 4.4v4.5H9"/><text x="12.3" y="14.9" text-anchor="middle">10</text></svg></button>
+    <button type="button" class="pp" id="pp" aria-label="Play"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6c0 .8.9 1.3 1.6.8l10.2-6.8a1 1 0 0 0 0-1.6L9.6 4.4C8.9 3.9 8 4.4 8 5.2z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4.5" width="4.2" height="15" rx="1.3" fill="currentColor"/><rect x="13.8" y="4.5" width="4.2" height="15" rx="1.3" fill="currentColor"/></svg></button>
+    <button type="button" class="skip" data-s="10" aria-label="Forward 10 seconds"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3l2.2 2.2"/><path d="M19.5 4.4v4.5H15"/><text x="11.7" y="14.9" text-anchor="middle">10</text></svg></button>
+    <div class="scrub"><input type="range" id="seek" min="0" max="1000" step="1" value="0" aria-label="Position in the brief"><div class="times"><span id="tcur">0:00</span><span id="tdur">--:--</span></div></div>
+  </div>
+  <div class="voices" role="group" aria-label="Voice" hidden></div>
+</div>
+<script>
+/* Voice picker: Emma (British female), Louis (British male), Kim (American female),
+   Tony (old-school mob boss) and MC Patch (rapper over a generated beat) -- original characters.
+   The choice is remembered on this device; switching keeps your place in the brief. */
+(function(){
+  var p=document.querySelector('.player'), a=document.getElementById('audio'); if(!p||!a) return;
+  var KEYV='cyberbrief-voice', NAMES={emma:'Emma',fable:'Louis',heart:'Kim',boss:'Tony',rapper:'MC Patch'};
+  function get(){try{return localStorage.getItem(KEYV)||'emma';}catch(e){return 'emma';}}
+  function srcFor(d,v){return (p.dataset.base||'')+'audio/'+d+(v==='emma'?'':'-'+v)+'.mp3';}
+  function list(){return (p.dataset.voices||'emma').split(',');}
+  function render(){var box=p.querySelector('.voices');if(!box)return;var vs=list(),cur=p.dataset.voice||'emma';box.hidden=vs.length<2;
+    box.innerHTML='<span>Voice</span>'+vs.map(function(v){return '<button type="button" data-v="'+v+'" aria-pressed="'+(v===cur)+'">'+(NAMES[v]||v)+'</button>';}).join('');}
+  function pick(d,vs){var pref=get();return vs.indexOf(pref)>=0?pref:'emma';}
+  window.cbVoice={
+    forDay:function(d,voices){p.dataset.date=d;p.dataset.voices=voices||'emma';p.dataset.voice=pick(d,list());render();return srcFor(d,p.dataset.voice);},
+    sync:function(src){var m=(src||'').match(/(\d{4}-\d{2}-\d{2})(?:-([a-z]+))?\.mp3/);if(!m)return;var v=m[2]||'emma';
+      p.dataset.date=m[1];if(list().indexOf(v)<0)p.dataset.voices=list().concat(v).join(',');p.dataset.voice=v;render();}
+  };
+  var v0=pick(p.dataset.date,list());
+  if(v0!=='emma'){a.setAttribute('src',srcFor(p.dataset.date,v0));}
+  p.dataset.voice=v0; render();
+  p.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('.voices button'); if(!b) return;
+    var v=b.getAttribute('data-v'); if(v===p.dataset.voice) return;
+    var playing=!a.paused, ratio=(isFinite(a.duration)&&a.duration)?a.currentTime/a.duration:0, rate=a.playbackRate;
+    p.dataset.voice=v; try{localStorage.setItem(KEYV,v);}catch(err){} render();
+    a.setAttribute('src',srcFor(p.dataset.date,v)); a.load();
+    a.addEventListener('loadedmetadata',function f(){a.removeEventListener('loadedmetadata',f);
+      if(ratio){try{a.currentTime=ratio*a.duration;}catch(err){}} a.playbackRate=rate; if(playing) a.play().catch(function(){});});
+  });
+})();
+</script>
+
+<section>
+  <h2><span class="n">1</span>Top line</h2>
+  <ul>
+    <li><strong>At least 17 Bangladeshi banks suspended or restricted online banking and apps</strong>, mostly on Sunday night, after government warnings about cyber intrusions. The state-owned Sonali Bank also paused its SWIFT link (the global network banks use to send payment instructions) as a precaution. The central bank calls the shutdowns precautionary.<sup><a href="https://asianews.network/bangladesh-banks-go-offline-following-cyberattack-warning/" target="_blank" rel="noopener">[1]</a></sup></li>
+    <li><strong>A US payment processor, CSG Forte, is on day five of an outage</strong> that its parent company calls a "sophisticated, AI-assisted cyberattack". Card, bank-transfer and settlement services are still down for utilities, local councils and rent platforms, and the FBI is involved.<sup><a href="https://hol.org/blog/csg-forte-cyberattack-outage" target="_blank" rel="noopener">[2]</a><a href="https://myvalleynews.com/blog/2026/12/18/security-incident-at-major-payment-vendor-disrupts-isp-billing-equipment-activations-and-online-portals/" target="_blank" rel="noopener">[3]</a></sup></li>
+    <li><strong>Bank of Maharashtra shares fell as much as 6.2% this morning</strong> over its ₹92 crore (about $10 million) theft. Investigators suspect the attackers manipulated the bank's payment-approval controls and one-time passcode system.<sup><a href="https://telanganatoday.com/bank-of-maharashtra-shares-fall-on-cyberattack-allegations" target="_blank" rel="noopener">[4]</a></sup></li>
+    <li><strong>South Korea's state nuclear operator, KHNP, says a hacker took data on about 17,000 employees</strong> through a login flaw on its website. Plant systems sit on a separate, isolated network and were not affected.<sup><a href="https://www.koreajoongangdaily.com/business/cyberattack-leaks-personal-data-of-17000-employees-at-koreas-nuclear-operator/13032169" target="_blank" rel="noopener">[6]</a></sup></li>
+    <li><strong>Still no permanent fix for the exploited Exchange email server flaw</strong>, and US agencies must patch eight exploited Mitel phone-system flaws today.<sup><a href="https://techcommunity.microsoft.com/blog/exchange/released-december-2026-exchange-server-security-updates/4579442" target="_blank" rel="noopener">[7]</a><a href="https://thehackernews.com/2026/12/hackers-exploit-eight-mitel-micollab.html" target="_blank" rel="noopener">[8]</a></sup></li>
+  </ul>
+  <p class="relevance"><strong>Bank relevance:</strong> two lessons for Christmas week. First, attackers are going after the plumbing of payments: corporate payment portals in India, banks' online channels in Bangladesh and a US processor. Know which of your payment suppliers could go dark for days, and how you would keep paying and settling without them. Second, outages breed scams: expect fake "missed payment" and "bank service restored" messages aimed at your customers.</p>
+</section>
+
+<section>
+  <h2><span class="n">2</span>New incidents (past 24 hours)</h2>
+  <div class="incidents">
+    <article class="incident crit" data-incident="bangladesh-banks-dec26" data-name="Bangladesh banks suspend digital services after cyber warnings" id="inc-bangladesh-banks-dec26">
+      <div class="chips"><span class="chip sev">Critical</span><span class="chip">Confidence: Medium</span><span class="chip">Banks · Bangladesh · Precautionary shutdown</span></div>
+      <h3>Bangladesh: at least 17 banks take online services offline</h3>
+      <p class="ctx"><b>Background:</b> Bangladesh's government computer emergency team, CIRT, has spent December warning that intruders were getting into state bodies through unpatched software and weak or stolen passwords.<sup><a href="https://asianews.network/bangladesh-banks-go-offline-following-cyberattack-warning/" target="_blank" rel="noopener">[1]</a></sup></p>
+      <dl>
+        <dt>What happened</dt><dd>At least 17 banks suspended, restricted or warned of disruption to apps and internet banking, mostly announced on Facebook on Sunday night. Twelve, including BRAC, City and UCB, cited cyber threats or a precaution after an alert; five cited system upgrades.<sup><a href="https://asianews.network/bangladesh-banks-go-offline-following-cyberattack-warning/" target="_blank" rel="noopener">[1]</a></sup></dd>
+        <dt>Banks said</dt><dd>Sonali Bank, a state-owned bank, suspended SWIFT and internet banking as a precaution and says it was not attacked; core banking is running. Islami Bank says staff fought off an attempt to hack its website. Bangladesh Bank, the central bank, called the shutdowns precautionary.<sup><a href="https://asianews.network/bangladesh-banks-go-offline-following-cyberattack-warning/" target="_blank" rel="noopener">[1]</a></sup></dd>
+        <dt>Warnings</dt><dd>CIRT confirmed multi-stage intrusions into state institutions on 9 December. On 17–18 December it warned of a campaign it tracks as "Caspian Raven" that was hunting for working Microsoft 365 accounts in government, defence and infrastructure bodies.<sup><a href="https://asianews.network/bangladesh-banks-go-offline-following-cyberattack-warning/" target="_blank" rel="noopener">[1]</a></sup></dd>
+        <dt>Claimed</dt><dd>A newspaper editor says about Tk 900,000 (about $7,500) left his account at the state development bank BDBL on Saturday night without a passcode reaching him, and that others were hit. The bank is investigating (Unverified).</dd>
+        <dt>Actor</dt><dd>Unknown. No attacker has been named for the bank disruption.</dd>
+        <dt>Why it matters</dt><dd>A sector-wide shutdown is the right move if banks can't rule out intruders, but it means days of disrupted payments. <b>If you have Bangladeshi correspondent banks, expect delays and confirm changed payment instructions by a known phone number; treat SWIFT messages from affected banks with extra care.</b></dd>
+      </dl>
+    </article>
+
+    <article class="incident high" data-incident="csg-forte-dec26" data-name="CSG Forte payment processor outage (AI-assisted cyberattack claim)" id="inc-csg-forte-dec26">
+      <div class="chips"><span class="chip sev">High</span><span class="chip">Confidence: Medium</span><span class="chip">Payments · Supplier · US</span></div>
+      <h3>CSG Forte payments down for a fifth day</h3>
+      <p class="ctx"><b>Background:</b> CSG is a US billing and payments software company. Its Forte unit processes card and ACH payments (the US system for direct bank-to-bank transfers) for telecoms firms, water utilities, local councils and rent software. One report puts it at about 175,000 merchants.<sup><a href="https://hol.org/blog/csg-forte-cyberattack-outage" target="_blank" rel="noopener">[2]</a></sup></p>
+      <dl>
+        <dt>Company said</dt><dd>On 17 December Forte said it was responding to a security incident. CSG then called it a "sophisticated, AI-assisted cyberattack" and took systems offline. On 19 December it said it was working with the FBI and gave no restoration date. On Saturday evening, 26 of 30 services were still degraded, including bill payments, card terminals, ACH and settlement.<sup><a href="https://myvalleynews.com/blog/2026/12/18/security-incident-at-major-payment-vendor-disrupts-isp-billing-equipment-activations-and-online-portals/" target="_blank" rel="noopener">[3]</a></sup></dd>
+        <dt>Impact</dt><dd>DC Water can't send bills and has paused late fees; some councils accept only cash or cheques; the rent platform Buildium says payments resume no earlier than today. Disruption at Comcast, Spectrum and DISH bill payment is reported by trade press, not confirmed by those firms.<sup><a href="https://hol.org/blog/csg-forte-cyberattack-outage" target="_blank" rel="noopener">[2]</a></sup></dd>
+        <dt>Not known</dt><dd>How the attackers got in, what the "AI" did, who is responsible and whether data was taken. A ransomware group called Falcon claimed CSG in November, but nothing links that to this outage.<sup><a href="https://myvalleynews.com/blog/2026/12/18/security-incident-at-major-payment-vendor-disrupts-isp-billing-equipment-activations-and-online-portals/" target="_blank" rel="noopener">[3]</a></sup></dd>
+        <dt>Why it matters</dt><dd>A single processor going dark stops payments for thousands of merchants. <b>Check whether any of your merchant or treasury clients rely on Forte, reconcile settlements from 16 December once it returns, and warn customers about fake missed-payment messages.</b></dd>
+      </dl>
+    </article>
+
+    <article class="incident med" data-incident="khnp-dec26" data-name="Korea Hydro &amp; Nuclear Power employee data leak" id="inc-khnp-dec26">
+      <div class="chips"><span class="chip sev">Medium</span><span class="chip">Confidence: High</span><span class="chip">Energy · South Korea · Data theft</span></div>
+      <h3>KHNP: personal data of 17,000 staff stolen</h3>
+      <p class="ctx"><b>Background:</b> Korea Hydro &amp; Nuclear Power (KHNP) is the state company that runs all of South Korea's nuclear power plants.</p>
+      <dl>
+        <dt>Confirmed</dt><dd>On 20 December KHNP said a hacker used an authentication flaw (a weakness in how the site checks who is logging in) on its website to reach records on about 17,000 employees. It says plant safety systems run on a fully separate network and were not touched. It blocked the attacker's addresses, suspended related services and told the authorities.<sup><a href="https://www.koreajoongangdaily.com/business/cyberattack-leaks-personal-data-of-17000-employees-at-koreas-nuclear-operator/13032169" target="_blank" rel="noopener">[6]</a></sup></dd>
+        <dt>Actor</dt><dd>Not identified.</dd>
+        <dt>Why it matters</dt><dd>Staff lists from critical infrastructure feed targeted phishing. It also shows again that a simple website login flaw can expose an organisation's whole staff list.</dd>
+      </dl>
+    </article>
+
+    <article class="incident low" data-incident="valais-fmep-dec26" data-name="Valais (Switzerland) civil servants' data leak (Ven0m claim)" id="inc-valais-fmep-dec26">
+      <div class="chips"><span class="chip sev">Low</span><span class="chip">Confidence: Medium</span><span class="chip">Public sector · Switzerland</span></div>
+      <h3>Swiss canton: police and civil-servant data posted</h3>
+      <dl>
+        <dt>Confirmed</dt><dd>FMEP, a federation for civil servants in the Swiss canton of Valais (Wallis), says an attack on its IT provider exposed names, emails, birth dates and home addresses. It says payment details and passwords were not taken.<sup><a href="https://www.freemalaysiatoday.com/category/world/2026/12/20/cyberattack-steals-data-on-police-judges-in-swiss-region" target="_blank" rel="noopener">[10]</a></sup></dd>
+        <dt>Claimed</dt><dd>A group calling itself Ven0m posted the data and claims 20,000 email addresses, including more than 500 police addresses (Unverified).</dd>
+        <dt>Why it matters</dt><dd>Low direct exposure for banks, but another supplier-side breach.</dd>
+      </dl>
+    </article>
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">3</span>Updates to ongoing cases</h2>
+  <div class="incidents">
+    <article class="incident crit" data-incident="bank-of-maharashtra-mahapay" data-name="Bank of Maharashtra ₹92 crore MahaPay cyber theft" id="inc-bank-of-maharashtra-mahapay">
+      <div class="chips"><span class="chip sev">Critical</span><span class="chip">Confidence: Medium</span><span class="chip">Update · Bank · India</span></div>
+      <h3>Bank of Maharashtra: shares fall as method emerges</h3>
+      <p class="ctx"><b>Background:</b> criminals moved about ₹92.5 crore out of three corporate clients' accounts through MahaPay, the bank's corporate payment platform, between 14 and 17 December.</p>
+      <dl>
+        <dt>New</dt><dd>Shares fell as much as 6.21% in Monday morning trading. Investigators suspect the attackers manipulated the bank's transaction-approval controls and its one-time passcode (OTP) system. A police task force of about 200 is tracing the money.<sup><a href="https://telanganatoday.com/bank-of-maharashtra-shares-fall-on-cyberattack-allegations" target="_blank" rel="noopener">[4]</a></sup> Police say retail customers were not targeted with phishing links.<sup><a href="https://pakistantv.com/article/hackers-steal-11-million-in-cyberattack-on-indian-state-bank" target="_blank" rel="noopener">[5]</a></sup></dd>
+        <dt>Bank said</dt><dd>Still only that the incident is unlikely to have a material impact and a detailed assessment is under way.<sup><a href="https://telanganatoday.com/bank-of-maharashtra-shares-fall-on-cyberattack-allegations" target="_blank" rel="noopener">[4]</a></sup></dd>
+        <dt>Why it matters</dt><dd>If approval rules themselves were tampered with, a second approver is not enough on its own. <b>Make sure changes to payment-approval settings are logged, alerted and need separate sign-off.</b></dd>
+      </dl>
+    </article>
+    <article class="incident crit" data-incident="exchange-owa-dec26" data-name="Exchange Server OWA zero-day (CVE-2026-145693)" id="inc-exchange-owa-dec26">
+      <div class="chips"><span class="chip sev">Critical</span><span class="chip">Confidence: High</span><span class="chip">Update · Exploited · No fix</span></div>
+      <h3>Exchange webmail flaw: still mitigation only</h3>
+      <p class="ctx"><b>Background:</b> Exchange Server is Microsoft's email server that organisations run themselves. This flaw in its webmail (Outlook on the web) lets a crafted email run attacker code in the reader's browser, and it is being exploited.</p>
+      <dl><dt>Status</dt><dd>Microsoft says the permanent fix is "not yet available" and will come in a future update; the December updates do not fix it, so the temporary mitigation must stay in place.<sup><a href="https://techcommunity.microsoft.com/blog/exchange/released-december-2026-exchange-server-security-updates/4579442" target="_blank" rel="noopener">[7]</a></sup> <b>Confirm every on-premises Exchange server has the mitigation applied, including any rebuilt recently.</b></dd></dl>
+    </article>
+    <article class="incident high" data-incident="belgium-fps-finance-dec26" data-name="Belgian tax authority (FPS Finance) data theft, 600,000 people" id="inc-belgium-fps-finance-dec26">
+      <div class="chips"><span class="chip sev">High</span><span class="chip">Confidence: High</span><span class="chip">Update · Belgium</span></div>
+      <h3>Belgian breach letters start today</h3>
+      <dl><dt>Today</dt><dd>Belgium's tax authority begins notifying the roughly 600,000 people affected through eBox, the official government inbox.<sup><a href="https://beinsure.com/news/belgium-tax-authority-cyberattack-exposes-personal-data-of-600k-citizens/" target="_blank" rel="noopener">[9]</a></sup> <b>Expect scammers to copy these notices; remind Belgian customers that real ones arrive in eBox, not by text.</b></dd></dl>
+    </article>
+  </div>
+  <p class="meta" style="margin-top:10px">No new public detail found overnight on Bank of India's Kenya incident, Yotpo, bpost or BPI VYBE.</p>
+</section>
+
+<section>
+  <h2><span class="n">4</span>Vulnerabilities to act on</h2>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>Flaw</th><th>What the product is</th><th>What to know</th></tr></thead>
+    <tbody>
+      <tr><td class="cve" id="inc-cve-2026-145693">CVE-2026-145693</td><td><b>Microsoft Exchange Server</b>, on-premises email server (webmail component)</td><td><b>Exploited; no permanent fix.</b> Keep Microsoft's mitigation in place until the update ships.<sup><a href="https://techcommunity.microsoft.com/blog/exchange/released-december-2026-exchange-server-security-updates/4579442" target="_blank" rel="noopener">[7]</a></sup></td></tr>
+      <tr><td class="cve" id="inc-cve-2026-146888">CVE-2026-146888 and seven more</td><td><b>Mitel MiCollab and MiVoice Business SVI</b>, business phone, voicemail and conferencing systems</td><td><b>Exploited.</b> Mostly command injection (tricking the system into running attacker commands), some needing no login. Upgrade to MiCollab 10.3 HF1 or newer and apply Mitel's hardening steps. CISA deadline <b>today, 21 Dec</b>.<sup><a href="https://thehackernews.com/2026/12/hackers-exploit-eight-mitel-micollab.html" target="_blank" rel="noopener">[8]</a></sup></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="meta" style="margin-top:10px">Earlier items still open: Acronis backup plug-in (CISA deadline 1 Jan) and Cisco ASA/FTD firewall VPN (deadline passed 19 Dec); see the 20 Dec brief. No new CISA additions or new critical advisories from Microsoft, Apple, Google, Oracle, Cisco, Fortinet, Ivanti or Palo Alto Networks were found for 20–21 Dec.</p>
+</section>
+
+<section>
+  <h2><span class="n">5</span>Threat actors</h2>
+  <div class="actors">
+    <div class="actor">
+      <h3>"Caspian Raven" (as named by Bangladesh CIRT)</h3>
+      <dl>
+        <dt>Type</dt><dd>Account-hunting intrusion campaign.</dd>
+        <dt>Origin</dt><dd>Unknown in the reporting retrieved; no link to the bank shutdowns has been shown.</dd>
+        <dt>Methods</dt><dd>Seeking valid Microsoft 365 accounts at government, defence and infrastructure organisations.<sup><a href="https://asianews.network/bangladesh-banks-go-offline-following-cyberattack-warning/" target="_blank" rel="noopener">[1]</a></sup></dd>
+      </dl>
+    </div>
+    <div class="actor">
+      <h3>Ven0m</h3>
+      <dl>
+        <dt>Type</dt><dd>Data-theft and leak group (self-described).</dd>
+        <dt>Origin</dt><dd>Unknown.</dd>
+        <dt>Latest</dt><dd>Posted Swiss civil servants' data; other Valais public bodies were also recently targeted, but not attributed.<sup><a href="https://www.freemalaysiatoday.com/category/world/2026/12/20/cyberattack-steals-data-on-police-judges-in-swiss-region" target="_blank" rel="noopener">[10]</a></sup></dd>
+      </dl>
+    </div>
+  </div>
+  <p class="meta" style="margin-top:10px">The CSG Forte, KHNP and Bank of Maharashtra attackers are unidentified. No new state attribution in the past 24 hours.</p>
+</section>
+
+<section>
+  <h2><span class="n">6</span>Regulators and governments</h2>
+  <ul>
+    <li><strong>Bangladesh:</strong> the central bank described the shutdowns as precautionary after CIRT's warnings; Sonali Bank says some interbank payment systems have been suspended since 17 December on verbal instructions.<sup><a href="https://asianews.network/bangladesh-banks-go-offline-following-cyberattack-warning/" target="_blank" rel="noopener">[1]</a></sup></li>
+    <li><strong>India:</strong> Pune police's special team continues the Bank of Maharashtra investigation.<sup><a href="https://telanganatoday.com/bank-of-maharashtra-shares-fall-on-cyberattack-allegations" target="_blank" rel="noopener">[4]</a></sup></li>
+    <li><strong>US:</strong> the FBI is working with CSG on the Forte attack.<sup><a href="https://myvalleynews.com/blog/2026/12/18/security-incident-at-major-payment-vendor-disrupts-isp-billing-equipment-activations-and-online-portals/" target="_blank" rel="noopener">[3]</a></sup> CISA's Mitel deadline is today.</li>
+    <li>Nothing new found from the SEC, FCA, ECB (including DORA), NYDFS or MAS in the past 24 hours.</li>
+  </ul>
+</section>
+
+<section>
+  <h2><span class="n">7</span>Watchlist: next 1–3 days</h2>
+  <ul>
+    <li><strong>Bangladesh:</strong> when services return, and whether any bank confirms a breach or losses.</li>
+    <li><strong>CSG Forte:</strong> restoration, any data-theft finding, and a claim by a criminal group.</li>
+    <li><strong>India:</strong> fuller filings from Bank of Maharashtra and Bank of India; any RBI action.</li>
+    <li><strong>Exchange:</strong> Microsoft's permanent fix could land at any time; be ready to deploy it quickly.</li>
+    <li><strong>Christmas week:</strong> thin teams and high payment volumes; confirm on-call and fraud cover.</li>
+  </ul>
+</section>
+
+<section>
+  <h2><span class="n">8</span>Confidence and gaps</h2>
+  <ul>
+    <li>Bangladesh rests on one newspaper's reporting (The Daily Star, via Asia News Network); no bank or central-bank statement was retrieved directly. The "Caspian Raven" name comes from that report.</li>
+    <li>CSG Forte details come from two smaller outlets summarising CSG's status page; CSG's own statement was not retrieved. The "AI-assisted" description is CSG's and is unexplained.</li>
+    <li>A Reuters report of a cyberattack disrupting Libyan state websites (20 Dec) could not be retrieved, so it is not covered.</li>
+    <li>BleepingComputer and SecurityWeek article pages blocked retrieval. Weekend news flow was light.</li>
+  </ul>
+</section>
+
+<section>
+  <h2><span class="n">9</span>2-minute security fix</h2>
+  <div class="quickfix"><b>Check your email for hidden forwarding</b>
+    <span class="fixmeta">2 minutes · laptop or tablet browser · your personal email account</span>
+    <p><b>Why now:</b> today's bank thefts turned on one-time passcodes, and many banks still email codes and alerts. A common trick after someone gets into an email account is to set up quiet forwarding, so a copy of every message, including bank emails, goes to them even after you change your password.<sup><a href="https://support.google.com/mail/answer/10957" target="_blank" rel="noopener">[11]</a></sup></p>
+    <p class="fixwhere">Where it lives: in your email's <b>own settings on the website</b>, not in your phone's email app (the Gmail and Outlook phone apps don't show forwarding). On a phone, open the website in Safari or Chrome and switch to the desktop version.</p>
+    <div class="fixroutes">
+      <details><summary>Gmail (on a computer)</summary><ol>
+        <li>Go to <a href="https://mail.google.com" target="_blank" rel="noopener">mail.google.com</a> and sign in.</li>
+        <li>Click the gear icon at the top right, then <b>See all settings</b>.</li>
+        <li>Open the <b>Forwarding and POP/IMAP</b> tab (sometimes just called <b>Forwarding</b>). Google's guide: <a href="https://support.google.com/mail/answer/10957" target="_blank" rel="noopener">support.google.com/mail/answer/10957</a>.</li>
+        <li>Then open the <b>Filters and blocked addresses</b> tab, because a filter can also forward selected messages.</li>
+      </ol></details>
+      <details><summary>Outlook.com, Hotmail or Live (on a computer)</summary><ol>
+        <li>Go to <a href="https://outlook.live.com" target="_blank" rel="noopener">outlook.live.com</a> and sign in.</li>
+        <li>Click the gear icon (<b>Settings</b>) at the top, then <b>Mail</b>, then <b>Forwarding and IMAP</b> (older versions: just <b>Forwarding</b>). Microsoft's guide: <a href="https://support.microsoft.com/en-us/office/turn-on-automatic-forwarding-in-outlook-7f2670a1-7fff-4475-8a3c-5822d63b0c8e" target="_blank" rel="noopener">support.microsoft.com</a>.</li>
+        <li>Then, still under <b>Mail</b>, open <b>Rules</b> and look for any rule that forwards or redirects messages.</li>
+      </ol></details>
+      <details><summary>Still can't find it?</summary><ul>
+        <li>In the settings page, type "forwarding" into the settings search box at the top.</li>
+        <li>For other providers (iCloud Mail, Yahoo), look under Settings for "Forwarding" or "Rules".</li>
+      </ul></details>
+    </div>
+    <p><b>Once you're there:</b> if forwarding is on to an address you don't recognise, choose <b>Disable forwarding</b> and <b>Save</b>, delete any filter or rule that sends mail elsewhere, then change your email password and check your two-step verification.<sup><a href="https://support.microsoft.com/en-us/office/turn-on-automatic-forwarding-in-outlook-7f2670a1-7fff-4475-8a3c-5822d63b0c8e" target="_blank" rel="noopener">[12]</a></sup></p>
+    <p><b>Done when:</b> forwarding is off (or only goes to an address you set up yourself) and no filter or rule forwards your mail. Bonus: check the same for a family member's account.</p>
+    <p class="fixnote">For your work devices and accounts, leave this to your IT team.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Glossary</h2>
+  <dl class="gloss">
+    <dt>SWIFT</dt><dd>The global messaging network banks use to send each other payment instructions.</dd>
+    <dt>CIRT</dt><dd>Computer Incident Response Team: a government team that warns about and helps handle cyber attacks.</dd>
+    <dt>Microsoft 365</dt><dd>Microsoft's online email, documents and collaboration service used by many organisations.</dd>
+    <dt>Payment processor</dt><dd>A company that handles card and bank payments on behalf of merchants and moves the money to them.</dd>
+    <dt>ACH</dt><dd>Automated Clearing House: the US system for bank-to-bank transfers such as direct debits and payroll.</dd>
+    <dt>Settlement</dt><dd>The step where money from processed payments actually moves into the merchant's bank account.</dd>
+    <dt>One-time passcode (OTP)</dt><dd>A short code, often sent by text or email, that you enter to confirm a login or payment.</dd>
+    <dt>Authentication flaw</dt><dd>A weakness in how a system checks who someone is, letting an attacker in without proper credentials.</dd>
+    <dt>Zero-day</dt><dd>A flaw attackers exploit before the vendor has a fix available.</dd>
+    <dt>Mitigation</dt><dd>A temporary setting or block that reduces the risk from a flaw until a proper fix is installed.</dd>
+    <dt>Command injection</dt><dd>A flaw that lets an attacker slip their own commands into a system so it runs them.</dd>
+    <dt>Known Exploited Vulnerabilities (KEV)</dt><dd>CISA's list of flaws attackers are using, with fix deadlines for US agencies.</dd>
+    <dt>Email forwarding rule</dt><dd>A setting that automatically sends copies of your incoming email to another address.</dd>
+  </dl>
+</section>
+
+<section class="sources">
+  <h2>Sources</h2>
+  <ol>
+    <li>Asia News Network (The Daily Star), "Bangladesh banks go offline following cyberattack warning", 21 Dec 2026 <span class="tag">Secondary</span><br><a href="https://asianews.network/bangladesh-banks-go-offline-following-cyberattack-warning/" target="_blank" rel="noopener">asianews.network/bangladesh-banks-go-offline-following-cyberattack-warning/</a></li>
+    <li>HOL, "CSG Forte payments still down on day five after a cyberattack, with the FBI now involved", 20–21 Dec 2026 <span class="tag">Secondary</span><br><a href="https://hol.org/blog/csg-forte-cyberattack-outage" target="_blank" rel="noopener">hol.org/blog/csg-forte-cyberattack-outage</a></li>
+    <li>Valley News, "Security incident at major payment vendor disrupts ISP billing, equipment activations and online portals", 18 Dec 2026 (updated 19 Dec) <span class="tag">Secondary</span><br><a href="https://myvalleynews.com/blog/2026/12/18/security-incident-at-major-payment-vendor-disrupts-isp-billing-equipment-activations-and-online-portals/" target="_blank" rel="noopener">myvalleynews.com/blog/2026/12/18/security-incident-at-major-payment-vendor-disrupts-isp-billing-equipment-activations-and-online-portals/</a></li>
+    <li>Telangana Today, "Bank of Maharashtra shares fall on cyberattack allegations", 21 Dec 2026 <span class="tag">Secondary</span><br><a href="https://telanganatoday.com/bank-of-maharashtra-shares-fall-on-cyberattack-allegations" target="_blank" rel="noopener">telanganatoday.com/bank-of-maharashtra-shares-fall-on-cyberattack-allegations</a></li>
+    <li>Pakistan TV, "Hackers steal $10 million in cyberattack on Indian state bank", 20 Dec 2026 <span class="tag">Secondary</span><br><a href="https://pakistantv.com/article/hackers-steal-11-million-in-cyberattack-on-indian-state-bank" target="_blank" rel="noopener">pakistantv.com/article/hackers-steal-11-million-in-cyberattack-on-indian-state-bank</a></li>
+    <li>Korea JoongAng Daily, "Cyberattack leaks personal data of 17,000 employees at Korea's nuclear operator", 20 Dec 2026 <span class="tag">Secondary</span><br><a href="https://www.koreajoongangdaily.com/business/cyberattack-leaks-personal-data-of-17000-employees-at-koreas-nuclear-operator/13032169" target="_blank" rel="noopener">koreajoongangdaily.com/business/cyberattack-leaks-personal-data-of-17000-employees-at-koreas-nuclear-operator/13032169</a></li>
+    <li>Microsoft Exchange Team, "Released: December 2026 Exchange Server Security Updates", Dec 2026 <span class="tag">Primary</span><br><a href="https://techcommunity.microsoft.com/blog/exchange/released-december-2026-exchange-server-security-updates/4579442" target="_blank" rel="noopener">techcommunity.microsoft.com/blog/exchange/released-december-2026-exchange-server-security-updates/4579442</a></li>
+    <li>The Hacker News, "Hackers Exploit Eight Mitel MiCollab and MiVoice Flaws, Including Critical RCE Bugs", 18 Dec 2026 <span class="tag">Secondary</span><br><a href="https://thehackernews.com/2026/12/hackers-exploit-eight-mitel-micollab.html" target="_blank" rel="noopener">thehackernews.com/2026/12/hackers-exploit-eight-mitel-micollab.html</a></li>
+    <li>Beinsure, "Belgium tax authority cyberattack exposes personal data of 600k citizens", 18 Dec 2026 <span class="tag">Secondary</span><br><a href="https://beinsure.com/news/belgium-tax-authority-cyberattack-exposes-personal-data-of-600k-citizens/" target="_blank" rel="noopener">beinsure.com/news/belgium-tax-authority-cyberattack-exposes-personal-data-of-600k-citizens/</a></li>
+    <li>Free Malaysia Today (AFP), "Cyberattack steals data on police, judges in Swiss region", 20 Dec 2026 <span class="tag">Secondary</span><br><a href="https://www.freemalaysiatoday.com/category/world/2026/12/20/cyberattack-steals-data-on-police-judges-in-swiss-region" target="_blank" rel="noopener">freemalaysiatoday.com/category/world/2026/12/20/cyberattack-steals-data-on-police-judges-in-swiss-region</a></li>
+    <li>Google Gmail Help, "Automatically forward Gmail messages to another account" <span class="tag">Primary</span><br><a href="https://support.google.com/mail/answer/10957" target="_blank" rel="noopener">support.google.com/mail/answer/10957</a></li>
+    <li>Microsoft Support, "Turn on automatic forwarding in Outlook" <span class="tag">Primary</span><br><a href="https://support.microsoft.com/en-us/office/turn-on-automatic-forwarding-in-outlook-7f2670a1-7fff-4475-8a3c-5822d63b0c8e" target="_blank" rel="noopener">support.microsoft.com/en-us/office/turn-on-automatic-forwarding-in-outlook-7f2670a1-7fff-4475-8a3c-5822d63b0c8e</a></li>
+  </ol>
+  <p class="meta" style="margin-top:10px">Automated open-source intelligence; verify before acting.</p>
+</section>
+
+<footer>Automated open-source intelligence; verify before acting. Audio is a machine-read summary of the page. <span class="sisterline">Also read the <a class="sister" href="https://ai.availabiliti.com/" target="_blank" rel="noopener">AI Brief ↗</a></span></footer>
+</div>
+<script>
+(function(){
+  var a=document.getElementById('audio'); if(!a) return;
+  var p=a.closest('.player'), pp=document.getElementById('pp'), seek=document.getElementById('seek'),
+      tcur=document.getElementById('tcur'), tdur=document.getElementById('tdur'), rate=document.getElementById('rate');
+  function fmt(t){t=Math.max(0,Math.floor(t||0));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0');}
+  // Speed: one button that cycles 1x -> 1.25x -> 1.5x, remembered on this device.
+  var RATES=[1,1.25,1.5], KR='cyberbrief-rate';
+  function setRate(r){a.playbackRate=r;a.defaultPlaybackRate=r;rate.textContent=r+'×';rate.classList.toggle('on',r!==1);
+    rate.setAttribute('aria-label','Playback speed, '+r+' times');try{localStorage.setItem(KR,String(r));}catch(e){}}
+  var r0=1;try{r0=parseFloat(localStorage.getItem(KR))||1;}catch(e){} if(RATES.indexOf(r0)<0)r0=1; setRate(r0);
+  rate.addEventListener('click',function(){setRate(RATES[(RATES.indexOf(a.playbackRate)+1)%RATES.length]||1);});
+  a.addEventListener('loadedmetadata',function(){a.playbackRate=a.defaultPlaybackRate;});
+  // Play / pause
+  pp.addEventListener('click',function(){if(a.paused){a.play().catch(function(){});}else{a.pause();}});
+  function state(){var on=!a.paused&&!a.ended;p.classList.toggle('playing',on);pp.setAttribute('aria-label',on?'Pause':'Play');}
+  ['play','playing','pause','ended','emptied'].forEach(function(ev){a.addEventListener(ev,state);});
+  // Scrubber and times
+  var dragging=false;
+  function paint(t){var d=a.duration;var f=(isFinite(d)&&d>0)?Math.min(1,t/d):0;seek.style.setProperty('--p',(f*100).toFixed(2)+'%');tcur.textContent=fmt(t);}
+  function tick(){if(dragging)return;var d=a.duration;seek.value=(isFinite(d)&&d>0)?Math.round(a.currentTime/d*1000):0;paint(a.currentTime);}
+  function durUp(){tdur.textContent=isFinite(a.duration)&&a.duration>0?fmt(a.duration):'--:--';tick();}
+  ['timeupdate','seeked','loadedmetadata','durationchange','emptied'].forEach(function(ev){a.addEventListener(ev,ev==='timeupdate'||ev==='seeked'?tick:durUp);});
+  durUp(); state();
+  seek.addEventListener('input',function(){dragging=true;var d=a.duration;if(isFinite(d))paint(seek.value/1000*d);});
+  seek.addEventListener('change',function(){var d=a.duration;if(isFinite(d)&&d>0){try{a.currentTime=seek.value/1000*d;}catch(e){} a.dispatchEvent(new Event('cb-userseek'));}dragging=false;tick();});
+  // Skip 10 seconds (buttons, lock screen and headphones)
+  function skip(s){var d=a.duration,t=(a.currentTime||0)+s;if(isFinite(d)&&d>0)t=Math.min(t,d-0.25);
+    try{a.currentTime=Math.max(0,t);}catch(e){} a.dispatchEvent(new Event('cb-userseek'));tick();}
+  document.querySelectorAll('.player .skip').forEach(function(b){b.addEventListener('click',function(){skip(parseFloat(b.dataset.s));});});
+  if('mediaSession' in navigator){try{
+    navigator.mediaSession.setActionHandler('seekbackward',function(e){skip(-((e&&e.seekOffset)||10));});
+    navigator.mediaSession.setActionHandler('seekforward',function(e){skip((e&&e.seekOffset)||10);});}catch(e){}}
+  if('mediaSession' in navigator){try{navigator.mediaSession.metadata=new MediaMetadata({title:'Cyber Brief, 21 Dec 2026',artist:'Daily threat intelligence'});}catch(e){}}
+})();
+</script>
+<style>
+.cb-col > h2{margin-bottom:0}
+.cb-col > h2 .cb-tog{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;width:100%;cursor:pointer;font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+.cb-col > h2 .cb-tog:focus-visible{outline:2px solid var(--warm);outline-offset:3px;border-radius:6px}
+.cb-col > h2 .cb-tog::after{content:"";margin-left:auto;flex:none;width:9px;height:9px;border-right:2.5px solid var(--muted);border-bottom:2.5px solid var(--muted);transform:rotate(45deg);transition:transform .18s}
+.cb-col.cb-open > h2 .cb-tog::after{transform:rotate(-135deg)}
+.cb-col > h2 .cb-hint{font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.cb-col.cb-open > h2 .cb-hint{display:none}
+.cb-col > .cb-body{margin-top:10px}
+.cb-col:not(.cb-open) > .cb-body{display:none}
+</style>
+<script>
+/* Glossary, Sources, the incident/story index, the full glossary and the archive start collapsed.
+   Tap the heading to open; links that point inside a closed section open it automatically. */
+(function(){
+  function wanted(s){
+    if(s.hidden||s.classList.contains('cb-col'))return false;
+    if(['incidents','glossary','archive'].indexOf(s.id)>=0||s.classList.contains('sources'))return true;
+    var h=s.querySelector(':scope > h2');return !!h&&h.textContent.trim()==='Glossary';
+  }
+  function setOpen(s,o){s.classList.toggle('cb-open',o);var b=s.querySelector(':scope > h2 .cb-tog');if(b)b.setAttribute('aria-expanded',o?'true':'false');}
+  function prep(s){
+    var h=s.querySelector(':scope > h2');if(!h)return;
+    s.classList.add('cb-col');
+    var body=document.createElement('div');body.className='cb-body';
+    while(h.nextSibling)body.appendChild(h.nextSibling);
+    s.appendChild(body);
+    var b=document.createElement('button');b.type='button';b.className='cb-tog';b.setAttribute('aria-expanded','false');
+    while(h.firstChild)b.appendChild(h.firstChild);
+    var hint=document.createElement('span');hint.className='cb-hint';hint.textContent='Tap to open';b.appendChild(hint);
+    h.appendChild(b);
+    b.addEventListener('click',function(){setOpen(s,!s.classList.contains('cb-open'));});
+  }
+  function scan(){[].forEach.call(document.querySelectorAll('section'),function(s){if(wanted(s))prep(s);});}
+  function reveal(){
+    var h=decodeURIComponent((location.hash||'').slice(1));if(!h)return;
+    var ids=[h,h.replace(/^d-\d{4}-\d{2}-\d{2}-?/,'')];
+    for(var i=0;i<ids.length;i++){
+      if(!ids[i])continue;var el=document.getElementById(ids[i]);if(!el)continue;
+      var s=el.classList.contains('cb-col')?el:el.closest('.cb-col');
+      if(s&&!s.classList.contains('cb-open')){setOpen(s,true);setTimeout(function(){el.scrollIntoView({block:'start'});},30);}
+      if(el.tagName==='DETAILS')el.open=true;
+      return;
+    }
+  }
+  scan();
+  new MutationObserver(function(){scan();}).observe(document.body,{childList:true,subtree:true});
+  window.addEventListener('hashchange',function(){setTimeout(reveal,80);});
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="#"]');if(a)setTimeout(reveal,120);});
+  setTimeout(reveal,150);
+})();
+</script>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){});
+  /* Save every brief for offline reading each time the app opens online; on Android also refresh in the background. */
+  navigator.serviceWorker.ready.then(function(reg){
+    if(navigator.onLine&&reg.active)reg.active.postMessage('save-briefs');
+    if('periodicSync' in reg){try{reg.periodicSync.register('save-briefs',{minInterval:12*60*60*1000}).catch(function(){});}catch(e){}}
+  }).catch(function(){});});}</script>
+</body>
+</html>
