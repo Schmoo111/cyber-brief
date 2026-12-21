@@ -301,7 +301,7 @@ header .briefnav .bp.on{background:#fff;color:var(--brand)}
   <span class="eyebrow">Daily threat intelligence · Global banking</span>
   <h1>Cyber Brief</h1>
   <p class="dateline">Monday 21 December 2026 · Edition 34</p>
-  <div class="meta headmeta">Compiled ~06:30 UTC; covers roughly 20–21 Dec. <details class="more"><summary>More</summary><p>Built from live web search. Technical terms are explained in the glossary at the end.</p></details></div>
+  <div class="meta headmeta">Compiled ~06:30 UTC; covers roughly 20–21 Dec. <details class="more"><summary>More</summary><p>Built from live web search. Technical terms are explained in the glossary at the end. · Updated 7:00 am ET</p></details></div>
 <nav class="briefnav" aria-label="Briefs"><span class="bp on" aria-current="page">Cyber</span><a class="bp" href="https://ai.availabiliti.com/" target="_blank" rel="noopener">AI</a><a class="bp" href="https://pqc.availabiliti.com/" target="_blank" rel="noopener">PQC</a></nav></header>
 <div class="player" role="region" aria-label="Audio briefing" data-date="2026-12-21" data-base="../" data-voices="emma,boss" data-voice="emma">
   <div class="lbl"><strong>Listen to the brief</strong><span id="dur">Spoken summary</span></div>
@@ -348,6 +348,49 @@ header .briefnav .bp.on{background:#fff;color:var(--brand)}
 })();
 </script>
 
+<section class="latest">
+  <h2>Latest updates</h2>
+  <div class="update">
+    <h3>Update at 7:00 am ET, 21 December</h3>
+    <ul>
+      <li><strong>Bank of Maharashtra has put back about ₹90 crore</strong> of the roughly ₹92.5 crore stolen, refunding a state roads programme and India's cricket board (BCCI), which reports no loss. The shares were still down about 4% this morning.<sup><a href="https://gulfnews.com/business/markets/bank-of-maharashtra-shares-sink-4-after-cyber-attack-1.500790979" target="_blank" rel="noopener">[14]</a></sup></li>
+      <li><strong>Bangladesh: partial restoration.</strong> Islami Bank says its internet banking is back and Sonali Bank is restoring services gradually, but City Bank and UCB have suspended digital banking until further notice. One bank reports an unauthorised withdrawal from a customer account.<sup><a href="https://www.tbsnews.net/economy/banking/multiple-banks-suspend-digital-services-address-cyberattack-risks-1638661" target="_blank" rel="noopener">[13]</a></sup></li>
+      <li><strong>New critical flaw: Keycloak</strong>, the widely used open-source login server. Anyone with an account at a linked outside login provider can log in as any user, including administrators. Fixes are out; responders are investigating suspected attacks, but no one has confirmed exploitation.<sup><a href="https://www.rescana.com/post/keycloak-cve-2026-127227-identity-brokering-account-takeover-upgrade-now" target="_blank" rel="noopener">[15]</a></sup><sup><a href="https://cert.europa.eu/publications/security-advisories/2026-029/" target="_blank" rel="noopener">[16]</a></sup></li>
+      <li><strong>US banks and AI attacks:</strong> a CNN report says big US banks are speeding up defences, and the move to quantum-safe encryption, as AI-assisted attacks grow. Executives say customers' money is safe.<sup><a href="https://keyt.com/news/money-and-business/cnn-business-consumer/2026/12/21/banks-race-against-time-to-keep-your-money-safe-from-ai-powered-cyberattacks/" target="_blank" rel="noopener">[18]</a></sup></li>
+    </ul>
+    <div class="incidents">
+      <article class="incident crit" data-incident="keycloak-cve-2026-127227" data-name="Keycloak identity-broker login bypass (CVE-2026-127227)" id="inc-keycloak-cve-2026-127227">
+        <div class="chips"><span class="chip sev">Critical</span><span class="chip">Confidence: Medium</span><span class="chip">New vulnerability · Identity · Fix available</span></div>
+        <h3>Keycloak: a login flaw that lets attackers become an administrator</h3>
+        <p class="ctx"><b>Background:</b> Keycloak is free, open-source software that runs logins (single sign-on) for websites, customer and partner portals and internal apps. Red Hat sells a supported version, the Red Hat build of Keycloak, and an older one called Red Hat Single Sign-On. Many banks and their suppliers use it, often to let people sign in with an account from another provider ("identity brokering").<sup><a href="https://www.rescana.com/post/keycloak-cve-2026-127227-identity-brokering-account-takeover-upgrade-now" target="_blank" rel="noopener">[15]</a></sup></p>
+        <dl>
+          <dt>The flaw</dt><dd>CVE-2026-127227, rated 9.6 out of 10. When someone signs in through a linked outside provider, Keycloak notes that the sign-in finished but not <i>who</i> finished it. An attacker with any valid account at that outside provider can switch the session to another user and log in as them, including realm administrators, with no password or two-step code.<sup><a href="https://access.redhat.com/security/cve/CVE-2026-127227" target="_blank" rel="noopener">[17]</a></sup></dd>
+          <dt>Affected</dt><dd>Keycloak 26.8.2 (and probably earlier), Red Hat build of Keycloak 26.4 and 26.6, and Red Hat Single Sign-On 7.6, where outside identity providers are set up. CERT-EU, the EU institutions' cyber team, advises updating as soon as possible.<sup><a href="https://cert.europa.eu/publications/security-advisories/2026-029/" target="_blank" rel="noopener">[16]</a></sup></dd>
+          <dt>Exploitation</dt><dd>Not confirmed. BleepingComputer reported on 20 December that incident responders are investigating attacks where this flaw is suspected as the way in; Red Hat and CISA have not confirmed it and it is not on CISA's exploited list. The Dutch national cyber centre (NCSC-NL) says public proof-of-concept code exists.<sup><a href="https://www.rescana.com/post/keycloak-cve-2026-127227-identity-brokering-account-takeover-upgrade-now" target="_blank" rel="noopener">[15]</a></sup></dd>
+          <dt>Why it matters</dt><dd>Taking over a login server's admin account can open every app behind it. <b>Find every Keycloak or Red Hat SSO instance, including those run by suppliers, and upgrade to Keycloak 26.8.3, Red Hat build of Keycloak 26.4.19 or 26.6.10, or Red Hat SSO 7.6.15 or newer; review admin logins since mid-December.</b></dd>
+        </dl>
+      </article>
+      <article class="incident high" data-incident="bank-of-maharashtra-mahapay" data-name="Bank of Maharashtra ₹92 crore MahaPay cyber theft" id="inc-bank-of-maharashtra-mahapay">
+        <div class="chips"><span class="chip sev">High</span><span class="chip">Confidence: Medium</span><span class="chip">Update · Bank · India</span></div>
+        <h3>Bank of Maharashtra: most of the money put back</h3>
+        <dl>
+          <dt>New</dt><dd>Over the weekend the bank credited back ₹86.14 crore to the account of a Maharashtra government rural roads programme and ₹3.92 crore to the BCCI, together about ₹90 crore of the ₹92.55 crore taken. A state official confirmed the roads credit; the BCCI says it had a full reversal and no loss. The theft was 1,113 fraudulent transactions sent to accounts at 57 banks. Pune cyber police registered a formal complaint (FIR) on Saturday, filed by the bank's head of IT.<sup><a href="https://gulfnews.com/business/markets/bank-of-maharashtra-shares-sink-4-after-cyber-attack-1.500790979" target="_blank" rel="noopener">[14]</a></sup></dd>
+          <dt>Not known</dt><dd>Whether the bank recovered the money from receiving banks or is absorbing the loss, and how the attackers got into MahaPay. No action by the Reserve Bank of India has been reported.<sup><a href="https://gulfnews.com/business/markets/bank-of-maharashtra-shares-sink-4-after-cyber-attack-1.500790979" target="_blank" rel="noopener">[14]</a></sup></dd>
+          <dt>Why it matters</dt><dd>Fast freezing across dozens of receiving banks is what limits losses in a payment-fraud attack. <b>Check that your teams can request and act on cross-bank fund freezes within hours, including over the holidays.</b></dd>
+        </dl>
+      </article>
+      <article class="incident crit" data-incident="bangladesh-banks-dec26" data-name="Bangladesh banks suspend digital services after cyber warnings" id="inc-bangladesh-banks-dec26">
+        <div class="chips"><span class="chip sev">Critical</span><span class="chip">Confidence: Medium</span><span class="chip">Update · Banks · Bangladesh</span></div>
+        <h3>Bangladesh: some services back, others off until further notice</h3>
+        <dl>
+          <dt>New</dt><dd>The Business Standard, a Dhaka newspaper, names 11 banks that suspended or restricted digital services, including the state banks Sonali, Agrani and Rupali. City Bank and UCB suspended digital banking and online card payments until further notice, though cash machines and card terminals still work. Agrani asked other banks to stop payment on its cheques presented for clearing on 20 December. Islami Bank says its internet banking is restored; Sonali says it has no financial losses and the situation is "fully under control".<sup><a href="https://www.tbsnews.net/economy/banking/multiple-banks-suspend-digital-services-address-cyberattack-risks-1638661" target="_blank" rel="noopener">[13]</a></sup></dd>
+          <dt>Reported</dt><dd>At least one bank reported an unauthorised withdrawal from a customer's account. At the state development bank BDBL, at least six accounts were reportedly targeted and Tk 10 lakh (about $8,000) allegedly taken from one (Unverified).<sup><a href="https://www.tbsnews.net/economy/banking/multiple-banks-suspend-digital-services-address-cyberattack-risks-1638661" target="_blank" rel="noopener">[13]</a></sup></dd>
+          <dt>Why it matters</dt><dd><b>Expect payment delays and unusual instructions from Bangladeshi counterparties this week; confirm any changed payment details by a known contact.</b></dd>
+        </dl>
+      </article>
+    </div>
+  </div>
+</section>
 <section>
   <h2><span class="n">1</span>Top line</h2>
   <ul>
@@ -553,6 +596,12 @@ header .briefnav .bp.on{background:#fff;color:var(--brand)}
     <dt>Command injection</dt><dd>A flaw that lets an attacker slip their own commands into a system so it runs them.</dd>
     <dt>Known Exploited Vulnerabilities (KEV)</dt><dd>CISA's list of flaws attackers are using, with fix deadlines for US agencies.</dd>
     <dt>Email forwarding rule</dt><dd>A setting that automatically sends copies of your incoming email to another address.</dd>
+    <dt>Single sign-on (SSO)</dt><dd>One login that gives access to many apps, run by a central login server.</dd>
+    <dt>Identity brokering</dt><dd>Letting people sign in to one system using an account from another provider, such as a partner's or a social login.</dd>
+    <dt>Realm administrator</dt><dd>In Keycloak, an account that controls all the users and settings for a group of apps.</dd>
+    <dt>Proof of concept (PoC)</dt><dd>Published code showing a flaw can be exploited, which makes real attacks easier.</dd>
+    <dt>FIR</dt><dd>First Information Report: the formal police complaint that starts a criminal investigation in India.</dd>
+    <dt>Post-quantum cryptography</dt><dd>New encryption designed to stay secure against future quantum computers.</dd>
   </dl>
 </section>
 
@@ -571,6 +620,12 @@ header .briefnav .bp.on{background:#fff;color:var(--brand)}
     <li>Free Malaysia Today (AFP), "Cyberattack steals data on police, judges in Swiss region", 20 Dec 2026 <span class="tag">Secondary</span><br><a href="https://www.freemalaysiatoday.com/category/world/2026/12/20/cyberattack-steals-data-on-police-judges-in-swiss-region" target="_blank" rel="noopener">freemalaysiatoday.com/category/world/2026/12/20/cyberattack-steals-data-on-police-judges-in-swiss-region</a></li>
     <li>Google Gmail Help, "Automatically forward Gmail messages to another account" <span class="tag">Primary</span><br><a href="https://support.google.com/mail/answer/10957" target="_blank" rel="noopener">support.google.com/mail/answer/10957</a></li>
     <li>Microsoft Support, "Turn on automatic forwarding in Outlook" <span class="tag">Primary</span><br><a href="https://support.microsoft.com/en-us/office/turn-on-automatic-forwarding-in-outlook-7f2670a1-7fff-4475-8a3c-5822d63b0c8e" target="_blank" rel="noopener">support.microsoft.com/en-us/office/turn-on-automatic-forwarding-in-outlook-7f2670a1-7fff-4475-8a3c-5822d63b0c8e</a></li>
+    <li>The Business Standard, "Multiple banks suspend digital services to address cyberattack risks", 20 Dec 2026 (updated 21 Dec) <span class="tag">Secondary</span><br><a href="https://www.tbsnews.net/economy/banking/multiple-banks-suspend-digital-services-address-cyberattack-risks-1638661" target="_blank" rel="noopener">tbsnews.net/economy/banking/multiple-banks-suspend-digital-services-address-cyberattack-risks-1638661</a></li>
+    <li>Gulf News, "Bank of Maharashtra shares sink 4% after cyber attack", 21 Dec 2026 <span class="tag">Secondary</span><br><a href="https://gulfnews.com/business/markets/bank-of-maharashtra-shares-sink-4-after-cyber-attack-1.500790979" target="_blank" rel="noopener">gulfnews.com/business/markets/bank-of-maharashtra-shares-sink-4-after-cyber-attack-1.500790979</a></li>
+    <li>Rescana, "Keycloak CVE-2026-127227: identity brokering account takeover, upgrade now", 18 Dec 2026 (updated 21 Dec) <span class="tag">Secondary</span><br><a href="https://www.rescana.com/post/keycloak-cve-2026-127227-identity-brokering-account-takeover-upgrade-now" target="_blank" rel="noopener">rescana.com/post/keycloak-cve-2026-127227-identity-brokering-account-takeover-upgrade-now</a></li>
+    <li>CERT-EU, "2026-029: Critical Vulnerability in Keycloak", 17 Dec 2026 <span class="tag">Primary</span><br><a href="https://cert.europa.eu/publications/security-advisories/2026-029/" target="_blank" rel="noopener">cert.europa.eu/publications/security-advisories/2026-029/</a></li>
+    <li>Red Hat, "CVE-2026-127227" <span class="tag">Primary</span><br><a href="https://access.redhat.com/security/cve/CVE-2026-127227" target="_blank" rel="noopener">access.redhat.com/security/cve/CVE-2026-127227</a></li>
+    <li>CNN via KEYT, "Banks 'race against time' to keep your money safe from AI-powered cyberattacks", 21 Dec 2026 <span class="tag">Secondary</span><br><a href="https://keyt.com/news/money-and-business/cnn-business-consumer/2026/12/21/banks-race-against-time-to-keep-your-money-safe-from-ai-powered-cyberattacks/" target="_blank" rel="noopener">keyt.com/news/money-and-business/cnn-business-consumer/2026/12/21/banks-race-against-time-to-keep-your-money-safe-from-ai-powered-cyberattacks/</a></li>
   </ol>
   <p class="meta" style="margin-top:10px">Automated open-source intelligence; verify before acting.</p>
 </section>
