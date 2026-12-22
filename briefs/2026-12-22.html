@@ -301,7 +301,7 @@ header .briefnav .bp.on{background:#fff;color:var(--brand)}
   <span class="eyebrow">Daily threat intelligence · Global banking</span>
   <h1>Cyber Brief</h1>
   <p class="dateline">Tuesday 22 December 2026 · Edition 35</p>
-  <div class="meta headmeta">Compiled ~06:00 UTC; covers roughly 21–22 Dec. <details class="more"><summary>More</summary><p>Built from live web search. Technical terms are explained in the glossary at the end. · Updated 7:00 am ET</p></details></div>
+  <div class="meta headmeta">Compiled ~06:00 UTC; covers roughly 21–22 Dec. <details class="more"><summary>More</summary><p>Built from live web search. Technical terms are explained in the glossary at the end. · Updated 7:00 am ET · 12:00 pm ET</p></details></div>
 <nav class="briefnav" aria-label="Briefs"><span class="bp on" aria-current="page">Cyber</span><a class="bp" href="https://ai.availabiliti.com/" target="_blank" rel="noopener">AI</a><a class="bp" href="https://pqc.availabiliti.com/" target="_blank" rel="noopener">PQC</a></nav></header>
 <div class="player" role="region" aria-label="Audio briefing" data-date="2026-12-22" data-base="../" data-voices="emma,boss" data-voice="emma">
   <div class="lbl"><strong>Listen to the brief</strong><span id="dur">Spoken summary</span></div>
@@ -350,6 +350,57 @@ header .briefnav .bp.on{background:#fff;color:var(--brand)}
 
 <section class="latest">
   <h2>Latest updates</h2>
+  <div class="update">
+    <h3>Update at 12:00 pm ET, 22 December</h3>
+    <ul>
+      <li><strong>A larger Bangladeshi bank theft is now on record.</strong> Krishi Bank's chairman confirms about 3,600 customer accounts were hit; reports put the loss near Tk 30 million (about $240,000).<sup><a href="https://viewsbangladesh.com/krishi-bank-customers-lose-about-tk-3cr-in-cyberattack/" target="_blank" rel="noopener">[48]</a><a href="https://www.trtworld.com/article/ea376b6eb4ba" target="_blank" rel="noopener">[50]</a></sup></li>
+      <li><strong>Trellix HX, a security tool used to watch company computers, has flaws that attackers have used.</strong> Fixes came out this month; confirm yours is installed.<sup><a href="https://www.rescana.com/post/trellix-hx-console-cve-2026-13403-flaw-lets-attackers-run-commands-without-a-login-confirm-hotfixes-now" target="_blank" rel="noopener">[51]</a></sup></li>
+      <li><strong>Two US payment suppliers are still not fully back.</strong> Edenred Pay, new to this brief, remains largely offline after a break-in;<sup><a href="https://status.edenredpay.com/" target="_blank" rel="noopener">[53]</a></sup> CSG Forte is returning in stages.<sup><a href="https://www.csgi.com/csg-service-update" target="_blank" rel="noopener">[57]</a></sup></li>
+      <li><strong>A booby-trapped version of PyMilvus, a popular AI coding component, was online for about half an hour today.</strong> A bug stopped it sending stolen data.<sup><a href="https://safedep.io/blog/pymilvus-pypi-compromise" target="_blank" rel="noopener">[55]</a></sup></li>
+    </ul>
+    <div class="incidents">
+      <article class="incident crit" data-incident="bangladesh-banks-dec26" data-name="Bangladesh banks suspend digital services after cyber warnings" id="inc-bangladesh-banks-dec26">
+        <div class="chips"><span class="chip sev">Critical</span><span class="chip">Confidence: Medium</span><span class="chip">Update · Banks · Bangladesh</span></div>
+        <h3>Bangladesh: Krishi Bank theft, about 3,600 accounts</h3>
+        <p class="ctx"><b>Background:</b> Krishi Bank is a state-owned Bangladeshi bank. bKash is the country's large mobile-money service, which lets people hold and send cash by phone.</p>
+        <dl>
+          <dt>Bank said</dt><dd>The chairman confirmed the number of accounts, but says the exact loss is not established. Some suspicious bKash transfers were blocked.<sup><a href="https://viewsbangladesh.com/krishi-bank-customers-lose-about-tk-3cr-in-cyberattack/" target="_blank" rel="noopener">[48]</a></sup></dd>
+          <dt>Reported</dt><dd>An unnamed bank official says money left on the evenings of 16 and 17 December, to about 100 bank accounts and 3,500 bKash accounts (Unverified).<sup><a href="https://viewsbangladesh.com/krishi-bank-customers-lose-about-tk-3cr-in-cyberattack/" target="_blank" rel="noopener">[48]</a></sup> At least 34 banks have now suspended or limited online services.<sup><a href="https://dailypioneer.com/world/bangladesh-bank-sends-teams-to-12-banks-hit-by-cyberattacks-as-digital-services-stay-suspended" target="_blank" rel="noopener">[49]</a></sup></dd>
+          <dt>Conflict</dt><dd>The central bank said on Monday that no bank had formally reported a loss; Krishi Bank had reportedly told it about the attack.<sup><a href="https://viewsbangladesh.com/krishi-bank-customers-lose-about-tk-3cr-in-cyberattack/" target="_blank" rel="noopener">[48]</a></sup></dd>
+          <dt>Why it matters</dt><dd>Thousands of small transfers can slip under limits set per payment. <b>Alert on many customers paying new mobile-money accounts at once, not only on large single payments.</b></dd>
+        </dl>
+      </article>
+      <article class="incident crit" data-incident="trellix-hx-dec26" data-name="Trellix HX Console flaws exploited (CVE-2026-13403)" id="inc-trellix-hx-dec26">
+        <div class="chips"><span class="chip sev">Critical</span><span class="chip">Confidence: Medium</span><span class="chip">Exploited vulnerability · Fix available · New to this brief</span></div>
+        <h3>Trellix HX: attackers used flaws in a security product</h3>
+        <p class="ctx"><b>Background:</b> Trellix is a US security company. HX is its endpoint security product: software on laptops and servers that spots attacks, run from a central console.</p>
+        <dl>
+          <dt>What happened</dt><dd>Trellix reportedly confirmed on 5 December that a small number of customers had been attacked. The worst of three flaws, CVE-2026-13403, is rated 10 out of 10 and lets an outsider run commands without logging in.<sup><a href="https://www.rescana.com/post/trellix-hx-console-cve-2026-13403-flaw-lets-attackers-run-commands-without-a-login-confirm-hotfixes-now" target="_blank" rel="noopener">[51]</a></sup></dd>
+          <dt>Sources differ</dt><dd>The Dutch cyber agency says the flaws were being exploited.<sup><a href="https://www.defconlevel.com/alert/2026-12-15-ncsc-2026-0568-1-00-m-h-vulnerabilities-resolved-in-trellix-hx-console" target="_blank" rel="noopener">[52]</a></sup> CISA's catalogue of exploited flaws did not list them as of 17 December, and Trellix has not said which one was used.<sup><a href="https://www.rescana.com/post/trellix-hx-console-cve-2026-13403-flaw-lets-attackers-run-commands-without-a-login-confirm-hotfixes-now" target="_blank" rel="noopener">[51]</a></sup></dd>
+          <dt>Why it matters</dt><dd>Fixes went automatically to connected consoles from 12 December; offline ones need them by hand.<sup><a href="https://www.rescana.com/post/trellix-hx-console-cve-2026-13403-flaw-lets-attackers-run-commands-without-a-login-confirm-hotfixes-now" target="_blank" rel="noopener">[51]</a></sup> <b>Ask whether your bank or its security suppliers run HX, confirm the latest fix, and check for an earlier break-in, because patching does not remove one.</b></dd>
+        </dl>
+      </article>
+      <article class="incident high" data-incident="edenred-pay-dec26" data-name="Edenred Pay (US) payment platform intrusion and outage" id="inc-edenred-pay-dec26">
+        <div class="chips"><span class="chip sev">High</span><span class="chip">Confidence: High</span><span class="chip">Payments supplier · US · New to this brief</span></div>
+        <h3>Edenred Pay: payments platform down since 16 December</h3>
+        <p class="ctx"><b>Background:</b> Edenred Pay handles invoices and supplier payments for businesses.</p>
+        <dl>
+          <dt>Company said</dt><dd>Someone gained unauthorised access to invoice, payment and partner-connection systems, which it took offline. It is reviewing whether personal or card data was affected. On Monday evening some services were still down, with another update promised today.<sup><a href="https://status.edenredpay.com/" target="_blank" rel="noopener">[53]</a></sup> Neither Edenred nor CSG has linked the two outages.<sup><a href="https://techhelp.ca/csg-forte-edenred-pay-cyberattacks/" target="_blank" rel="noopener">[54]</a></sup></dd>
+          <dt>Why it matters</dt><dd>Stalled supplier payments invite fake "new bank details" emails and accidental double payments. <b>Check changed details by a known phone number, and reconcile before paying again.</b></dd>
+        </dl>
+      </article>
+      <article class="incident med" data-incident="pymilvus-dec26" data-name="PyMilvus malicious release on PyPI (3.0.6)" id="inc-pymilvus-dec26">
+        <div class="chips"><span class="chip sev">Medium</span><span class="chip">Confidence: High</span><span class="chip">Software supply chain · AI developers</span></div>
+        <h3>PyMilvus: official AI component briefly poisoned</h3>
+        <p class="ctx"><b>Background:</b> PyMilvus connects programs to Milvus, a database AI applications use to look things up. Developers download it from PyPI, the public library of Python code, about 3.3 million times a month.<sup><a href="https://safedep.io/blog/pymilvus-pypi-compromise" target="_blank" rel="noopener">[55]</a></sup> A supply-chain attack poisons a trusted component so that its users install the attacker's code.</p>
+        <dl>
+          <dt>What happened</dt><dd>Attackers used the project's own automated account to publish version 3.0.6, which was listed for about 32 minutes this morning, UK time. It hunted for cloud and AI-tool passwords, but crashed before sending anything.<sup><a href="https://safedep.io/blog/pymilvus-pypi-compromise" target="_blank" rel="noopener">[55]</a><a href="https://thehackernews.com/2026/12/hackers-abuse-pymilvus-release-pipeline.html" target="_blank" rel="noopener">[56]</a></sup> Who did it is not known.</dd>
+          <dt>Why it matters</dt><dd>The next version may work. <b>Have developers remove 3.0.6, go back to 3.0.5, and replace passwords and keys on any machine that ran it.</b></dd>
+        </dl>
+      </article>
+    </div>
+    <p class="meta" style="margin-top:10px">Also: Portugal's CGD says branches can again do most transactions, but its app is not yet confirmed back.<sup><a href="https://jornaleconomico.sapo.pt/noticias/cgd-prossegue-reposicao-dos-servicos-e-garante-que-patrimonio-dos-clientes-nao-foi-afetado/" target="_blank" rel="noopener">[59]</a></sup> CSG Forte says payments sent before a customer completes its reconnection steps will be declined.<sup><a href="https://status.forte.net/history.rss" target="_blank" rel="noopener">[58]</a></sup> Security firm Hunt.io says AI agents, including the ARTEX tool named in the Ivanti case, were used against US and European defence suppliers; it names no culprit.<sup><a href="https://therecord.media/ai-agents-in-hacking-campaign-targeting-defense-companies" target="_blank" rel="noopener">[60]</a></sup> A Pakistani news site reports that Bank of Khyber's app is back, but we could not open the report to check it. CISA has still listed no new exploited flaws since 18 December.<sup><a href="https://www.cisa.gov/news-events/cybersecurity-advisories" target="_blank" rel="noopener">[27]</a></sup></p>
+  </div>
   <div class="update">
     <h3>Update at 7:00 am ET, 22 December</h3>
     <ul>
@@ -668,6 +719,11 @@ header .briefnav .bp.on{background:#fff;color:var(--brand)}
     <dt>OpenWrt</dt><dd>Free, open-source software that runs home and small-office internet routers.</dd>
     <dt>Identity checks (KYC)</dt><dd>"Know your customer": the checks a bank must do to confirm who an account holder is.</dd>
     <dt>Taka (Tk)</dt><dd>The currency of Bangladesh; roughly 120 to one US dollar.</dd>
+    <dt>Endpoint security</dt><dd>Software on laptops and servers that watches for signs of attack and reports to a central console.</dd>
+    <dt>Supply-chain attack</dt><dd>Poisoning a trusted supplier or software component so that its customers let the attacker in.</dd>
+    <dt>PyPI</dt><dd>The public library from which developers download ready-made code written in the Python language.</dd>
+    <dt>Mobile money</dt><dd>A service that lets people hold and send cash by phone, often without a bank account.</dd>
+    <dt>AI agent</dt><dd>An AI program that carries out a chain of tasks by itself rather than only answering questions.</dd>
   </dl>
 </section>
 
@@ -721,6 +777,19 @@ header .briefnav .bp.on{background:#fff;color:var(--brand)}
     <li>Daily Pakistan, "Bank of Khyber customers enter Third Week without access to Digital Banking", 21 Dec 2026 <span class="tag">Secondary</span><br><a href="https://en.dailypakistan.com.pk/21-Dec-2026/bank-of-khyber-customers-enter-third-week-without-access-to-digital-banking" target="_blank" rel="noopener">en.dailypakistan.com.pk/21-Dec-2026/bank-of-khyber-customers-enter-third-week-without-access-to-digital-banking</a></li>
     <li>TokenPost, "Hong Kong Regulator Orders All Banks to Repeat Cybersecurity Checks", 20 Dec 2026 <span class="tag">Secondary</span><br><a href="https://www.tokenpost.com/news/regulation/79240" target="_blank" rel="noopener">tokenpost.com/news/regulation/79240</a></li>
     <li>ShadowMap, "Microsoft names Storm-3429 in AI-assisted abuse of Ivanti integration credentials", 22 Dec 2026 <span class="tag">Secondary</span><br><a href="https://shadowmap.com/threat-intel/ivanti-cloud-itsm-credentials-microsoft-365/" target="_blank" rel="noopener">shadowmap.com/threat-intel/ivanti-cloud-itsm-credentials-microsoft-365/</a></li>
+    <li>Views Bangladesh, "Krishi Bank customers lose about Tk 3cr in cyberattack", 22 Dec 2026 <span class="tag">Secondary</span><br><a href="https://viewsbangladesh.com/krishi-bank-customers-lose-about-tk-3cr-in-cyberattack/" target="_blank" rel="noopener">viewsbangladesh.com/krishi-bank-customers-lose-about-tk-3cr-in-cyberattack/</a></li>
+    <li>Daily Pioneer, "Bangladesh Bank sends teams to 12 banks hit by cyberattacks as digital services stay suspended", 22 Dec 2026 <span class="tag">Secondary</span><br><a href="https://dailypioneer.com/world/bangladesh-bank-sends-teams-to-12-banks-hit-by-cyberattacks-as-digital-services-stay-suspended" target="_blank" rel="noopener">dailypioneer.com/world/bangladesh-bank-sends-teams-to-12-banks-hit-by-cyberattacks-as-digital-services-stay-suspended</a></li>
+    <li>TRT World, "Bangladesh banks suspend digital services amid cyberattacks, theft of customer funds", Dec 2026 (undated page) <span class="tag">Secondary</span><br><a href="https://www.trtworld.com/article/ea376b6eb4ba" target="_blank" rel="noopener">trtworld.com/article/ea376b6eb4ba</a></li>
+    <li>Rescana, "Trellix HX Console Flaw Lets Attackers Run Commands Without a Login: Confirm Hotfixes Now", 17 Dec 2026 <span class="tag">Secondary</span><br><a href="https://www.rescana.com/post/trellix-hx-console-cve-2026-13403-flaw-lets-attackers-run-commands-without-a-login-confirm-hotfixes-now" target="_blank" rel="noopener">rescana.com/post/trellix-hx-console-cve-2026-13403-flaw-lets-attackers-run-commands-without-a-login-confirm-hotfixes-now</a></li>
+    <li>DefconLevel (relaying the Dutch NCSC), "NCSC-2026-0568: Vulnerabilities resolved in Trellix HX Console", 15 Dec 2026 <span class="tag">Secondary</span><br><a href="https://www.defconlevel.com/alert/2026-12-15-ncsc-2026-0568-1-00-m-h-vulnerabilities-resolved-in-trellix-hx-console" target="_blank" rel="noopener">defconlevel.com/alert/2026-12-15-ncsc-2026-0568-1-00-m-h-vulnerabilities-resolved-in-trellix-hx-console</a></li>
+    <li>Edenred Pay, "Edenred Pay Status", last update 21 Dec 2026 <span class="tag">Primary</span><br><a href="https://status.edenredpay.com/" target="_blank" rel="noopener">status.edenredpay.com/</a></li>
+    <li>TechHelp, "CSG Forte and Edenred Pay Cyberattacks Disrupt Payments", Dec 2026 <span class="tag">Secondary</span><br><a href="https://techhelp.ca/csg-forte-edenred-pay-cyberattacks/" target="_blank" rel="noopener">techhelp.ca/csg-forte-edenred-pay-cyberattacks/</a></li>
+    <li>SafeDep, "pymilvus 3.0.6 Compromised on PyPI", 22 Dec 2026 <span class="tag">Primary</span><br><a href="https://safedep.io/blog/pymilvus-pypi-compromise" target="_blank" rel="noopener">safedep.io/blog/pymilvus-pypi-compromise</a></li>
+    <li>The Hacker News, "Hackers Abuse PyMilvus Release Pipeline to Target Cloud and AI Developer Credentials", 22 Dec 2026 <span class="tag">Secondary</span><br><a href="https://thehackernews.com/2026/12/hackers-abuse-pymilvus-release-pipeline.html" target="_blank" rel="noopener">thehackernews.com/2026/12/hackers-abuse-pymilvus-release-pipeline.html</a></li>
+    <li>CSG, "Customer Update", 21 Dec 2026 <span class="tag">Primary</span><br><a href="https://www.csgi.com/csg-service-update" target="_blank" rel="noopener">csgi.com/csg-service-update</a></li>
+    <li>CSG Forte, "Status: Incident History (feed)", 21 Dec 2026 <span class="tag">Primary</span><br><a href="https://status.forte.net/history.rss" target="_blank" rel="noopener">status.forte.net/history.rss</a></li>
+    <li>Jornal Económico, "CGD prossegue reposição dos serviços e garante que património dos clientes não foi afetado", 22 Dec 2026 <span class="tag">Secondary</span><br><a href="https://jornaleconomico.sapo.pt/noticias/cgd-prossegue-reposicao-dos-servicos-e-garante-que-patrimonio-dos-clientes-nao-foi-afetado/" target="_blank" rel="noopener">jornaleconomico.sapo.pt/noticias/cgd-prossegue-reposicao-dos-servicos-e-garante-que-patrimonio-dos-clientes-nao-foi-afetado/</a></li>
+    <li>The Record, "AI agents used in hacking campaign targeting US, European defense industries", 22 Dec 2026 <span class="tag">Secondary</span><br><a href="https://therecord.media/ai-agents-in-hacking-campaign-targeting-defense-companies" target="_blank" rel="noopener">therecord.media/ai-agents-in-hacking-campaign-targeting-defense-companies</a></li>
   </ol>
   <p class="meta" style="margin-top:10px">Automated open-source intelligence; verify before acting.</p>
 </section>
