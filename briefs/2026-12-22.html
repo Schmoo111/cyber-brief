@@ -301,7 +301,7 @@ header .briefnav .bp.on{background:#fff;color:var(--brand)}
   <span class="eyebrow">Daily threat intelligence · Global banking</span>
   <h1>Cyber Brief</h1>
   <p class="dateline">Tuesday 22 December 2026 · Edition 35</p>
-  <div class="meta headmeta">Compiled ~06:00 UTC; covers roughly 21–22 Dec. <details class="more"><summary>More</summary><p>Built from live web search. Technical terms are explained in the glossary at the end.</p></details></div>
+  <div class="meta headmeta">Compiled ~06:00 UTC; covers roughly 21–22 Dec. <details class="more"><summary>More</summary><p>Built from live web search. Technical terms are explained in the glossary at the end. · Updated 7:00 am ET</p></details></div>
 <nav class="briefnav" aria-label="Briefs"><span class="bp on" aria-current="page">Cyber</span><a class="bp" href="https://ai.availabiliti.com/" target="_blank" rel="noopener">AI</a><a class="bp" href="https://pqc.availabiliti.com/" target="_blank" rel="noopener">PQC</a></nav></header>
 <div class="player" role="region" aria-label="Audio briefing" data-date="2026-12-22" data-base="../" data-voices="emma,boss" data-voice="emma">
   <div class="lbl"><strong>Listen to the brief</strong><span id="dur">Spoken summary</span></div>
@@ -348,6 +348,61 @@ header .briefnav .bp.on{background:#fff;color:var(--brand)}
 })();
 </script>
 
+<section class="latest">
+  <h2>Latest updates</h2>
+  <div class="update">
+    <h3>Update at 7:00 am ET, 22 December</h3>
+    <ul>
+      <li><strong>A Bangladeshi minister says money was stolen in the bank cyberattacks.</strong> He put it at about Tk 4.8 million (roughly $39,000) across three banks, and the central bank has sent inspectors into 12.<sup><a href="https://www.thedailystar.net/business/news/tk-48-lakh-stolen-three-banks-cyberattacks-ict-minister-4366981" target="_blank" rel="noopener">[35]</a><a href="https://en.prothomalo.com/business/local/7yef4hlol9" target="_blank" rel="noopener">[36]</a></sup></li>
+      <li><strong>Taiwan's Cathay United Bank was attacked on Sunday.</strong> It says every attempt failed and no customer lost money or data; the regulator wants a full report by 30 December.<sup><a href="https://www.taipeitimes.com/News/biz/archives/2026/12/22/2003869874" target="_blank" rel="noopener">[41]</a><a href="https://finance.biggo.com/news/e434b3a8-3a4a-44db-82a4-6e850fc0115f" target="_blank" rel="noopener">[42]</a></sup></li>
+      <li><strong>A 13-year-old flaw in OpenWrt, widely used router software, has been fixed.</strong> No attacks are reported.<sup><a href="https://thehackernews.com/2026/12/openwrt-patches-13-year-old-router-web.html" target="_blank" rel="noopener">[43]</a></sup></li>
+      <li><strong>Still open:</strong> Ivanti has given no date for its help-desk service to return,<sup><a href="https://shadowmap.com/threat-intel/ivanti-cloud-itsm-credentials-microsoft-365/" target="_blank" rel="noopener">[47]</a></sup> we found no report that CGD's app is back, and CISA has listed no new exploited flaws since 18 December.<sup><a href="https://www.cisa.gov/news-events/cybersecurity-advisories" target="_blank" rel="noopener">[27]</a></sup></li>
+    </ul>
+    <div class="incidents">
+      <article class="incident crit" data-incident="bangladesh-banks-dec26" data-name="Bangladesh banks suspend digital services after cyber warnings" id="inc-bangladesh-banks-dec26">
+        <div class="chips"><span class="chip sev">Critical</span><span class="chip">Confidence: Medium</span><span class="chip">Update · Banks · Bangladesh</span></div>
+        <h3>Bangladesh: minister reports thefts, 12 banks inspected</h3>
+        <p class="ctx"><b>Background:</b> banks across Bangladesh cut online services at the weekend after hacking warnings. Bangladesh Bank is the central bank. This morning's edition carried its line that no bank had reported a major attack or loss.</p>
+        <dl>
+          <dt>Government said</dt><dd>Fakir Mahbub Anam, the minister for technology, said on Tuesday that attackers took about Tk 4.8 million from three banks he did not name. The money stayed in the country and may have moved to accounts at other banks. The government meets on the attacks on Thursday.<sup><a href="https://www.thedailystar.net/business/news/tk-48-lakh-stolen-three-banks-cyberattacks-ict-minister-4366981" target="_blank" rel="noopener">[35]</a></sup></dd>
+          <dt>Central bank said</dt><dd>Twelve teams began inspecting 12 unnamed banks on Tuesday. It says banks have still reported no evidence that customers' funds were affected, and it is checking on site.<sup><a href="https://en.prothomalo.com/business/local/7yef4hlol9" target="_blank" rel="noopener">[36]</a></sup> Online services stay off until each bank has secured its systems.<sup><a href="https://www.ajkerpatrika.com/en/bangladesh/ajpnf0cbe8k3s" target="_blank" rel="noopener">[37]</a></sup></dd>
+          <dt>Reported</dt><dd>The newspaper Prothom Alo says 76 Islami Bank customers lost Tk 3.8 million on 3 December and were refunded.<sup><a href="https://en.prothomalo.com/bangladesh/0cbfgacole" target="_blank" rel="noopener">[38]</a></sup> At the state bank BDBL, thieves tested tiny transfers, then moved money up to 20 times per account. The central bank has ordered a stop on accounts with incomplete identity checks (Unverified).<sup><a href="https://en.prothomalo.com/bangladesh/ux3s1e8pl0" target="_blank" rel="noopener">[39]</a></sup></dd>
+          <dt>Why it matters</dt><dd>Sums are small, but officials disagree on whether customers lost money at all. <b>Alert on tiny test payments followed by repeated transfers, and keep confirming changed Bangladeshi payment details by a known phone number.</b></dd>
+        </dl>
+      </article>
+      <article class="incident med" data-incident="cathay-united-dec26" data-name="Cathay United Bank (Taiwan) online banking attack" id="inc-cathay-united-dec26">
+        <div class="chips"><span class="chip sev">Medium</span><span class="chip">Confidence: Medium</span><span class="chip">Bank · Taiwan · Attack blocked</span></div>
+        <h3>Cathay United Bank: login attack on online banking</h3>
+        <p class="ctx"><b>Background:</b> Cathay United is one of six banks Taiwan treats as too important to fail. A one-time passcode is the short code a bank texts to confirm it is really you.</p>
+        <dl>
+          <dt>Bank said</dt><dd>It spotted unusual outside access attempts on 20 December against online banking and its AI assistant, Alpha. All failed. Some identity-check functions were switched off as a precaution, and an outside security firm is investigating.<sup><a href="https://focustaiwan.tw/business/202612210008" target="_blank" rel="noopener">[40]</a></sup></dd>
+          <dt>Reported</dt><dd>Some customers received passcodes they had not asked for, and some accounts were locked. Login attempts came from addresses in several countries, which does not show who is behind them. Why the codes went out is not known.<sup><a href="https://finance.biggo.com/news/e434b3a8-3a4a-44db-82a4-6e850fc0115f" target="_blank" rel="noopener">[42]</a></sup></dd>
+          <dt>Why it matters</dt><dd>Chatbots that can check identity are now a way in. <b>Give your AI assistant the same login limits and monitoring as your main banking app.</b></dd>
+        </dl>
+      </article>
+      <article class="incident high" data-incident="bank-of-khyber-dec26" data-name="Bank of Khyber (Pakistan) cyber theft and digital banking outage" id="inc-bank-of-khyber-dec26">
+        <div class="chips"><span class="chip sev">High</span><span class="chip">Confidence: Medium</span><span class="chip">Bank theft · Pakistan · New to this brief</span></div>
+        <h3>Bank of Khyber: third week without online banking</h3>
+        <p class="ctx"><b>Background:</b> Bank of Khyber is a Pakistani bank. It switched off its app and internet banking on 7 December, first calling it maintenance and later confirming a cyberattack.</p>
+        <dl>
+          <dt>Investigators said</dt><dd>Pakistan's cybercrime agency, NCCIA, says about Rs 320 million (roughly $1.1 million) was taken. One suspect was arrested on 13 December; Rs 4.7 million has been recovered.<sup><a href="https://profit.pakistantoday.com.pk/2026/12/15/bank-of-khyber-cyberattack-nccia-arrests-suspect-in-multan-recovers-rs47-million-in-rs320-million-fraud-probe" target="_blank" rel="noopener">[44]</a></sup></dd>
+          <dt>Status</dt><dd>Digital banking was still off on 21 December, with no return date. Branches, cash machines and cards work.<sup><a href="https://en.dailypakistan.com.pk/21-Dec-2026/bank-of-khyber-customers-enter-third-week-without-access-to-digital-banking" target="_blank" rel="noopener">[45]</a></sup></dd>
+          <dt>Why it matters</dt><dd>Calling an attack "maintenance" costs trust later. <b>Agree now who decides when your bank says "cyberattack".</b></dd>
+        </dl>
+      </article>
+      <article class="incident med" data-incident="openwrt-uhttpd-dec26" data-name="OpenWrt router web-interface flaw (GHSA-788h-w5m4-j5xv)" id="inc-openwrt-uhttpd-dec26">
+        <div class="chips"><span class="chip sev">Medium</span><span class="chip">Confidence: Medium</span><span class="chip">New vulnerability · Fix available</span></div>
+        <h3>OpenWrt: critical router flaw fixed after 13 years</h3>
+        <p class="ctx"><b>Background:</b> OpenWrt is free software that runs many home and small-office routers, the boxes that connect a building to the internet. The flaw is in the small web server behind its settings page.</p>
+        <dl>
+          <dt>What happened</dt><dd>Rated 9.8 out of 10, it lets anyone who can reach the settings page take full control without a password. By default that page cannot be reached from the internet, so the risk is mainly from someone already on the network. No CVE number has been assigned yet.<sup><a href="https://thehackernews.com/2026/12/openwrt-patches-13-year-old-router-web.html" target="_blank" rel="noopener">[43]</a></sup></dd>
+          <dt>Why it matters</dt><dd><b>Ask whether any branch, kiosk or home-worker router runs OpenWrt. Upgrade to 25.12.7 or newer; version 24.10 and older will get no fix.</b><sup><a href="https://thehackernews.com/2026/12/openwrt-patches-13-year-old-router-web.html" target="_blank" rel="noopener">[43]</a></sup></dd>
+        </dl>
+      </article>
+    </div>
+    <p class="meta" style="margin-top:10px">Also: media reports say Hong Kong's banking regulator, the HKMA, told all banks to repeat cybersecurity checks immediately (Unverified; we found no official notice).<sup><a href="https://www.tokenpost.com/news/regulation/79240" target="_blank" rel="noopener">[46]</a></sup></p>
+  </div>
+</section>
 <section>
   <h2><span class="n">1</span>Top line</h2>
   <ul>
@@ -609,6 +664,10 @@ header .briefnav .bp.on{background:#fff;color:var(--brand)}
     <dt>Mitigation</dt><dd>A temporary setting or block that reduces the risk from a flaw until a proper fix is installed.</dd>
     <dt>Single sign-on (SSO)</dt><dd>One login that gives access to many apps, run by a central login server.</dd>
     <dt>Digital wallet</dt><dd>A phone app that stores payment cards so you can pay with the phone.</dd>
+    <dt>One-time passcode (OTP)</dt><dd>A short code, often sent by text, that proves you are the person logging in or paying.</dd>
+    <dt>OpenWrt</dt><dd>Free, open-source software that runs home and small-office internet routers.</dd>
+    <dt>Identity checks (KYC)</dt><dd>"Know your customer": the checks a bank must do to confirm who an account holder is.</dd>
+    <dt>Taka (Tk)</dt><dd>The currency of Bangladesh; roughly 120 to one US dollar.</dd>
   </dl>
 </section>
 
@@ -649,6 +708,19 @@ header .briefnav .bp.on{background:#fff;color:var(--brand)}
     <li>France 24, "Australia warns of growing cyberattack threat and increasingly sophisticated tactics", 22 Dec 2026 <span class="tag">Secondary</span><br><a href="https://www.france24.com/en/australia/20261222-australia-warns-of-growing-cyberattack-threat-and-increasingly-sophisticated-tactics" target="_blank" rel="noopener">france24.com/en/australia/20261222-australia-warns-of-growing-cyberattack-threat-and-increasingly-sophisticated-tactics</a></li>
     <li>Apple Support, "Set up Apple Pay" <span class="tag">Primary</span><br><a href="https://support.apple.com/en-us/108398" target="_blank" rel="noopener">support.apple.com/en-us/108398</a></li>
     <li>Google Wallet Help, "Add a payment card to Google Wallet" <span class="tag">Primary</span><br><a href="https://support.google.com/wallet/answer/12058983?hl=en" target="_blank" rel="noopener">support.google.com/wallet/answer/12058983?hl=en</a></li>
+    <li>The Daily Star, "Tk 48 lakh stolen from three banks in cyberattacks: ICT minister", 22 Dec 2026 <span class="tag">Secondary</span><br><a href="https://www.thedailystar.net/business/news/tk-48-lakh-stolen-three-banks-cyberattacks-ict-minister-4366981" target="_blank" rel="noopener">thedailystar.net/business/news/tk-48-lakh-stolen-three-banks-cyberattacks-ict-minister-4366981</a></li>
+    <li>Prothom Alo English, "Bangladesh Bank launches probe into 12 banks to determine whether customers' money stolen", 22 Dec 2026 <span class="tag">Secondary</span><br><a href="https://en.prothomalo.com/business/local/7yef4hlol9" target="_blank" rel="noopener">en.prothomalo.com/business/local/7yef4hlol9</a></li>
+    <li>Ajker Patrika, "BB Investigates Cyberattacks at 12 Banks; Digital Services to Remain Suspended", 22 Dec 2026 <span class="tag">Secondary</span><br><a href="https://www.ajkerpatrika.com/en/bangladesh/ajpnf0cbe8k3s" target="_blank" rel="noopener">ajkerpatrika.com/en/bangladesh/ajpnf0cbe8k3s</a></li>
+    <li>Prothom Alo English, "Cyberattacks on 2 banks: Customers' money stolen, Shafiqul Alam loses Tk 1 million", 21 Dec 2026 <span class="tag">Secondary</span><br><a href="https://en.prothomalo.com/bangladesh/0cbfgacole" target="_blank" rel="noopener">en.prothomalo.com/bangladesh/0cbfgacole</a></li>
+    <li>Prothom Alo English, "Cyberattacks on banking sector: Major setback for digital transactions", 22 Dec 2026 <span class="tag">Secondary</span><br><a href="https://en.prothomalo.com/bangladesh/ux3s1e8pl0" target="_blank" rel="noopener">en.prothomalo.com/bangladesh/ux3s1e8pl0</a></li>
+    <li>Focus Taiwan (CNA), "No financial losses or personal data leaks after cyberattack: Cathay bank", 21 Dec 2026 <span class="tag">Secondary</span><br><a href="https://focustaiwan.tw/business/202612210008" target="_blank" rel="noopener">focustaiwan.tw/business/202612210008</a></li>
+    <li>Taipei Times, "No financial losses or personal data leaks after cyberattack: Cathay United Bank", 22 Dec 2026 <span class="tag">Secondary</span><br><a href="https://www.taipeitimes.com/News/biz/archives/2026/12/22/2003869874" target="_blank" rel="noopener">taipeitimes.com/News/biz/archives/2026/12/22/2003869874</a></li>
+    <li>BigGo Finance, "Taiwan's Cathay United Bank Hit by Heavy Overseas Hacker Attack; FSC Orders Cleanup Report by Dec. 30", 21 Dec 2026 <span class="tag">Secondary</span><br><a href="https://finance.biggo.com/news/e434b3a8-3a4a-44db-82a4-6e850fc0115f" target="_blank" rel="noopener">finance.biggo.com/news/e434b3a8-3a4a-44db-82a4-6e850fc0115f</a></li>
+    <li>The Hacker News, "OpenWrt Patches 13-Year-Old Router Web Interface Flaw That Can Give Attackers Root Access", 22 Dec 2026 <span class="tag">Secondary</span><br><a href="https://thehackernews.com/2026/12/openwrt-patches-13-year-old-router-web.html" target="_blank" rel="noopener">thehackernews.com/2026/12/openwrt-patches-13-year-old-router-web.html</a></li>
+    <li>Profit by Pakistan Today, "NCCIA arrests suspect in Bank of Khyber cyberattack", 15 Dec 2026 <span class="tag">Secondary</span><br><a href="https://profit.pakistantoday.com.pk/2026/12/15/bank-of-khyber-cyberattack-nccia-arrests-suspect-in-multan-recovers-rs47-million-in-rs320-million-fraud-probe" target="_blank" rel="noopener">profit.pakistantoday.com.pk/2026/12/15/bank-of-khyber-cyberattack-nccia-arrests-suspect-in-multan-recovers-rs47-million-in-rs320-million-fraud-probe</a></li>
+    <li>Daily Pakistan, "Bank of Khyber customers enter Third Week without access to Digital Banking", 21 Dec 2026 <span class="tag">Secondary</span><br><a href="https://en.dailypakistan.com.pk/21-Dec-2026/bank-of-khyber-customers-enter-third-week-without-access-to-digital-banking" target="_blank" rel="noopener">en.dailypakistan.com.pk/21-Dec-2026/bank-of-khyber-customers-enter-third-week-without-access-to-digital-banking</a></li>
+    <li>TokenPost, "Hong Kong Regulator Orders All Banks to Repeat Cybersecurity Checks", 20 Dec 2026 <span class="tag">Secondary</span><br><a href="https://www.tokenpost.com/news/regulation/79240" target="_blank" rel="noopener">tokenpost.com/news/regulation/79240</a></li>
+    <li>ShadowMap, "Microsoft names Storm-3429 in AI-assisted abuse of Ivanti integration credentials", 22 Dec 2026 <span class="tag">Secondary</span><br><a href="https://shadowmap.com/threat-intel/ivanti-cloud-itsm-credentials-microsoft-365/" target="_blank" rel="noopener">shadowmap.com/threat-intel/ivanti-cloud-itsm-credentials-microsoft-365/</a></li>
   </ol>
   <p class="meta" style="margin-top:10px">Automated open-source intelligence; verify before acting.</p>
 </section>
