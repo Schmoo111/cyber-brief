@@ -301,7 +301,7 @@ header .briefnav .bp.on{background:#fff;color:var(--brand)}
   <span class="eyebrow">Daily threat intelligence · Global banking</span>
   <h1>Cyber Brief</h1>
   <p class="dateline">Wednesday 23 December 2026 · Edition 36</p>
-  <div class="meta headmeta">Compiled ~06:00 UTC; covers roughly 22–23 Dec. <details class="more"><summary>More</summary><p>Built from live web search. Technical terms are explained in the glossary at the end. · Updated 7:00 am ET</p></details></div>
+  <div class="meta headmeta">Compiled ~06:00 UTC; covers roughly 22–23 Dec. <details class="more"><summary>More</summary><p>Built from live web search. Technical terms are explained in the glossary at the end. · Updated 7:00 am ET · 12:00 pm ET</p></details></div>
 <nav class="briefnav" aria-label="Briefs"><span class="bp on" aria-current="page">Cyber</span><a class="bp" href="https://ai.availabiliti.com/" target="_blank" rel="noopener">AI</a><a class="bp" href="https://pqc.availabiliti.com/" target="_blank" rel="noopener">PQC</a></nav></header>
 <div class="player" role="region" aria-label="Audio briefing" data-date="2026-12-23" data-base="../" data-voices="emma,boss" data-voice="emma">
   <div class="lbl"><strong>Listen to the brief</strong><span id="dur">Spoken summary</span></div>
@@ -350,6 +350,79 @@ header .briefnav .bp.on{background:#fff;color:var(--brand)}
 
 <section class="latest">
   <h2>Latest updates</h2>
+  <div class="update">
+    <h3>Update at 12:00 pm ET, 23 December</h3>
+    <ul>
+      <li><strong>Another Hong Kong broker was broken into, this time through its payment system.</strong> Waton says one false instruction was for HK$10 million; the money came back.<sup><a href="https://www.sec.gov/Archives/edgar/data/0001987363/000114036126049306/ef20088407_6k.htm" target="_blank" rel="noopener">[48]</a></sup></li>
+      <li><strong>Someone tried small test payments on Qonto customers' accounts through the hacked Cegid link.</strong> Qonto will not say whether any succeeded.<sup><a href="https://therecord.media/hackers-test-bank-accounts-after-cyberattack-on-french-accounting-firm" target="_blank" rel="noopener">[51]</a></sup></li>
+      <li><strong>Up to 27.57 million Sompo Japan insurance records may have leaked</strong> through a survey supplier.<sup><a href="https://www.esecurityplanet.com/threats/news-sompo-japan-vendor-breach-apac-japan/" target="_blank" rel="noopener">[52]</a></sup></li>
+      <li><strong>Grafana, dashboard software used by many IT teams, has a critical flaw.</strong> A fix is out and no attacks are known.<sup><a href="https://thehackernews.com/2026/12/grafana-patches-critical-sql.html" target="_blank" rel="noopener">[53]</a></sup></li>
+    </ul>
+    <div class="incidents">
+      <article class="incident high" data-incident="waton-dec26" data-name="Waton Securities (Hong Kong) payment system intrusion" id="inc-waton-dec26">
+        <div class="chips"><span class="chip sev">High</span><span class="chip">Confidence: High</span><span class="chip">Broker · Hong Kong · New to this brief</span></div>
+        <h3>Waton: intruder sent payment orders from a client-money account</h3>
+        <p class="ctx"><b>Background:</b> Waton Securities International is a Hong Kong broker owned by US-listed Waton Financial. A client-money account holds customers' cash separately from the firm's own.</p>
+        <dl>
+          <dt>Company said</dt><dd>On 21 December it found an intruder using administrator functions of its payment system. Payment orders were sent from a client-money account, including one for HK$10 million (about $1.3 million). The receiving bank held that sum and returned it in full.<sup><a href="https://www.sec.gov/Archives/edgar/data/0001987363/000114036126049306/ef20088407_6k.htm" target="_blank" rel="noopener">[48]</a></sup></dd>
+          <dt>Response</dt><dd>Waton fixed the weakness, limited administrator access to its own network and switched off automated payments. It is still checking whether customer data was affected.<sup><a href="https://www.sec.gov/Archives/edgar/data/0001987363/000114036126049306/ef20088407_6k.htm" target="_blank" rel="noopener">[48]</a></sup></dd>
+          <dt>Not known</dt><dd>Who did it, how many other orders were sent, and whether it is connected to the share-trading attacks below.</dd>
+          <dt>Why it matters</dt><dd>A quick hold by the receiving bank saved the money. <b>Check that your payment recall desk is staffed over the holiday, and that no payment administrator page can be reached from the internet.</b></dd>
+        </dl>
+      </article>
+      <article class="incident high" data-incident="hk-brokers-dec26" data-name="Hong Kong brokers: unauthorised trades in Global Strategic Group" id="inc-hk-brokers-dec26">
+        <div class="chips"><span class="chip sev">High</span><span class="chip">Confidence: Medium</span><span class="chip">Update · Brokers · Hong Kong</span></div>
+        <h3>Hong Kong: losses near HK$100 million as regulators talk</h3>
+        <p class="ctx"><b>Background:</b> intruders have been using brokers' client accounts to place trades the clients never ordered.</p>
+        <dl>
+          <dt>New</dt><dd>Losses from cyber incidents at licensed firms this year are estimated at about HK$100 million ($12.8 million).<sup><a href="https://www.thestandard.com.hk/finance/article/352168/SFC-ramps-up-cybersecurity-push-as-HK-brokers-face-wave-of-attacks" target="_blank" rel="noopener">[49]</a></sup> The regulator, the SFC, is working with securities regulators in five other Asia-Pacific jurisdictions, not named, on ways to share cyber intelligence.<sup><a href="https://theprint.in/world/hong-kong-teams-up-with-asian-regulators-to-share-intel-on-cyber-threats/3134322/" target="_blank" rel="noopener">[50]</a></sup></dd>
+          <dt>Caution</dt><dd>This is still being explored, not a signed agreement, and a person familiar with it says it is not a direct response to these attacks.<sup><a href="https://theprint.in/world/hong-kong-teams-up-with-asian-regulators-to-share-intel-on-cyber-threats/3134322/" target="_blank" rel="noopener">[50]</a></sup></dd>
+          <dt>Why it matters</dt><dd><b>Tomorrow is the patching deadline. Confirm in writing that every Microsoft web server behind online trading is covered.</b></dd>
+        </dl>
+      </article>
+      <article class="incident high" data-incident="cegid-dec26" data-name="Cegid (France) banking platforms breach: Qonto and Thémis Banque" id="inc-cegid-dec26">
+        <div class="chips"><span class="chip sev">High</span><span class="chip">Confidence: Medium</span><span class="chip">Update · Banking supplier · France</span></div>
+        <h3>Cegid: small test payments seen on customer accounts</h3>
+        <p class="ctx"><b>Background:</b> Cegid's software passes statements and payment orders between banks and companies. Two of its platforms are offline after a break-in. Criminals often send tiny payments first to see whether an account works.</p>
+        <dl>
+          <dt>New</dt><dd>Qonto, the online business account provider, saw "low-value testing attempts" on a "very limited" number of accounts, made through the Cegid link. It would not say when, or whether any worked. About 3% of its customers, roughly 22,000, cannot use the link.<sup><a href="https://therecord.media/hackers-test-bank-accounts-after-cyberattack-on-french-accounting-firm" target="_blank" rel="noopener">[51]</a></sup></dd>
+          <dt>Status</dt><dd>No return date. Qonto says its own systems were not breached.<sup><a href="https://therecord.media/hackers-test-bank-accounts-after-cyberattack-on-french-accounting-firm" target="_blank" rel="noopener">[51]</a></sup></dd>
+          <dt>Why it matters</dt><dd>This suggests the intruder was trying to move money, not only to look. <b>Search for unusual very small payments from French business accounts since 20 December.</b></dd>
+        </dl>
+      </article>
+      <article class="incident high" data-incident="sompo-scala-dec26" data-name="Sompo Japan: survey supplier Scala breach (up to 27.57 million records)" id="inc-sompo-scala-dec26">
+        <div class="chips"><span class="chip sev">High</span><span class="chip">Confidence: Medium</span><span class="chip">Insurer · Japan · Supplier breach · New to this brief</span></div>
+        <h3>Sompo Japan: customer records exposed at a survey supplier</h3>
+        <p class="ctx"><b>Background:</b> Sompo Japan is a large property and casualty insurer. It collected survey answers through "i-entry", an online form service run by Scala Communications.</p>
+        <dl>
+          <dt>What happened</dt><dd>Scala says data was stolen on 4 December from a shared database serving eight client companies. Sompo published its count on 21 December. The total adds up maximum figures, so it is not a number of people.<sup><a href="https://www.esecurityplanet.com/threats/news-sompo-japan-vendor-breach-apac-japan/" target="_blank" rel="noopener">[52]</a></sup></dd>
+          <dt>Data</dt><dd>Names, contact details, birth dates and policy numbers. Some written answers may mention health. No bank or card details have been found so far, and no misuse is confirmed.<sup><a href="https://www.esecurityplanet.com/threats/news-sompo-japan-vendor-breach-apac-japan/" target="_blank" rel="noopener">[52]</a></sup></dd>
+          <dt>Why it matters</dt><dd>The same supplier was also breached in October.<sup><a href="https://www.esecurityplanet.com/threats/news-sompo-japan-vendor-breach-apac-japan/" target="_blank" rel="noopener">[52]</a></sup> <b>List the outside form and survey tools that hold your customers' data, and delete what is no longer needed.</b></dd>
+        </dl>
+      </article>
+      <article class="incident high" data-incident="grafana-dec26" data-name="Grafana SQL Expressions critical flaw (CVE-2026-142621)" id="inc-grafana-dec26">
+        <div class="chips"><span class="chip sev">High</span><span class="chip">Confidence: High</span><span class="chip">Vulnerability · Fix available · New to this brief</span></div>
+        <h3>Grafana: a read-only user may be able to take over the server</h3>
+        <p class="ctx"><b>Background:</b> Grafana turns technical data into live charts, and IT teams use it to watch over systems. The flaw is a "race condition": two tasks collide and corrupt the server's memory.</p>
+        <dl>
+          <dt>What it is</dt><dd>Rated 9.2 out of 10. Anyone allowed to view dashboards, or an anonymous visitor where that is permitted, could crash the server and possibly run their own code on it.<sup><a href="https://grafana.com/security/security-advisories/cve-2026-142621/" target="_blank" rel="noopener">[54]</a></sup> That second step has not been publicly shown to work.<sup><a href="https://thehackernews.com/2026/12/grafana-patches-critical-sql.html" target="_blank" rel="noopener">[53]</a></sup></dd>
+          <dt>Status</dt><dd>Published on 22 December. No attacks are known.<sup><a href="https://thehackernews.com/2026/12/grafana-patches-critical-sql.html" target="_blank" rel="noopener">[53]</a><a href="https://blog.ostorlab.co/grafana-sql-expressions-rce-cve-2026-142621.html" target="_blank" rel="noopener">[55]</a></sup></dd>
+          <dt>Why it matters</dt><dd>Grafana servers often hold passwords to the systems they monitor. <b>Upgrade to 13.4.1 or newer, or the matching fixed release, and turn off anonymous viewing.</b><sup><a href="https://blog.ostorlab.co/grafana-sql-expressions-rce-cve-2026-142621.html" target="_blank" rel="noopener">[55]</a></sup></dd>
+        </dl>
+      </article>
+      <article class="incident med" data-incident="india-banks-dec26" data-name="Indian bank cyber incidents: Bank of India Kenya, Kotak (Dec 2026)" id="inc-india-banks-dec26">
+        <div class="chips"><span class="chip sev">Medium</span><span class="chip">Confidence: Medium</span><span class="chip">Update · Banks · India</span></div>
+        <h3>India: one bank reports an attempt, another returns online</h3>
+        <p class="ctx"><b>Background:</b> several Indian banks have reported cyber incidents this month. In the largest, thieves moved about ₹92 crore (roughly $10 million) out of Bank of Maharashtra.</p>
+        <dl>
+          <dt>New</dt><dd>Punjab &amp; Sind Bank, which is state-owned, told stock exchanges on 22 December that it had detected an attempted cyber incident. It has found no loss and gave no details.<sup><a href="https://bfsi.eletsonline.com/punjab-sind-bank-cybersecurity-incident/" target="_blank" rel="noopener">[56]</a></sup></dd>
+          <dt>Conflicting</dt><dd>Indian Bank, another state-owned lender, restored internet banking early today after more than three days. One report quotes it describing a "huge volume of malicious traffic requests";<sup><a href="https://nationpress.com/business/indian-bank-net-banking-back-after-bot-attacks" target="_blank" rel="noopener">[57]</a></sup> another says it denies a cyberattack and calls the outage preventive work.<sup><a href="https://rmaindia.org/indian-bank-denies-cyberattack-attributes-service-disruption-to-security-maintenance/" target="_blank" rel="noopener">[58]</a></sup></dd>
+          <dt>Why it matters</dt><dd><b>Treat both as unconfirmed attacks, but expect Indian banks to pause services at short notice.</b></dd>
+        </dl>
+      </article>
+    </div>
+    <p class="meta" style="margin-top:10px">Also: Redis, which makes widely used database software, says passwords stolen in its 13–14 December breach have since been used to get into some of its systems; it has found no further affected customers.<sup><a href="https://thehackernews.com/2026/12/redis-confirms-stolen-credentials-were.html" target="_blank" rel="noopener">[59]</a></sup> Edenred Pay said today that some payment services are still down, with its next update due on 24 December.<sup><a href="https://status.edenredpay.com/" target="_blank" rel="noopener">[27]</a></sup> Ivanti's cloud help-desk service was still suspended at 15:02 UTC.<sup><a href="https://status.ivanticloud.com/incidents/7s1snlgcr914" target="_blank" rel="noopener">[43]</a></sup> Su Yuanmiao, accused of running a crypto-scam compound in Myanmar, has been extradited from Japan to the US; the charges are not proven.<sup><a href="https://therecord.media/alleged-scam-compound-boss-su-yuanmiao-extradited-to-us" target="_blank" rel="noopener">[60]</a></sup> We found no confirmation that Caixa Geral de Depósitos's app is back, and no new additions to CISA's exploited list today.</p>
+  </div>
   <div class="update">
     <h3>Update at 7:00 am ET, 23 December</h3>
     <ul>
@@ -706,6 +779,13 @@ header .briefnav .bp.on{background:#fff;color:var(--brand)}
     <dt>Sign-in logs</dt><dd>Records of who or what signed in, from where and when.</dd>
     <dt>Samba</dt><dd>Free software that lets Linux servers share files with Windows computers.</dd>
     <dt>Domain controller</dt><dd>The server that checks logins for a whole organisation. Control it and you control almost everything.</dd>
+    <dt>Client-money account</dt><dd>An account where a broker keeps customers' cash apart from its own.</dd>
+    <dt>Payment recall</dt><dd>A request asking the receiving bank to stop and return a payment.</dd>
+    <dt>Test payment</dt><dd>A tiny payment criminals make to check that an account or card works before trying a larger one.</dd>
+    <dt>Race condition</dt><dd>A software error where two tasks run at the same moment and interfere with each other.</dd>
+    <dt>Grafana</dt><dd>Software that turns technical data into live charts, used to monitor IT systems.</dd>
+    <dt>Malicious bot traffic</dt><dd>Floods of automated requests from many computers, used to guess logins or overwhelm a website.</dd>
+    <dt>Crore</dt><dd>An Indian unit meaning ten million.</dd>
   </dl>
 </section>
 
@@ -759,6 +839,19 @@ header .briefnav .bp.on{background:#fff;color:var(--brand)}
     <li>Samba, security advisory for CVE-2026-135113 (pre-authentication heap overflow in the AD DC LDAP server), Dec 2026 <span class="tag">Primary</span><br><a href="https://www.samba.org/samba/security/CVE-2026-135113.html" target="_blank" rel="noopener">samba.org/samba/security/CVE-2026-135113.html</a></li>
     <li>Dicker Data, "Cyber Security Incident Update", 21 Dec 2026 <span class="tag">Primary</span><br><a href="https://www.dickerdata.com.au/blog/cyber-security-incident-update" target="_blank" rel="noopener">dickerdata.com.au/blog/cyber-security-incident-update</a></li>
     <li>Executive Digest, "CGD deverá recuperar todos os serviços hoje após ciberataque que deixou clientes sem acesso à aplicação", 23 Dec 2026 <span class="tag">Secondary</span><br><a href="https://executivedigest.sapo.pt/cgd-devera-recuperar-todos-os-servicos-hoje-apos-ciberataque-que-deixou-clientes-sem-acesso-a-aplicacao/" target="_blank" rel="noopener">executivedigest.sapo.pt/cgd-devera-recuperar-todos-os-servicos-hoje-apos-ciberataque-que-deixou-clientes-sem-acesso-a-aplicacao/</a></li>
+    <li>Waton Financial Limited, "Form 6-K, filed with the US SEC", 23 Dec 2026 <span class="tag">Primary</span><br><a href="https://www.sec.gov/Archives/edgar/data/0001987363/000114036126049306/ef20088407_6k.htm" target="_blank" rel="noopener">sec.gov/Archives/edgar/data/0001987363/000114036126049306/ef20088407_6k.htm</a></li>
+    <li>The Standard (Hong Kong), "SFC ramps up cybersecurity push as HK brokers face wave of attacks", 23 Dec 2026 <span class="tag">Secondary</span><br><a href="https://www.thestandard.com.hk/finance/article/352168/SFC-ramps-up-cybersecurity-push-as-HK-brokers-face-wave-of-attacks" target="_blank" rel="noopener">thestandard.com.hk/finance/article/352168/SFC-ramps-up-cybersecurity-push-as-HK-brokers-face-wave-of-attacks</a></li>
+    <li>Bloomberg via ThePrint, "Hong Kong teams up with Asian regulators to share intel on cyber threats", 23 Dec 2026 <span class="tag">Secondary</span><br><a href="https://theprint.in/world/hong-kong-teams-up-with-asian-regulators-to-share-intel-on-cyber-threats/3134322/" target="_blank" rel="noopener">theprint.in/world/hong-kong-teams-up-with-asian-regulators-to-share-intel-on-cyber-threats/3134322/</a></li>
+    <li>The Record, "Hackers test bank accounts after cyberattack on French accounting software firm", 23 Dec 2026 <span class="tag">Secondary</span><br><a href="https://therecord.media/hackers-test-bank-accounts-after-cyberattack-on-french-accounting-firm" target="_blank" rel="noopener">therecord.media/hackers-test-bank-accounts-after-cyberattack-on-french-accounting-firm</a></li>
+    <li>eSecurity Planet, "Sompo Japan Vendor Breach: Up to 27.57M Records at Risk", Dec 2026 <span class="tag">Secondary</span><br><a href="https://www.esecurityplanet.com/threats/news-sompo-japan-vendor-breach-apac-japan/" target="_blank" rel="noopener">esecurityplanet.com/threats/news-sompo-japan-vendor-breach-apac-japan/</a></li>
+    <li>The Hacker News, "Grafana Patches Critical SQL Expressions Flaw That Could Let Viewers Execute Arbitrary Code", 23 Dec 2026 <span class="tag">Secondary</span><br><a href="https://thehackernews.com/2026/12/grafana-patches-critical-sql.html" target="_blank" rel="noopener">thehackernews.com/2026/12/grafana-patches-critical-sql.html</a></li>
+    <li>Grafana Labs, security advisory for CVE-2026-142621, 22 Dec 2026 <span class="tag">Primary</span><br><a href="https://grafana.com/security/security-advisories/cve-2026-142621/" target="_blank" rel="noopener">grafana.com/security/security-advisories/cve-2026-142621/</a></li>
+    <li>Ostorlab, "Grafana SQL Expressions RCE, Fixed in 13.4.1 (CVE-2026-142621)", Dec 2026 <span class="tag">Secondary</span><br><a href="https://blog.ostorlab.co/grafana-sql-expressions-rce-cve-2026-142621.html" target="_blank" rel="noopener">blog.ostorlab.co/grafana-sql-expressions-rce-cve-2026-142621.html</a></li>
+    <li>Elets BFSI, "Punjab &amp; Sind Bank Reports Cyber Incident Attempt", 23 Dec 2026 <span class="tag">Secondary</span><br><a href="https://bfsi.eletsonline.com/punjab-sind-bank-cybersecurity-incident/" target="_blank" rel="noopener">bfsi.eletsonline.com/punjab-sind-bank-cybersecurity-incident/</a></li>
+    <li>NationPress, "Indian Bank restores net banking after bot-based cyberattacks", 23 Dec 2026 <span class="tag">Secondary</span><br><a href="https://nationpress.com/business/indian-bank-net-banking-back-after-bot-attacks" target="_blank" rel="noopener">nationpress.com/business/indian-bank-net-banking-back-after-bot-attacks</a></li>
+    <li>RMA India, "Indian Bank Denies Cyberattack, Attributes Service Disruption to Security Maintenance", 23 Dec 2026 <span class="tag">Secondary</span><br><a href="https://rmaindia.org/indian-bank-denies-cyberattack-attributes-service-disruption-to-security-maintenance/" target="_blank" rel="noopener">rmaindia.org/indian-bank-denies-cyberattack-attributes-service-disruption-to-security-maintenance/</a></li>
+    <li>The Hacker News, "Redis Confirms Stolen Credentials Were Used to Gain Unauthorized Access After Breach", 23 Dec 2026 <span class="tag">Secondary</span><br><a href="https://thehackernews.com/2026/12/redis-confirms-stolen-credentials-were.html" target="_blank" rel="noopener">thehackernews.com/2026/12/redis-confirms-stolen-credentials-were.html</a></li>
+    <li>The Record, "Suspected scam compound boss extradited to US from Japan", 23 Dec 2026 <span class="tag">Secondary</span><br><a href="https://therecord.media/alleged-scam-compound-boss-su-yuanmiao-extradited-to-us" target="_blank" rel="noopener">therecord.media/alleged-scam-compound-boss-su-yuanmiao-extradited-to-us</a></li>
   </ol>
   <p class="meta" style="margin-top:10px">Automated open-source intelligence; verify before acting.</p>
 </section>
