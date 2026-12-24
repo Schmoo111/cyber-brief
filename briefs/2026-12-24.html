@@ -301,7 +301,7 @@ header .briefnav .bp.on{background:#fff;color:var(--brand)}
   <span class="eyebrow">Daily threat intelligence · Global banking</span>
   <h1>Cyber Brief</h1>
   <p class="dateline">Thursday 24 December 2026 · Edition 37</p>
-  <div class="meta headmeta">Compiled ~05:55 UTC; covers roughly 23–24 Dec. <details class="more"><summary>More</summary><p>Built from live web search. Technical terms are explained in the glossary at the end.</p></details></div>
+  <div class="meta headmeta">Compiled ~05:55 UTC; covers roughly 23–24 Dec. <details class="more"><summary>More</summary><p>Built from live web search. Technical terms are explained in the glossary at the end. · Updated 7:00 am ET</p></details></div>
 <nav class="briefnav" aria-label="Briefs"><span class="bp on" aria-current="page">Cyber</span><a class="bp" href="https://ai.availabiliti.com/" target="_blank" rel="noopener">AI</a><a class="bp" href="https://pqc.availabiliti.com/" target="_blank" rel="noopener">PQC</a></nav></header>
 <div class="player" role="region" aria-label="Audio briefing" data-date="2026-12-24" data-base="../" data-voices="emma,boss" data-voice="emma">
   <div class="lbl"><strong>Listen to the brief</strong><span id="dur">Spoken summary</span></div>
@@ -348,6 +348,53 @@ header .briefnav .bp.on{background:#fff;color:var(--brand)}
 })();
 </script>
 
+<section class="latest">
+  <h2>Latest updates</h2>
+  <div class="update">
+    <h3>Update at 7:00 am ET, 24 December</h3>
+    <ul>
+      <li><strong>Microsoft has warned of a flaw in Windows file sharing that has no fix yet.</strong> It affects Windows 11 and recent Windows Server versions. No attacks are known.<sup><a href="https://thehackernews.com/2026/12/microsoft-warns-of-unpatched-smb-flaw.html" target="_blank" rel="noopener">[38]</a></sup></li>
+      <li><strong>Maybank, a major Malaysian bank, has closed its personal banking website until 26 December</strong> as a precaution. Its app still works.<sup><a href="https://soyacincau.com/2026/12/24/maybank2u-is-currently-down-until-this-weekend-mae-app-still-works/" target="_blank" rel="noopener">[40]</a></sup></li>
+      <li><strong>Two banks in Malta went offline overnight and are back.</strong> Services had been suspended after reports of attempted attacks.<sup><a href="https://tvmnews.mt/en/news/bov-and-aps-restore-online-services-following-cyber-attacks/" target="_blank" rel="noopener">[44]</a></sup></li>
+      <li><strong>Fidelity International’s stolen data came from an outside supplier’s email platform,</strong> according to The Telegraph.<sup><a href="https://www.yahoo.com/news/world/articles/1-2-million-fidelity-customers-110510274.html" target="_blank" rel="noopener">[45]</a></sup></li>
+    </ul>
+    <div class="incidents">
+      <article class="incident high" data-incident="smb-signing-dec26" data-name="Windows SMB signing flaw, unpatched (CVE-2026-126983)" id="inc-smb-signing-dec26">
+        <div class="chips"><span class="chip sev">High</span><span class="chip">Confidence: High</span><span class="chip">Vulnerability · No Windows fix yet · Not known to be exploited</span></div>
+        <h3>Windows file sharing: the tamper-proof seal can be forged</h3>
+        <p class="ctx"><b>Background:</b> SMB is the system Windows computers use to share files across an office network. “Signing” puts a digital seal on each message, so nobody can alter it on the way.</p>
+        <dl>
+          <dt>How it works</dt><dd>One type of seal can reuse a number that should be used only once. An attacker who can already intercept the traffic can then work out how to forge the seal. They could then read, change or delete files the signed-in user can reach.<sup><a href="https://thehackernews.com/2026/12/microsoft-warns-of-unpatched-smb-flaw.html" target="_blank" rel="noopener">[38]</a></sup></dd>
+          <dt>Affected</dt><dd>Windows 11 (versions 23H2 to 26H2) and Windows Server 2022 and 2025.<sup><a href="https://thehackernews.com/2026/12/microsoft-warns-of-unpatched-smb-flaw.html" target="_blank" rel="noopener">[38]</a></sup> Samba, free software that does the same job on Linux, is affected too, but has had a fix since 10 December.<sup><a href="https://www.samba.org/samba/security/CVE-2026-126983.html" target="_blank" rel="noopener">[39]</a></sup></dd>
+          <dt>Status</dt><dd>CVE-2026-126983 is rated 7.4 out of 10. Microsoft published its warning on 23 December, says attacks are less likely, and has given no date for a fix.<sup><a href="https://thehackernews.com/2026/12/microsoft-warns-of-unpatched-smb-flaw.html" target="_blank" rel="noopener">[38]</a></sup></dd>
+          <dt>Why it matters</dt><dd>File sharing runs through almost every bank, but an attacker must first be inside the network path. <b>Ask your teams to test Microsoft’s temporary options, starting with requiring encryption for file sharing, and to upgrade Samba now. Some options slow systems or lock out old devices, so avoid a rushed change.</b></dd>
+        </dl>
+      </article>
+      <article class="incident med" data-incident="malaysia-banks-dec26" data-name="Malaysia: banks restrict online access as national cyber alert rises" id="inc-malaysia-banks-dec26">
+        <div class="chips"><span class="chip sev">Medium</span><span class="chip">Confidence: Medium</span><span class="chip">Banks · Malaysia · Precaution</span></div>
+        <h3>Malaysia: Maybank shuts its website through Christmas</h3>
+        <p class="ctx"><b>Background:</b> Maybank2u is Maybank’s website for personal customers. Malaysia raised its national cyber threat level today to “Caution”, the third of five steps.<sup><a href="https://www.malaymail.com/news/malaysia/2026/12/23/malaysias-cyber-threat-alert-what-waspada-means-for-online-banking-atm-services-and-your-money/248153" target="_blank" rel="noopener">[42]</a></sup></p>
+        <dl>
+          <dt>Bank said</dt><dd>The site is closed until 8 am on Saturday 26 December as a “precautionary safeguard”. The app, cash machines and branches work normally.<sup><a href="https://soyacincau.com/2026/12/24/maybank2u-is-currently-down-until-this-weekend-mae-app-still-works/" target="_blank" rel="noopener">[40]</a></sup> One report says nightly closures will follow until 4 January.<sup><a href="https://my.headtopics.com/news/maybank-extends-maybank2u-web-shutdown-through-christmas-91010342" target="_blank" rel="noopener">[41]</a></sup></dd>
+          <dt>Others</dt><dd>The same report says Public Bank and Bank Islam have blocked app or online access from abroad (Unverified).<sup><a href="https://my.headtopics.com/news/maybank-extends-maybank2u-web-shutdown-through-christmas-91010342" target="_blank" rel="noopener">[41]</a></sup> Since 19 December, Malaysian banks have capped instant transfers at RM10,000 each.<sup><a href="https://www.malaymail.com/news/malaysia/2026/12/23/malaysias-cyber-threat-alert-what-waspada-means-for-online-banking-atm-services-and-your-money/248153" target="_blank" rel="noopener">[42]</a></sup></dd>
+          <dt>Not known</dt><dd>No attack on Maybank has been confirmed. Officials deny online claims that banking apps will be suspended or accounts frozen.<sup><a href="https://www.malaymail.com/news/malaysia/2026/12/23/malaysias-cyber-threat-alert-what-waspada-means-for-online-banking-atm-services-and-your-money/248153" target="_blank" rel="noopener">[42]</a></sup></dd>
+          <dt>Why it matters</dt><dd>Criminals are already sending fake “account locked” messages and fake security apps.<sup><a href="https://www.malaymail.com/news/malaysia/2026/12/23/malaysias-cyber-threat-alert-what-waspada-means-for-online-banking-atm-services-and-your-money/248153" target="_blank" rel="noopener">[42]</a></sup> <b>If you have staff, clients or payments in Malaysia, plan for lower transfer limits and overseas access blocks.</b></dd>
+        </dl>
+      </article>
+      <article class="incident med" data-incident="malta-banks-dec26" data-name="Malta: Bank of Valletta and APS Bank online services suspended" id="inc-malta-banks-dec26">
+        <div class="chips"><span class="chip sev">Medium</span><span class="chip">Confidence: Medium</span><span class="chip">Banks · Malta</span></div>
+        <h3>Malta: two banks lose online services overnight</h3>
+        <p class="ctx"><b>Background:</b> Bank of Valletta and APS Bank are both Maltese retail banks. Nothing links this to the other bank outages in this brief.</p>
+        <dl>
+          <dt>What happened</dt><dd>Bank of Valletta customers lost internet and mobile banking on Wednesday. APS then switched its own services off overnight as a precaution.<sup><a href="https://newsbook.com.mt/en/bov-and-aps-experience-disruptions-amid-cyber-threat-concerns/" target="_blank" rel="noopener">[43]</a></sup> Both were back this morning, except bill payments at APS.<sup><a href="https://tvmnews.mt/en/news/bov-and-aps-restore-online-services-following-cyber-attacks/" target="_blank" rel="noopener">[44]</a></sup></dd>
+          <dt>Sources differ</dt><dd>Malta’s national broadcaster says the services were suspended after reports of attempted cyberattacks.<sup><a href="https://tvmnews.mt/en/news/bov-and-aps-restore-online-services-following-cyber-attacks/" target="_blank" rel="noopener">[44]</a></sup> Another outlet says Bank of Valletta gave no reason.<sup><a href="https://newsbook.com.mt/en/bov-and-aps-experience-disruptions-amid-cyber-threat-concerns/" target="_blank" rel="noopener">[43]</a></sup></dd>
+          <dt>Why it matters</dt><dd>The Malta Bankers’ Association has advised households to keep a moderate amount of cash at home, and stressed that deposits are not at risk.<sup><a href="https://newsbook.com.mt/en/bov-and-aps-experience-disruptions-amid-cyber-threat-concerns/" target="_blank" rel="noopener">[43]</a></sup> <b>Agree your own wording on this now.</b></dd>
+        </dl>
+      </article>
+    </div>
+    <p class="meta" style="margin-top:10px">Also: The Telegraph puts about 956,000 Fidelity investment accounts and almost 222,000 personal pensions potentially at risk, based on figures on the company’s website. Fidelity has not confirmed a number.<sup><a href="https://www.yahoo.com/news/world/articles/1-2-million-fidelity-customers-110510274.html" target="_blank" rel="noopener">[45]</a></sup> European agencies say three critical flaws in Trellix HX, a security product that watches computers for attacks, are all being exploited; apply the fixes and check for an earlier break-in.<sup><a href="https://thehackernews.com/2026/12/attackers-exploit-3-critical-trellix-hx.html" target="_blank" rel="noopener">[46]</a></sup> Ivanti’s cloud help-desk service was still suspended at 08:29 UTC.<sup><a href="https://status.ivanticloud.com/incidents/7s1snlgcr914" target="_blank" rel="noopener">[23]</a></sup> We found no result yet from Hong Kong’s court hearing or patching deadline.</p>
+  </div>
+</section>
 <section>
   <h2><span class="n">1</span>Top line</h2>
   <ul>
@@ -628,6 +675,10 @@ header .briefnav .bp.on{background:#fff;color:var(--brand)}
     <dt>Grafana</dt><dd>Software that turns technical data into live charts, used to monitor IT systems.</dd>
     <dt>Movable Type</dt><dd>Software for publishing websites, widely used in Japan.</dd>
     <dt>Ask to Buy / purchase approval</dt><dd>A setting that sends a child's app or purchase request to a parent to approve.</dd>
+    <dt>SMB (Windows file sharing)</dt><dd>The system Windows computers use to share files and printers across a network.</dd>
+    <dt>Signing (SMB signing)</dt><dd>A digital seal on each message that shows if it has been altered on the way.</dd>
+    <dt>Samba</dt><dd>Free software that lets Linux servers share files with Windows computers.</dd>
+    <dt>Endpoint security</dt><dd>Software on laptops and servers that watches for signs of an attack.</dd>
   </dl>
 </section>
 
@@ -671,6 +722,15 @@ header .briefnav .bp.on{background:#fff;color:var(--brand)}
     <li>Apple Support, "Approve what your child can purchase and download with Ask to Buy", undated <span class="tag">Primary</span><br><a href="https://support.apple.com/en-us/105055" target="_blank" rel="noopener">support.apple.com/en-us/105055</a></li>
     <li>Google, "Google Play Help: Purchase approvals on Google Play", undated <span class="tag">Primary</span><br><a href="https://support.google.com/googleplay/answer/7039872?hl=en" target="_blank" rel="noopener">support.google.com/googleplay/answer/7039872?hl=en</a></li>
     <li>Google, "Google Play Help: Purchase verification for Google Play", undated <span class="tag">Primary</span><br><a href="https://support.google.com/googleplay/answer/1626831?hl=en" target="_blank" rel="noopener">support.google.com/googleplay/answer/1626831?hl=en</a></li>
+    <li>The Hacker News, "Microsoft Warns of Unpatched SMB Flaw That Defeats Signing in Windows 11 and Windows Server", 24 Dec 2026 <span class="tag">Secondary</span><br><a href="https://thehackernews.com/2026/12/microsoft-warns-of-unpatched-smb-flaw.html" target="_blank" rel="noopener">thehackernews.com/2026/12/microsoft-warns-of-unpatched-smb-flaw.html</a></li>
+    <li>Samba, "Security advisory for CVE-2026-126983: AES-128-GMAC nonce reuse", 10 Dec 2026 <span class="tag">Primary</span><br><a href="https://www.samba.org/samba/security/CVE-2026-126983.html" target="_blank" rel="noopener">samba.org/samba/security/CVE-2026-126983.html</a></li>
+    <li>SoyaCincau, "Maybank2u is currently down until this weekend, MAE app still works", 24 Dec 2026 <span class="tag">Secondary</span><br><a href="https://soyacincau.com/2026/12/24/maybank2u-is-currently-down-until-this-weekend-mae-app-still-works/" target="_blank" rel="noopener">soyacincau.com/2026/12/24/maybank2u-is-currently-down-until-this-weekend-mae-app-still-works/</a></li>
+    <li>Headtopics (aggregated news report), "Maybank Extends Maybank2u Web Shutdown Through Christmas Amid Rising Cyber Threats", 24 Dec 2026 <span class="tag">Secondary</span><br><a href="https://my.headtopics.com/news/maybank-extends-maybank2u-web-shutdown-through-christmas-91010342" target="_blank" rel="noopener">my.headtopics.com/news/maybank-extends-maybank2u-web-shutdown-through-christmas-91010342</a></li>
+    <li>Malay Mail, "Malaysia’s cyber threat alert: What ‘Waspada’ means for online banking, ATM services, and your money", 23 Dec 2026 <span class="tag">Secondary</span><br><a href="https://www.malaymail.com/news/malaysia/2026/12/23/malaysias-cyber-threat-alert-what-waspada-means-for-online-banking-atm-services-and-your-money/248153" target="_blank" rel="noopener">malaymail.com/news/malaysia/2026/12/23/malaysias-cyber-threat-alert-what-waspada-means-for-online-banking-atm-services-and-your-money/248153</a></li>
+    <li>Newsbook, "BOV and APS experience disruptions amid cyber threat concerns", 24 Dec 2026 <span class="tag">Secondary</span><br><a href="https://newsbook.com.mt/en/bov-and-aps-experience-disruptions-amid-cyber-threat-concerns/" target="_blank" rel="noopener">newsbook.com.mt/en/bov-and-aps-experience-disruptions-amid-cyber-threat-concerns/</a></li>
+    <li>TVM News, "BOV and APS restore online services following cyber attacks", 24 Dec 2026 <span class="tag">Secondary</span><br><a href="https://tvmnews.mt/en/news/bov-and-aps-restore-online-services-following-cyber-attacks/" target="_blank" rel="noopener">tvmnews.mt/en/news/bov-and-aps-restore-online-services-following-cyber-attacks/</a></li>
+    <li>The Telegraph via Yahoo, "1.2 million Fidelity customers’ details at risk after cyberattack", 23 Dec 2026 <span class="tag">Secondary</span><br><a href="https://www.yahoo.com/news/world/articles/1-2-million-fidelity-customers-110510274.html" target="_blank" rel="noopener">yahoo.com/news/world/articles/1-2-million-fidelity-customers-110510274.html</a></li>
+    <li>The Hacker News, "Attackers Exploit 3 Critical Trellix HX Flaws, Including a CVSS 10.0 Command Execution Flaw", 24 Dec 2026 <span class="tag">Secondary</span><br><a href="https://thehackernews.com/2026/12/attackers-exploit-3-critical-trellix-hx.html" target="_blank" rel="noopener">thehackernews.com/2026/12/attackers-exploit-3-critical-trellix-hx.html</a></li>
   </ol>
   <p class="meta" style="margin-top:10px">Automated open-source intelligence; verify before acting.</p>
 </section>
