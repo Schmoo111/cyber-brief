@@ -301,7 +301,7 @@ header .briefnav .bp.on{background:#fff;color:var(--brand)}
   <span class="eyebrow">Daily threat intelligence · Global banking</span>
   <h1>Cyber Brief</h1>
   <p class="dateline">Friday 25 December 2026 · Edition 38</p>
-  <div class="meta headmeta">Compiled ~05:55 UTC; covers roughly 24–25 Dec. <details class="more"><summary>More</summary><p>Built from live web search. Technical terms are explained in the glossary at the end.</p></details></div>
+  <div class="meta headmeta">Compiled ~05:55 UTC; covers roughly 24–25 Dec. <details class="more"><summary>More</summary><p>Built from live web search. Technical terms are explained in the glossary at the end. · Updated 7:00 am ET</p></details></div>
 <nav class="briefnav" aria-label="Briefs"><span class="bp on" aria-current="page">Cyber</span><a class="bp" href="https://ai.availabiliti.com/" target="_blank" rel="noopener">AI</a><a class="bp" href="https://pqc.availabiliti.com/" target="_blank" rel="noopener">PQC</a></nav></header>
 <div class="player" role="region" aria-label="Audio briefing" data-date="2026-12-25" data-base="../" data-voices="emma,boss" data-voice="emma">
   <div class="lbl"><strong>Listen to the brief</strong><span id="dur">Spoken summary</span></div>
@@ -348,6 +348,74 @@ header .briefnav .bp.on{background:#fff;color:var(--brand)}
 })();
 </script>
 
+<section class="latest">
+  <h2>Latest updates</h2>
+  <div class="update">
+    <h3>Update at 7:00 am ET, 25 December</h3>
+    <ul>
+      <li><strong>Hackers broke into several banks in Cambodia and moved customers’ money.</strong> QR transfers between banks are now capped at about $500.<sup><a href="https://www.nationthailand.com/business/banking-finance/40075049" target="_blank" rel="noopener">[33]</a></sup></li>
+      <li><strong>DIAS, which carries payments between Greece’s banks, has leaked names, tax numbers and account numbers.</strong> It says no money was taken.<sup><a href="https://en.rua.gr/2026/12/24/cyberattack-on-dias-in-greece-tax-numbers-iban-and-telephone-numbers-leaked/" target="_blank" rel="noopener">[35]</a></sup></li>
+      <li><strong>Google found a year-old backdoor in a standard Linux tool.</strong> Mainstream long-term versions of Debian and Ubuntu are not affected.<sup><a href="https://www.openwall.com/lists/oss-security/2026/12/24/12" target="_blank" rel="noopener">[36]</a><a href="https://www.tenable.com/blog/cve-2026-159651-frequently-asked-questions-about-the-anacron-supply-chain-backdoor" target="_blank" rel="noopener">[39]</a></sup></li>
+      <li><strong>The project behind Temurin, a widely used version of Java, had its publishing keys exposed.</strong> Pause updates from it for now.<sup><a href="https://thehackernews.com/2026/12/leaked-adoptium-key-used-to-sign.html" target="_blank" rel="noopener">[40]</a><a href="https://www.stepsecurity.io/blog/adoptium-ci-compromise-bot-accounts-release-secrets-azure-temurin" target="_blank" rel="noopener">[41]</a></sup></li>
+    </ul>
+    <div class="incidents">
+      <article class="incident high" data-incident="cambodia-banks-dec26" data-name="Cambodia: several banks breached, QR transfers capped" id="inc-cambodia-banks-dec26">
+        <div class="chips"><span class="chip sev">High</span><span class="chip">Confidence: Medium</span><span class="chip">Banks · Cambodia · New to this brief</span></div>
+        <h3>Cambodia: hackers took over several banks’ systems and customer accounts</h3>
+        <p class="ctx"><b>Background:</b> the National Bank of Cambodia is the central bank. KHQR is the country’s shared QR-code payment system.</p>
+        <dl>
+          <dt>What happened</dt><dd>The governor, Chea Serey, said on Thursday that fraudsters took control of several banks’ IT systems and of customer accounts. They sent money through accomplices’ accounts at other banks, then withdrew it as cash.<sup><a href="https://www.nationthailand.com/business/banking-finance/40075049" target="_blank" rel="noopener">[33]</a></sup></dd>
+          <dt>Action</dt><dd>From today until about 8 January, each QR transfer between banks is capped at 2 million riel (about $500). Larger sums can be sent at a branch.<sup><a href="https://www.nationthailand.com/business/banking-finance/40075049" target="_blank" rel="noopener">[33]</a><a href="https://cryptobriefing.com/cambodia-caps-bank-transfers-after-hack/" target="_blank" rel="noopener">[34]</a></sup></dd>
+          <dt>Not known</dt><dd>Which banks were hit, and how much was taken.<sup><a href="https://www.nationthailand.com/business/banking-finance/40075049" target="_blank" rel="noopener">[33]</a></sup></dd>
+          <dt>Why it matters</dt><dd>It resembles Bangladesh, though no link is reported. <b>Watch for accounts that receive several transfers and empty quickly.</b></dd>
+        </dl>
+      </article>
+      <article class="incident high" data-incident="dias-greece-dec26" data-name="DIAS (Greece) interbank payment operator data leak" id="inc-dias-greece-dec26">
+        <div class="chips"><span class="chip sev">High</span><span class="chip">Confidence: Medium</span><span class="chip">Payment infrastructure · Greece · New to this brief</span></div>
+        <h3>Greece: the company that links the banks’ payments has leaked customer data</h3>
+        <p class="ctx"><b>Background:</b> DIAS moves payments between Greek banks, including instant ones. It handled about 540 million transactions in 2025, and holds no customer money.<sup><a href="https://en.rua.gr/2026/12/24/cyberattack-on-dias-in-greece-tax-numbers-iban-and-telephone-numbers-leaked/" target="_blank" rel="noopener">[35]</a></sup></p>
+        <dl>
+          <dt>Company said</dt><dd>It found the attack on 21 December and announced it on 24 December. Names, mobile numbers, tax numbers and account numbers (IBANs) leaked. It calls the leak limited, and says no money was taken and payments ran normally. It says the attackers used AI tools.<sup><a href="https://en.rua.gr/2026/12/24/cyberattack-on-dias-in-greece-tax-numbers-iban-and-telephone-numbers-leaked/" target="_blank" rel="noopener">[35]</a></sup></dd>
+          <dt>Not known</dt><dd>How many people are affected, and how the attackers got in.</dd>
+          <dt>Why it matters</dt><dd>Together, these details make a scam call very convincing. <b>Warn customers in Greece, and watch for unusual direct debit requests.</b></dd>
+        </dl>
+      </article>
+      <article class="incident high" data-incident="anacron-backdoor-dec26" data-name="anacron Linux backdoor in Debian, Ubuntu 26.10 and Kali (CVE-2026-159651)" id="inc-anacron-backdoor-dec26">
+        <div class="chips"><span class="chip sev">High</span><span class="chip">Confidence: High</span><span class="chip">Supply chain · Linux · Not known to be exploited</span></div>
+        <h3>Linux: a hidden backdoor sat in a standard tool for a year</h3>
+        <p class="ctx"><b>Background:</b> Linux runs most servers; Debian and Ubuntu are popular free versions of it. Anacron is a small tool in them that runs scheduled jobs. A backdoor is a secret way in, planted on purpose.</p>
+        <dl>
+          <dt>What happened</dt><dd>Google’s security team found code, added in December 2025 as part of a supposed bug fix, that runs one specific hidden file with full control of the computer. The attacker must first get that file onto the machine.<sup><a href="https://www.openwall.com/lists/oss-security/2026/12/24/12" target="_blank" rel="noopener">[36]</a></sup></dd>
+          <dt>Affected</dt><dd>Debian’s test versions, Ubuntu 26.10 and Kali, a version used by security testers. The mainstream long-term releases, Debian 12 and 13 and Ubuntu 24.04 and 26.04, are <b>not</b> affected.<sup><a href="https://security-tracker.debian.org/tracker/CVE-2026-159651" target="_blank" rel="noopener">[37]</a><a href="https://ubuntu.com/security/CVE-2026-159651" target="_blank" rel="noopener">[38]</a><a href="https://www.tenable.com/blog/cve-2026-159651-frequently-asked-questions-about-the-anacron-supply-chain-backdoor" target="_blank" rel="noopener">[39]</a></sup></dd>
+          <dt>Status</dt><dd>Debian has removed the code. Ubuntu’s fix for 26.10 was still in progress when we checked.<sup><a href="https://security-tracker.debian.org/tracker/CVE-2026-159651" target="_blank" rel="noopener">[37]</a><a href="https://ubuntu.com/security/CVE-2026-159651" target="_blank" rel="noopener">[38]</a></sup> Google reports no attacks. Who planted it, and what the file would do, are unknown.<sup><a href="https://www.tenable.com/blog/cve-2026-159651-frequently-asked-questions-about-the-anacron-supply-chain-backdoor" target="_blank" rel="noopener">[39]</a></sup></dd>
+          <dt>Why it matters</dt><dd>Developers’ and testers’ machines are the likeliest to be affected. <b>Search for anacron versions 2.3-46 to 2.3-53, and upgrade to 2.3-53.1 or your supplier’s fix.</b> Updating does not show whether the backdoor was used.</dd>
+        </dl>
+      </article>
+      <article class="incident high" data-incident="adoptium-temurin-dec26" data-name="Eclipse Adoptium (Temurin Java) build-system compromise" id="inc-adoptium-temurin-dec26">
+        <div class="chips"><span class="chip sev">High</span><span class="chip">Confidence: Medium</span><span class="chip">Supply chain · Java</span></div>
+        <h3>Java: the makers of Temurin lost control of publishing keys</h3>
+        <p class="ctx"><b>Background:</b> Java is a programming language many bank systems are written in. Eclipse Adoptium is the project behind Temurin, a widely used free version of it.</p>
+        <dl>
+          <dt>What happened</dt><dd>On 24 December, someone using two of the project’s automated accounts exposed passwords and keys in public logs. For about four minutes, they also pointed one Temurin 17 download listing at an outside address.<sup><a href="https://thehackernews.com/2026/12/leaked-adoptium-key-used-to-sign.html" target="_blank" rel="noopener">[40]</a><a href="https://www.stepsecurity.io/blog/adoptium-ci-compromise-bot-accounts-release-secrets-azure-temurin" target="_blank" rel="noopener">[41]</a></sup></dd>
+          <dt>Status</dt><dd>Adoptium says it has replaced the exposed secrets and taken its download service (API) offline, with no return date.<sup><a href="https://thehackernews.com/2026/12/leaked-adoptium-key-used-to-sign.html" target="_blank" rel="noopener">[40]</a></sup> Researchers found no altered Temurin release files.<sup><a href="https://thehackernews.com/2026/12/leaked-adoptium-key-used-to-sign.html" target="_blank" rel="noopener">[40]</a><a href="https://www.stepsecurity.io/blog/adoptium-ci-compromise-bot-accounts-release-secrets-azure-temurin" target="_blank" rel="noopener">[41]</a></sup></dd>
+          <dt>Not known</dt><dd>Whether anyone received the altered link. Some changes were labelled an “authorized pentest” (an agreed test attack); nobody has confirmed that.<sup><a href="https://thehackernews.com/2026/12/leaked-adoptium-key-used-to-sign.html" target="_blank" rel="noopener">[40]</a><a href="https://www.stepsecurity.io/blog/adoptium-ci-compromise-bot-accounts-release-secrets-azure-temurin" target="_blank" rel="noopener">[41]</a></sup></dd>
+          <dt>Why it matters</dt><dd>Software builds that fetch Temurin may fail. <b>Pause updates from packages.adoptium.net until the project gives the all-clear, and check the signature on any copy downloaded since 24 December.</b><sup><a href="https://www.stepsecurity.io/blog/adoptium-ci-compromise-bot-accounts-release-secrets-azure-temurin" target="_blank" rel="noopener">[41]</a></sup></dd>
+        </dl>
+      </article>
+      <article class="incident med" data-incident="japan-mynaportal-dec26" data-name="Japan My Number Portal application system breach (about 300,000 people)" id="inc-japan-mynaportal-dec26">
+        <div class="chips"><span class="chip sev">Medium</span><span class="chip">Confidence: High</span><span class="chip">Government · Japan</span></div>
+        <h3>Japan: government portal breach may expose 300,000 people</h3>
+        <p class="ctx"><b>Background:</b> the My Number Portal is where people in Japan apply for public services online. My Number is the 12-digit national ID.</p>
+        <dl>
+          <dt>Agency said</dt><dd>The Digital Agency, which runs it, found the intrusion on 19 December and announced it today. Names and addresses of about 300,000 people may have leaked, with about 11,000 bank account numbers and 9,000 ID numbers. It has seen no misuse.<sup><a href="https://www.digital.go.jp/press/20261225_01" target="_blank" rel="noopener">[42]</a></sup></dd>
+          <dt>Status</dt><dd>Applications are offline until January at the earliest. The way in has not been disclosed.<sup><a href="https://www.digital.go.jp/press/20261225_01" target="_blank" rel="noopener">[42]</a></sup></dd>
+          <dt>Why it matters</dt><dd><b>Do not accept these details alone as proof of identity.</b></dd>
+        </dl>
+      </article>
+    </div>
+    <p class="meta" style="margin-top:10px">Also: <b>France</b> has suspended online payment of traffic fines. A hacker claims to have posted 2.7 million fine records, some with partial card numbers; the ministry says no personal data is involved.<sup><a href="https://www.ici.fr/infos/faits-divers-justice/suspicion-de-cyberattaque-du-systeme-de-traitement-des-contraventions-l-acces-au-site-suspendu-5305568" target="_blank" rel="noopener">[43]</a><a href="https://www.lemondeinformatique.fr/cybersecurite-conformite/amendes-gouv-fr-un-pirate-revendique-la-fuite-de-2-7-millions-d-amendes-et-de-donnees-bancaires" target="_blank" rel="noopener">[44]</a></sup> <b>BNP Paribas Factor</b>, the French bank’s invoice-finance arm, closed its client portal after unusual activity. It has not called this an attack.<sup><a href="https://www.lemondeinformatique.fr/cybersecurite-conformite/bnp-paribas-factor-suspend-son-portail-apres-la-detection-d-operations-inhabituelles" target="_blank" rel="noopener">[46]</a></sup> <b>Taipei Star Bank</b> in Taiwan shut its online banking and app on 24 December after a suspected attack (Unverified).<sup><a href="https://cyberoutages.com/sector/financial-services" target="_blank" rel="noopener">[45]</a></sup> <b>CIMB</b>, a large Malaysian bank, cut its standard daily transfer limit to RM1,000 for customers who never set their own.<sup><a href="https://www.nst.com.my/news/nation/2026/12/1606043/cimb-cuts-daily-transfer-limit-rm1000" target="_blank" rel="noopener">[47]</a></sup> <b>iPhones:</b> researchers showed that someone nearby could open a file on a phone through AirDrop, Apple’s file sharing, without a tap. iOS 27.3.1 fixes the flaw they used, and no attacks are reported.<sup><a href="https://calif.io/research/airdrop" target="_blank" rel="noopener">[48]</a><a href="https://thehackernews.com/2026/12/researchers-exploit-ios-certificate.html" target="_blank" rel="noopener">[49]</a></sup> <b>Lazarus</b>, a hacking group linked to North Korea, has rebuilt its remote-control malware and used it on computers in Japan and the Philippines.<sup><a href="https://www.gendigital.com/blog/insights/research/lazarus-blindingcan-attack-chain" target="_blank" rel="noopener">[50]</a></sup> We found no change at Bank of India or PaperCut. Ivanti’s service was still suspended at 10:15 UTC.<sup><a href="https://status.ivanticloud.com" target="_blank" rel="noopener">[19]</a></sup></p>
+  </div>
+</section>
 <section>
   <h2><span class="n">1</span>Top line</h2>
   <ul>
@@ -611,6 +679,18 @@ header .briefnav .bp.on{background:#fff;color:var(--brand)}
     <dt>Debugging (ADB)</dt><dd>A connection that lets a developer control an Android device from a computer. ADB stands for Android Debug Bridge.</dd>
     <dt>Scam compound</dt><dd>A guarded site where workers, many of them trafficked, are made to run online fraud.</dd>
     <dt>Ransom demand</dt><dd>A criminal's demand for payment to unlock files or keep stolen data private.</dd>
+    <dt>Linux</dt><dd>The free operating system that runs most of the world's servers. It comes in many versions, such as Debian and Ubuntu.</dd>
+    <dt>Backdoor</dt><dd>A secret way into a system, planted on purpose.</dd>
+    <dt>Supply-chain attack</dt><dd>Tampering with a trusted supplier's software so that the harm reaches its customers.</dd>
+    <dt>Long-term release</dt><dd>A version of software supported with fixes for years. Companies usually prefer it for servers.</dd>
+    <dt>Java / Temurin</dt><dd>Java is a programming language used in many business systems. Temurin is a widely used free version of the software that runs it.</dd>
+    <dt>API</dt><dd>A connection that lets one program request data or services from another.</dd>
+    <dt>Signing key / signature</dt><dd>A digital seal that proves who published a file and that it has not been changed.</dd>
+    <dt>Pentest</dt><dd>Short for penetration test: a paid, agreed attack on a system to find its weak points.</dd>
+    <dt>IBAN</dt><dd>The international format for a bank account number.</dd>
+    <dt>Direct debit</dt><dd>A payment a company collects from an account, with the account holder's permission.</dd>
+    <dt>KHQR</dt><dd>Cambodia's shared QR-code payment system.</dd>
+    <dt>AirDrop</dt><dd>Apple's feature for sending files between nearby devices.</dd>
   </dl>
 </section>
 
@@ -649,6 +729,24 @@ header .briefnav .bp.on{background:#fff;color:var(--brand)}
     <li>Amazon, "Connect to Fire TV Through ADB", checked 25 Dec 2026 <span class="tag">Primary</span><br><a href="https://developer.amazon.com/docs/fire-tv/connecting-adb-to-device.html" target="_blank" rel="noopener">developer.amazon.com/docs/fire-tv/connecting-adb-to-device.html</a></li>
     <li>Google, "Get started with TV apps" (Android Developers), checked 25 Dec 2026 <span class="tag">Primary</span><br><a href="https://developer.android.com/training/tv/get-started/create" target="_blank" rel="noopener">developer.android.com/training/tv/get-started/create</a></li>
     <li>Google, "Configure on-device developer options" (Android Developers), checked 25 Dec 2026 <span class="tag">Primary</span><br><a href="https://developer.android.com/studio/debug/dev-options" target="_blank" rel="noopener">developer.android.com/studio/debug/dev-options</a></li>
+    <li>The Nation (Thailand), report on Cambodia's cap on interbank QR transfers after bank breaches, 25 Dec 2026 <span class="tag">Secondary</span><br><a href="https://www.nationthailand.com/business/banking-finance/40075049" target="_blank" rel="noopener">nationthailand.com/business/banking-finance/40075049</a></li>
+    <li>Crypto Briefing, "Cambodia caps cross-bank transfers at $500 after hackers hit several banks", Dec 2026 <span class="tag">Secondary</span><br><a href="https://cryptobriefing.com/cambodia-caps-bank-transfers-after-hack/" target="_blank" rel="noopener">cryptobriefing.com/cambodia-caps-bank-transfers-after-hack</a></li>
+    <li>Athens News, "Cyberattack on DIAS in Greece: tax numbers, IBAN and telephone numbers leaked", 24 Dec 2026 <span class="tag">Secondary</span><br><a href="https://en.rua.gr/2026/12/24/cyberattack-on-dias-in-greece-tax-numbers-iban-and-telephone-numbers-leaked/" target="_blank" rel="noopener">en.rua.gr/2026/12/24/cyberattack-on-dias-in-greece-tax-numbers-iban-and-telephone-numbers-leaked</a></li>
+    <li>Google Security via the oss-security mailing list, disclosure of the anacron backdoor, 24 Dec 2026 <span class="tag">Primary</span><br><a href="https://www.openwall.com/lists/oss-security/2026/12/24/12" target="_blank" rel="noopener">openwall.com/lists/oss-security/2026/12/24/12</a></li>
+    <li>Debian, "CVE-2026-159651" (security tracker), checked 25 Dec 2026 <span class="tag">Primary</span><br><a href="https://security-tracker.debian.org/tracker/CVE-2026-159651" target="_blank" rel="noopener">security-tracker.debian.org/tracker/CVE-2026-159651</a></li>
+    <li>Ubuntu, "CVE-2026-159651", 25 Dec 2026 <span class="tag">Primary</span><br><a href="https://ubuntu.com/security/CVE-2026-159651" target="_blank" rel="noopener">ubuntu.com/security/CVE-2026-159651</a></li>
+    <li>Tenable, "CVE-2026-159651: Frequently asked questions about the anacron supply chain backdoor", 25 Dec 2026 <span class="tag">Secondary</span><br><a href="https://www.tenable.com/blog/cve-2026-159651-frequently-asked-questions-about-the-anacron-supply-chain-backdoor" target="_blank" rel="noopener">tenable.com/blog/cve-2026-159651-frequently-asked-questions-about-the-anacron-supply-chain-backdoor</a></li>
+    <li>The Hacker News, "Leaked Adoptium Key Used to Sign Temurin 17 Marketplace Listing with Altered Download URL", 25 Dec 2026 <span class="tag">Secondary</span><br><a href="https://thehackernews.com/2026/12/leaked-adoptium-key-used-to-sign.html" target="_blank" rel="noopener">thehackernews.com/2026/12/leaked-adoptium-key-used-to-sign.html</a></li>
+    <li>StepSecurity, analysis of the Adoptium build-system compromise, 24 Dec 2026 <span class="tag">Primary</span><br><a href="https://www.stepsecurity.io/blog/adoptium-ci-compromise-bot-accounts-release-secrets-azure-temurin" target="_blank" rel="noopener">stepsecurity.io/blog/adoptium-ci-compromise-bot-accounts-release-secrets-azure-temurin</a></li>
+    <li>Digital Agency of Japan, notice on unauthorised access to the My Number Portal application system (in Japanese), 25 Dec 2026 <span class="tag">Primary</span><br><a href="https://www.digital.go.jp/press/20261225_01" target="_blank" rel="noopener">digital.go.jp/press/20261225_01</a></li>
+    <li>ICI (Radio France), report on the suspected cyberattack on France's traffic-fine system (in French), 25 Dec 2026 <span class="tag">Secondary</span><br><a href="https://www.ici.fr/infos/faits-divers-justice/suspicion-de-cyberattaque-du-systeme-de-traitement-des-contraventions-l-acces-au-site-suspendu-5305568" target="_blank" rel="noopener">ici.fr/infos/faits-divers-justice/suspicion-de-cyberattaque-…</a></li>
+    <li>Le Monde Informatique, report on the claimed leak of 2.7 million fines (in French), 24 Dec 2026 <span class="tag">Secondary</span><br><a href="https://www.lemondeinformatique.fr/cybersecurite-conformite/amendes-gouv-fr-un-pirate-revendique-la-fuite-de-2-7-millions-d-amendes-et-de-donnees-bancaires" target="_blank" rel="noopener">lemondeinformatique.fr/cybersecurite-conformite/amendes-gouv…</a></li>
+    <li>CyberOutages, "Financial services cyberattacks and outages, 2026", checked 25 Dec 2026 <span class="tag">Secondary</span><br><a href="https://cyberoutages.com/sector/financial-services" target="_blank" rel="noopener">cyberoutages.com/sector/financial-services</a></li>
+    <li>Le Monde Informatique, "BNP Paribas Factor suspend son portail après la détection d'opérations inhabituelles" (in French), 24 Dec 2026 <span class="tag">Secondary</span><br><a href="https://www.lemondeinformatique.fr/cybersecurite-conformite/bnp-paribas-factor-suspend-son-portail-apres-la-detection-d-operations-inhabituelles" target="_blank" rel="noopener">lemondeinformatique.fr/cybersecurite-conformite/bnp-paribas-…</a></li>
+    <li>New Straits Times, "CIMB cuts daily transfer limit to RM1,000", Dec 2026 <span class="tag">Secondary</span><br><a href="https://www.nst.com.my/news/nation/2026/12/1606043/cimb-cuts-daily-transfer-limit-rm1000" target="_blank" rel="noopener">nst.com.my/news/nation/2026/12/1606043/cimb-cuts-daily-transfer-limit-rm1000</a></li>
+    <li>Calif, technical analysis of the AirDrop flaw, Dec 2026 <span class="tag">Primary</span><br><a href="https://calif.io/research/airdrop" target="_blank" rel="noopener">calif.io/research/airdrop</a></li>
+    <li>The Hacker News, "iOS Certificate Flaw Could Let Nearby Attackers Force iPhones to Open AirDrop PDFs Without a Tap", 25 Dec 2026 <span class="tag">Secondary</span><br><a href="https://thehackernews.com/2026/12/researchers-exploit-ios-certificate.html" target="_blank" rel="noopener">thehackernews.com/2026/12/researchers-exploit-ios-certificate.html</a></li>
+    <li>Gen Digital, analysis of the Lazarus BLINDINGCAN attack chain, 23 Dec 2026 <span class="tag">Primary</span><br><a href="https://www.gendigital.com/blog/insights/research/lazarus-blindingcan-attack-chain" target="_blank" rel="noopener">gendigital.com/blog/insights/research/lazarus-blindingcan-attack-chain</a></li>
   </ol>
   <p class="meta" style="margin-top:10px">Automated open-source intelligence; verify before acting.</p>
 </section>
