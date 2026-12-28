@@ -1,0 +1,747 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cyber Brief 28 Dec 2026</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icons/icon-192-v3.png" type="image/png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon-v3.png">
+<meta name="theme-color" content="#2f1a5e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Cyber Brief">
+<meta name="description" content="Daily cyber threat intelligence brief for banking, with audio.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0}
+img{max-width:100%}
+[hidden]{display:none!important}
+/* Layout: one reading column under a plum masthead; sticky audio bar; severity stripes on incident cards.
+   Identity: plum + violet brand (from the sword icon), warm orange for highlights, calm graded severity colours. */
+:root{
+  --bg:#f7f5fb; --surface:#ffffff; --fg:#1f1a2e; --muted:#625a75; --line:#e4dff0;
+  --brand:#2f1a5e; --brand-2:#5b2fb0; --on-brand:#ffffff; --on-brand-muted:rgba(255,255,255,.78);
+  --warm:#ef8a2b; --warm-ink:#9a4d08; --warm-soft:#fff1e2; --warm-on-brand:#ffbf80;
+  --accent:#5530b0; --accent-soft:#efe9fb;
+  --crit:#a8436a; --high:#b5651d; --med:#7d6e18; --low:#3d7a57;
+  --crit-bg:#f8e8ef; --high-bg:#fcefe1; --med-bg:#f5f0d9; --low-bg:#e5f2ea;
+  --shadow:0 1px 2px rgba(47,26,94,.06),0 6px 20px rgba(47,26,94,.06);
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  /* Masthead banner: the violet of the key icon's background (same in light and dark mode) */
+  --banner:#7d08e1; --banner-2:#9216ea;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#141020; --surface:#1d182c; --fg:#ece8f6; --muted:#a69ebd; --line:#312a48;
+  --brand:#2a1754; --brand-2:#4a279a; --on-brand:#ffffff; --on-brand-muted:rgba(255,255,255,.75);
+  --warm:#ffa552; --warm-ink:#ffbf80; --warm-soft:#3a2614; --warm-on-brand:#ffc48c;
+  --accent:#b9a2ff; --accent-soft:#2a2244;
+  --crit:#f09ab8; --high:#f2b072; --med:#ddd07a; --low:#93d2ad;
+  --crit-bg:#3a1a29; --high-bg:#3a2715; --med-bg:#333015; --low-bg:#17301f;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 20px rgba(0,0,0,.25);
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#141020; --surface:#1d182c; --fg:#ece8f6; --muted:#a69ebd; --line:#312a48;
+  --brand:#2a1754; --brand-2:#4a279a; --on-brand:#ffffff; --on-brand-muted:rgba(255,255,255,.75);
+  --warm:#ffa552; --warm-ink:#ffbf80; --warm-soft:#3a2614; --warm-on-brand:#ffc48c;
+  --accent:#b9a2ff; --accent-soft:#2a2244;
+  --crit:#f09ab8; --high:#f2b072; --med:#ddd07a; --low:#93d2ad;
+  --crit-bg:#3a1a29; --high-bg:#3a2715; --med-bg:#333015; --low-bg:#17301f;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 20px rgba(0,0,0,.25);
+  color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.6}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 56px;display:flex;flex-direction:column;gap:34px}
+a{color:var(--accent);text-underline-offset:2px}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--warm);outline-offset:2px}
+
+/* Masthead */
+header{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:8px;padding:22px 22px 20px;border-radius:18px;color:var(--on-brand);
+  background:radial-gradient(120% 140% at 100% 0%,var(--banner-2) 0%,var(--banner) 60%);box-shadow:var(--shadow)}
+header::after{content:"";position:absolute;right:-14px;bottom:-18px;width:150px;height:150px;opacity:.16;pointer-events:none;
+  background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg transform='rotate(40 50 50)'%3E%3Cpolygon points='50,4 56,14 56,62 44,62 44,14' fill='white'/%3E%3Crect x='28' y='62' width='44' height='7' rx='3.5' fill='%23ef8a2b'/%3E%3Crect x='46' y='69' width='8' height='18' rx='2' fill='white'/%3E%3Ccircle cx='50' cy='91' r='6' fill='%23ef8a2b'/%3E%3C/g%3E%3C/svg%3E")}
+header .eyebrow{color:var(--warm-on-brand)}
+header .meta{color:var(--on-brand-muted)}
+header h1{color:var(--on-brand)}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:8px}
+.eyebrow::before{content:"";width:18px;height:2px;border-radius:2px;background:currentColor}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(30px,6.5vw,46px);line-height:1.04;letter-spacing:-.01em;margin:0;text-wrap:balance;max-width:16ch}
+h2{font-family:var(--display);font-weight:700;font-size:23px;letter-spacing:-.005em;margin:0 0 14px;text-wrap:balance;display:flex;gap:10px;align-items:center}
+h2 .n{flex:none;display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--warm-soft);color:var(--warm-ink);font:600 13px var(--mono)}
+h2:not(:has(.n))::before{content:"";flex:none;width:6px;height:20px;border-radius:3px;background:var(--warm)}
+h3{font-family:var(--display);font-size:18px;margin:0;font-weight:600;text-wrap:balance;line-height:1.3}
+p{margin:0}
+.meta{color:var(--muted);font-size:14px}
+code{font-family:var(--mono);font-size:.9em;background:var(--accent-soft);padding:1px 5px;border-radius:4px}
+
+/* Audio */
+.player{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--warm);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;box-shadow:var(--shadow)}
+.player .lbl{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.player .lbl strong{color:var(--fg);font-weight:600;font-family:var(--display);font-size:15px}
+audio{width:100%;height:40px;accent-color:var(--warm)}
+.speed{display:flex;gap:6px;flex-wrap:wrap}
+.speed button{font:500 12px var(--mono);border:1px solid var(--line);background:transparent;color:var(--fg);border-radius:999px;padding:4px 11px;cursor:pointer}
+.speed button[aria-pressed="true"]{background:var(--warm-soft);border-color:var(--warm);color:var(--warm-ink)}
+
+/* Lists and callouts */
+ul{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:9px}
+li::marker{color:var(--warm)}
+.relevance{margin-top:16px;padding:13px 16px;background:var(--accent-soft);border-radius:12px;font-size:15px;border-left:4px solid var(--brand-2)}
+
+/* Incident cards */
+.incidents{display:flex;flex-direction:column;gap:14px}
+.incident{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--sev);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--shadow)}
+.ctx{font-size:14.5px;color:var(--muted);background:var(--bg);border-radius:10px;padding:10px 12px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+.sev{background:var(--sevbg);color:var(--sev)}
+.crit{--sev:var(--crit);--sevbg:var(--crit-bg)}
+.high{--sev:var(--high);--sevbg:var(--high-bg)}
+.med{--sev:var(--med);--sevbg:var(--med-bg)}
+.low{--sev:var(--low);--sevbg:var(--low-bg)}
+dl{margin:0;display:grid;grid-template-columns:max-content 1fr;gap:7px 16px;font-size:15px}
+dt{font-weight:600;color:var(--muted);font-size:13px;padding-top:2px}
+dd{margin:0;min-width:0}
+@media (max-width:520px){dl{grid-template-columns:1fr}dt{padding-top:6px}}
+
+/* Tables */
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface);box-shadow:var(--shadow)}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:11px 13px;border-bottom:1px solid var(--line)}
+th{font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--bg)}
+tr:last-child td{border-bottom:0}
+.cve{font-family:var(--mono);font-size:13px;white-space:nowrap;color:var(--accent)}
+
+/* Actors */
+.actors{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.actor{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--brand-2);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;min-width:0;font-size:15px;box-shadow:var(--shadow)}
+
+/* Glossary inside a brief */
+.gloss{display:grid;grid-template-columns:max-content 1fr;gap:8px 16px;font-size:15px}
+.gloss dt{color:var(--fg);font-size:14px}
+@media (max-width:520px){.gloss{grid-template-columns:1fr}}
+
+/* Citations and sources */
+sup a{font-family:var(--mono);font-size:11px;text-decoration:none;color:var(--warm-ink);background:var(--warm-soft);border-radius:4px;padding:0 3px;margin-left:1px}
+.sources ol{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:8px;font-size:14px}
+.sources a{word-break:break-all}
+.tag{font:500 10px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:1px 5px;margin-left:4px}
+footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:16px}
+@media (prefers-reduced-motion:no-preference){a,button,.chip{transition:background-color .15s,color .15s,border-color .15s}}
+header .dateline{font-family:var(--display);font-weight:600;font-size:clamp(18px,4.2vw,22px);line-height:1.2;color:var(--on-brand);opacity:.9;margin-top:-2px}
+header .headmeta{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+header details.more{flex:none}
+header details.more[open]{flex-basis:100%}
+header details.more summary{display:inline-block;cursor:pointer;list-style:none;font:500 12px var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--warm-on-brand);border:1px solid currentColor;border-radius:999px;padding:1px 9px}
+header details.more summary::-webkit-details-marker{display:none}
+header details.more summary::after{content:" ▾"}
+header details.more[open] summary::after{content:" ▴"}
+header details.more p{flex-basis:100%;margin-top:4px}
+.viewing{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:14px;margin:0 0 10px;padding:8px 12px;border-radius:12px;background:var(--warm-soft);color:var(--warm-ink)}
+.viewing a{color:var(--warm-ink);font-weight:600}
+.viewing .btn{padding:4px 10px;font-size:13px;border-color:var(--warm-ink);color:var(--warm-ink)}
+.quickfix .fixroutes{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.quickfix .fixroutes details{background:var(--surface);border:1px solid var(--warm);border-radius:10px;padding:8px 12px}
+.quickfix .fixroutes summary{cursor:pointer;font-weight:600;font-family:var(--display);list-style:none;display:flex;justify-content:space-between;gap:8px}
+.quickfix .fixroutes summary::-webkit-details-marker{display:none}
+.quickfix .fixroutes summary::after{content:"+";color:var(--warm-ink);font-weight:700}
+.quickfix .fixroutes details[open] summary::after{content:"\2212"}
+.quickfix .fixroutes ol,.quickfix .fixroutes ul{margin:6px 0 2px;padding-left:22px;display:flex;flex-direction:column;gap:4px}
+
+.archive ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;background:var(--surface);box-shadow:var(--shadow);overflow:hidden}
+.archive li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.archive li:last-child{border-bottom:0}
+.archive li a{font-weight:500;text-decoration:none}
+.archive li a:hover{text-decoration:underline}
+.archive .today{font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--warm-ink);background:var(--warm-soft);border-radius:999px;padding:2px 9px}
+.backlink{font-size:14px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;font-size:14px}
+.toolbar a{border-radius:999px;padding:6px 14px;text-decoration:none;background:var(--accent-soft);color:var(--accent);font-weight:500}
+.toolbar a:hover{background:var(--warm-soft);color:var(--warm-ink)}
+.player .voices{display:flex;flex-wrap:wrap;align-items:center;gap:4px;font-size:12px;color:var(--muted);grid-column:1/-1}
+.player .voices span{margin-right:4px;font-family:var(--mono);text-transform:uppercase;letter-spacing:.05em;font-size:11px}
+.player .voices button{font:500 12px var(--body);border:1px solid var(--line);background:transparent;color:var(--fg);border-radius:999px;padding:2px 10px;cursor:pointer}
+.player .voices button[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.toolbar a[aria-expanded="true"]{background:var(--warm-soft);color:var(--warm-ink)}
+.search{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow)}
+.search form{display:flex;gap:8px;flex-wrap:wrap}
+.search input[type=search]{flex:1 1 240px;min-width:0;font:inherit;padding:11px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--fg)}
+.search input[type=search]:focus{outline:none;border-color:var(--brand-2);box-shadow:0 0 0 3px var(--accent-soft)}
+.btn{font:600 14px var(--body);border:1.5px solid var(--brand-2);background:var(--brand-2);color:#fff;border-radius:12px;padding:10px 16px;cursor:pointer}
+.btn:hover{background:var(--brand)}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn.ghost:hover{background:var(--accent-soft)}
+.btn[disabled]{opacity:.5;cursor:default}
+.results{display:flex;flex-direction:column;gap:16px;margin-top:16px}
+.results h3{font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:0 0 8px}
+.hits{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.hits li{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:11px 13px;font-size:14px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.hits .when{font:500 11px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.hits mark{background:var(--warm-soft);color:var(--fg);border-radius:3px;padding:0 2px}
+.weblinks{display:flex;gap:8px;flex-wrap:wrap}
+.weblinks a{font-size:14px;border-radius:999px;padding:6px 13px;text-decoration:none;background:var(--accent-soft);color:var(--accent)}
+.weblinks a::after{content:" ↗"}
+.ai{background:var(--bg);border:1px solid var(--line);border-left:4px solid var(--warm);border-radius:12px;padding:12px 14px;font-size:15px;white-space:pre-wrap;min-width:0}
+.ai-note{font-size:12px;color:var(--muted)}
+.idx{display:flex;flex-direction:column;gap:12px}
+.idx .row{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--sev,var(--brand-2));border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:7px;font-size:14.5px;min-width:0;box-shadow:var(--shadow)}
+.idx .row h3{font-size:17px}
+.idx .dates{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.idx .dates a{font:500 12px var(--mono);border-radius:999px;padding:3px 10px;text-decoration:none;background:var(--accent-soft);color:var(--accent)}
+.terms{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.terms a{font-size:13px;border-radius:999px;padding:4px 12px;text-decoration:none;background:var(--warm-soft);color:var(--warm-ink);font-weight:500}
+details.term{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:11px 15px;font-size:15px}
+details.term+details.term{margin-top:8px}
+details.term[open]{border-color:var(--brand-2);box-shadow:var(--shadow)}
+details.term summary{cursor:pointer;font-weight:600;font-family:var(--display)}
+details.term summary::marker{color:var(--warm)}
+details.term p{margin-top:6px}
+details.term .seen{font-size:13px;color:var(--muted);margin-top:6px}
+
+.quickfix{border:1px solid var(--warm);background:var(--warm-soft);border-radius:14px;padding:12px 15px;font-size:15px;box-shadow:var(--shadow)}
+.quickfix > b:first-child{font-family:var(--display);font-size:17px}
+.quickfix .fixmeta{display:block;font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--warm-ink);margin:2px 0 6px}
+.quickfix p{margin:6px 0 0}
+.quickfix ol{margin:8px 0 0;padding-left:22px;display:flex;flex-direction:column;gap:4px}
+.quickfix .fixnote{font-size:13px;color:var(--muted)}
+header .sisterpill{position:absolute;top:12px;right:12px;z-index:1;display:inline-flex;align-items:center;gap:6px;font:500 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:3px 9px 3px 8px;border-radius:999px;background:rgba(255,255,255,.14);color:var(--on-brand);text-decoration:none;border:1px solid rgba(255,255,255,.28);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+header .sisterpill::before{content:"";width:7px;height:7px;border-radius:50%;background:#e8761c;box-shadow:0 0 0 1.5px rgba(255,255,255,.7)}
+header .sisterpill:hover{background:rgba(255,255,255,.24)}
+.toolbar a.sister{background:#e8761c;color:#fff;margin-left:auto}
+.toolbar a.sister:hover{background:#e8761c;color:#fff;filter:brightness(1.1)}
+footer a.sister,.backlink a.sister{font-weight:600}
+
+.wrap{max-width:820px;gap:22px;padding-block:12px 40px}
+body{line-height:1.55}
+header{padding:16px 18px 14px;border-radius:14px;gap:4px}
+header::after{width:110px;height:110px;right:-10px;bottom:-14px}
+h1{font-size:clamp(26px,5.5vw,38px)}
+header .dateline{font-size:clamp(16px,3.6vw,19px)}
+h2{font-size:20px;margin:0 0 10px}
+h2 .n{width:24px;height:24px;font-size:12px}
+.player{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 10px;padding:10px 12px;border-radius:16px}
+.player .lbl{display:flex;align-items:baseline;gap:8px;min-width:0;font-size:12px;flex-wrap:nowrap}
+.player .lbl strong{font-size:14px;white-space:nowrap}
+.player .lbl span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.player audio{display:none}
+.player button{-webkit-tap-highlight-color:transparent;touch-action:manipulation;font-family:inherit}
+.player button:focus-visible,.player input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.player .rate{grid-column:2;grid-row:1;font:600 12px var(--mono);min-width:50px;height:26px;padding:0 10px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--fg);cursor:pointer;font-variant-numeric:tabular-nums;transition:background .15s,border-color .15s}
+.player .rate:hover{border-color:var(--accent);color:var(--accent)}
+.player .rate.on{background:var(--warm-soft);border-color:var(--warm);color:var(--warm-ink)}
+.player .transport{grid-column:1/-1;display:flex;align-items:center;gap:4px}
+.player .transport button{flex:none;display:grid;place-items:center;border:0;padding:0;cursor:pointer;transition:transform .12s ease,background .15s,color .15s}
+.player .transport button:active{transform:scale(.9)}
+.player .skip{width:40px;height:40px;border-radius:50%;background:transparent;color:var(--muted)}
+.player .skip:hover{background:var(--accent-soft);color:var(--accent)}
+.player .skip svg{width:26px;height:26px;overflow:visible}
+.player .skip text{font:600 6.6px var(--body);letter-spacing:-.2px;fill:currentColor;stroke:none}
+.player .pp{width:48px;height:48px;border-radius:50%;color:#fff;background:linear-gradient(140deg,var(--brand-2),var(--brand));box-shadow:0 3px 10px rgba(47,26,94,.28)}
+.player .pp svg{width:20px;height:20px}
+.player .pp .i-pause,.player.playing .pp .i-play{display:none}
+.player.playing .pp .i-pause{display:block}
+.player .scrub{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;margin-left:8px}
+.player .times{display:flex;justify-content:space-between;font:500 11px var(--mono);color:var(--muted);font-variant-numeric:tabular-nums}
+.player input[type=range]{--p:0%;-webkit-appearance:none;appearance:none;width:100%;height:22px;margin:0;background:transparent;cursor:pointer}
+.player input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:5px;background:linear-gradient(to right,var(--warm) var(--p),var(--line) var(--p))}
+.player input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:15px;height:15px;margin-top:-5px;border-radius:50%;background:var(--warm);border:2.5px solid var(--surface);box-shadow:0 1px 4px rgba(0,0,0,.25);transition:transform .12s}
+.player input[type=range]:active::-webkit-slider-thumb{transform:scale(1.25)}
+.player input[type=range]::-moz-range-track{height:5px;border-radius:5px;background:var(--line)}
+.player input[type=range]::-moz-range-progress{height:5px;border-radius:5px;background:var(--warm)}
+.player input[type=range]::-moz-range-thumb{width:11px;height:11px;border-radius:50%;background:var(--warm);border:2.5px solid var(--surface);box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.player .voices:not([hidden]){padding-top:8px;margin-top:2px;border-top:1px solid var(--line);flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.player .voices::-webkit-scrollbar{display:none}
+.player .voices button{flex:none}
+.toolbar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:6px;margin-block:-6px}
+.toolbar::-webkit-scrollbar{display:none}
+.toolbar a{flex:none;padding:5px 12px;font-size:13px}
+.search{padding:14px;border-radius:14px}
+.incidents,.idx{gap:10px}
+.incident{padding:12px 14px;gap:8px;border-radius:12px}
+.ctx{padding:8px 10px;font-size:14px}
+dl{gap:4px 14px}
+.relevance{margin-top:12px;padding:10px 12px}
+ul{gap:7px;padding-left:20px}
+.actor{padding:12px 14px}
+.idx .row{padding:12px 14px}
+.archive li{padding:10px 14px}
+.brief-swap{display:flex;flex-direction:column;gap:inherit}
+section:has(> h2 .n){padding-top:12px}
+@media (max-width:600px){
+  .wrap{gap:18px}
+  header .eyebrow{display:none}
+  header{padding:14px 16px 12px}
+  .incident,.idx .row,.actor{padding:11px 12px}
+  dl{grid-template-columns:1fr;gap:2px}
+  dt{padding-top:6px}
+  .search > .meta{display:none}
+  .search h2{margin-bottom:8px}
+  .tablewrap table{font-size:13px}
+  th,td{padding:9px 10px}
+}
+
+header .briefnav{position:absolute;top:10px;right:10px;z-index:1;display:flex;gap:3px;padding:3px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.24);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+header .briefnav .bp{font:600 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;line-height:1.3;padding:5px 11px;border-radius:999px;color:var(--on-brand);text-decoration:none}
+header .briefnav a.bp:hover{background:rgba(255,255,255,.22)}
+header .briefnav .bp.on{background:#fff;color:var(--brand)}
+@media (max-width:420px){header .briefnav{top:8px;right:8px}header .briefnav .bp{padding:4px 8px;font-size:10px;letter-spacing:.04em}}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<p class="backlink"><a href="/">← Latest brief, search, incident index and archive</a> · <a class="sister" href="https://ai.availabiliti.com/" target="_blank" rel="noopener">AI Brief ↗</a></p>
+<header data-voices="emma,boss">
+  <span class="eyebrow">Daily threat intelligence · Global banking</span>
+  <h1>Cyber Brief</h1>
+  <p class="dateline">Monday 28 December 2026 · Edition 41</p>
+  <div class="meta headmeta">Compiled ~05:50 UTC; covers roughly 27–28 Dec. <details class="more"><summary>More</summary><p>Built from live web search. Technical terms are explained in the glossary at the end.</p></details></div>
+<nav class="briefnav" aria-label="Briefs"><span class="bp on" aria-current="page">Cyber</span><a class="bp" href="https://ai.availabiliti.com/" target="_blank" rel="noopener">AI</a><a class="bp" href="https://pqc.availabiliti.com/" target="_blank" rel="noopener">PQC</a></nav></header>
+<div class="player" role="region" aria-label="Audio briefing" data-date="2026-12-28" data-base="../" data-voices="emma,boss" data-voice="emma">
+  <div class="lbl"><strong>Listen to the brief</strong><span id="dur">Spoken summary</span></div>
+  <button type="button" class="rate" id="rate" aria-label="Playback speed, 1 times">1×</button>
+  <audio id="audio" preload="metadata" src="../audio/2026-12-28.mp3"></audio>
+  <div class="transport">
+    <button type="button" class="skip" data-s="-10" aria-label="Back 10 seconds"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3L4.5 8.9"/><path d="M4.5 4.4v4.5H9"/><text x="12.3" y="14.9" text-anchor="middle">10</text></svg></button>
+    <button type="button" class="pp" id="pp" aria-label="Play"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6c0 .8.9 1.3 1.6.8l10.2-6.8a1 1 0 0 0 0-1.6L9.6 4.4C8.9 3.9 8 4.4 8 5.2z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4.5" width="4.2" height="15" rx="1.3" fill="currentColor"/><rect x="13.8" y="4.5" width="4.2" height="15" rx="1.3" fill="currentColor"/></svg></button>
+    <button type="button" class="skip" data-s="10" aria-label="Forward 10 seconds"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3l2.2 2.2"/><path d="M19.5 4.4v4.5H15"/><text x="11.7" y="14.9" text-anchor="middle">10</text></svg></button>
+    <div class="scrub"><input type="range" id="seek" min="0" max="1000" step="1" value="0" aria-label="Position in the brief"><div class="times"><span id="tcur">0:00</span><span id="tdur">--:--</span></div></div>
+  </div>
+  <div class="voices" role="group" aria-label="Voice" hidden></div>
+</div>
+<script>
+/* Voice picker: Emma (British female), Louis (British male), Kim (American female),
+   Tony (old-school mob boss) and MC Patch (rapper over a generated beat) -- original characters.
+   The choice is remembered on this device; switching keeps your place in the brief. */
+(function(){
+  var p=document.querySelector('.player'), a=document.getElementById('audio'); if(!p||!a) return;
+  var KEYV='cyberbrief-voice', NAMES={emma:'Emma',fable:'Louis',heart:'Kim',boss:'Tony',rapper:'MC Patch'};
+  function get(){try{return localStorage.getItem(KEYV)||'emma';}catch(e){return 'emma';}}
+  function srcFor(d,v){return (p.dataset.base||'')+'audio/'+d+(v==='emma'?'':'-'+v)+'.mp3';}
+  function list(){return (p.dataset.voices||'emma').split(',');}
+  function render(){var box=p.querySelector('.voices');if(!box)return;var vs=list(),cur=p.dataset.voice||'emma';box.hidden=vs.length<2;
+    box.innerHTML='<span>Voice</span>'+vs.map(function(v){return '<button type="button" data-v="'+v+'" aria-pressed="'+(v===cur)+'">'+(NAMES[v]||v)+'</button>';}).join('');}
+  function pick(d,vs){var pref=get();return vs.indexOf(pref)>=0?pref:'emma';}
+  window.cbVoice={
+    forDay:function(d,voices){p.dataset.date=d;p.dataset.voices=voices||'emma';p.dataset.voice=pick(d,list());render();return srcFor(d,p.dataset.voice);},
+    sync:function(src){var m=(src||'').match(/(\d{4}-\d{2}-\d{2})(?:-([a-z]+))?\.mp3/);if(!m)return;var v=m[2]||'emma';
+      p.dataset.date=m[1];if(list().indexOf(v)<0)p.dataset.voices=list().concat(v).join(',');p.dataset.voice=v;render();}
+  };
+  var v0=pick(p.dataset.date,list());
+  if(v0!=='emma'){a.setAttribute('src',srcFor(p.dataset.date,v0));}
+  p.dataset.voice=v0; render();
+  p.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('.voices button'); if(!b) return;
+    var v=b.getAttribute('data-v'); if(v===p.dataset.voice) return;
+    var playing=!a.paused, ratio=(isFinite(a.duration)&&a.duration)?a.currentTime/a.duration:0, rate=a.playbackRate;
+    p.dataset.voice=v; try{localStorage.setItem(KEYV,v);}catch(err){} render();
+    a.setAttribute('src',srcFor(p.dataset.date,v)); a.load();
+    a.addEventListener('loadedmetadata',function f(){a.removeEventListener('loadedmetadata',f);
+      if(ratio){try{a.currentTime=ratio*a.duration;}catch(err){}} a.playbackRate=rate; if(playing) a.play().catch(function(){});});
+  });
+})();
+</script>
+
+<section>
+  <h2><span class="n">1</span>Top line</h2>
+  <ul>
+    <li><strong>Attackers moved S$227,000 out of 138 customers’ accounts at Maybank in Singapore.</strong> Web banking there is closed, and the regulator has told every financial firm to guard against the same thing.<sup><a href="https://www.stomp.sg/trending-now/mas-closely-following-maybank-singapore-cyberattack-unauthorised-fund-transfers-227k" target="_blank" rel="noopener">[1]</a></sup></li>
+    <li><strong>Attack code is public for HaloPSA, software many IT suppliers use to manage their clients.</strong> It needs no password. The maker switched off every copy it hosts overnight.<sup><a href="https://thehackernews.com/2026/12/halo-takes-its-entire-hosted-psa.html" target="_blank" rel="noopener">[2]</a></sup></li>
+    <li><strong>Bank of Cyprus has shut its web banking after a suspected cyberattack.</strong> Its app and cards still work.<sup><a href="https://cyprus-mail.com/2026/12/27/bank-of-cyprus-suspends-services-after-suspected-cyberattack" target="_blank" rel="noopener">[3]</a></sup></li>
+    <li><strong>Three more Indian banks have reported trouble.</strong> One, Jio Payments Bank, lost money through a supplier’s system.<sup><a href="https://forethreat.com/news/axis-bank-cyber-security-incident-dec-2026/" target="_blank" rel="noopener">[4]</a><a href="https://www.businesstoday.in/technology/news/story/jio-payments-bank-cyber-fraud-rs3-63-crore-lost-through-third-party-system-breach-575824-2026-12-28" target="_blank" rel="noopener">[5]</a><a href="https://www.freepressjournal.in/mumbai/after-bank-of-maharashtra-saraswat-bank-faces-suspected-cyberattack-temporarily-suspends-mobile-and-internet-banking-services" target="_blank" rel="noopener">[6]</a></sup></li>
+    <li><strong>The PaperCut print server fix is due tonight at 23:00 UTC.</strong> Attackers are already using the flaws, so have someone ready to install it.<sup><a href="https://www.papercut.com/kb/Main/advance-notice-papercut-ng-mf-security-update-scheduled-for-tuesday-29-december-2026/" target="_blank" rel="noopener">[7]</a></sup></li>
+  </ul>
+  <p class="relevance"><strong>Bank relevance:</strong> two weak spots stand out today. One is the bank’s own website, which may be less protected than its app. The other is the supplier who holds a key to your systems. Ask for two answers this morning: how quickly could you switch off web banking or cut limits, and which suppliers can move money or reset passwords for you?</p>
+</section>
+
+<section>
+  <h2><span class="n">2</span>New incidents (past 24 hours)</h2>
+  <div class="incidents">
+    <article class="incident high" data-incident="maybank-singapore-dec26" data-name="Maybank Singapore web banking attack (unauthorised transfers)" id="inc-maybank-singapore-dec26">
+      <div class="chips"><span class="chip sev">High</span><span class="chip">Confidence: High</span><span class="chip">Bank · Singapore · Theft · New to this brief</span></div>
+      <h3>Maybank Singapore: money taken from 138 customers</h3>
+      <p class="ctx"><b>Background:</b> Maybank is Malaysia’s largest bank. This attack hit its Singapore website, Maybank2u SG.</p>
+      <dl>
+        <dt>Bank said</dt><dd>It saw unusual transactions on 24 December and restricted web banking the next day. About 1,160 customers were affected. Of those, 138 had money moved without permission, S$227,000 in all (about US$175,000). It will pay them back.<sup><a href="https://www.stomp.sg/trending-now/mas-closely-following-maybank-singapore-cyberattack-unauthorised-fund-transfers-227k" target="_blank" rel="noopener">[1]</a><a href="https://finance.yahoo.com/technology/ai/articles/malaysias-maybank-restricts-banking-singapore-024138915.html" target="_blank" rel="noopener">[8]</a></sup></dd>
+        <dt>Status</dt><dd>The app, cards and cash machines work. Most transfer types are capped at S$800, and the cap covers business customers too.<sup><a href="https://www.stomp.sg/trending-now/mas-closely-following-maybank-singapore-cyberattack-unauthorised-fund-transfers-227k" target="_blank" rel="noopener">[1]</a></sup></dd>
+        <dt>Not known</dt><dd>How the attackers got in, and who they are.<sup><a href="https://finance.yahoo.com/technology/ai/articles/malaysias-maybank-restricts-banking-singapore-024138915.html" target="_blank" rel="noopener">[8]</a></sup></dd>
+        <dt>Why it matters</dt><dd>Singapore’s regulator, MAS, has told all financial firms to guard against similar attacks.<sup><a href="https://www.stomp.sg/trending-now/mas-closely-following-maybank-singapore-cyberattack-unauthorised-fund-transfers-227k" target="_blank" rel="noopener">[1]</a></sup> <b>Ask whether your website has the same fraud checks as your app, and how fast you could cut transfer limits for everyone.</b></dd>
+      </dl>
+    </article>
+    <article class="incident crit" data-incident="halopsa-dec26" data-name="HaloPSA no-login exploit (Halo2Shell)" id="inc-halopsa-dec26">
+      <div class="chips"><span class="chip sev">Critical</span><span class="chip">Confidence: High</span><span class="chip">Vulnerability · Attack code public · Supplier software · New to this brief</span></div>
+      <h3>HaloPSA: IT suppliers’ main system can be taken over by a stranger</h3>
+      <p class="ctx"><b>Background:</b> HaloPSA is the software many outside IT companies use to run support tickets, billing and client records. It often stores passwords and links into clients’ systems, so one break-in can open doors at many businesses.</p>
+      <dl>
+        <dt>What happened</dt><dd>On Sunday evening a researcher published working attack code, called Halo2Shell. It needs no password and can give full control of the server.<sup><a href="https://www.huntress.com/blog/halo2shell-halopsa" target="_blank" rel="noopener">[9]</a></sup> There is no CVE number yet.<sup><a href="https://thehackernews.com/2026/12/halo-takes-its-entire-hosted-psa.html" target="_blank" rel="noopener">[2]</a></sup></dd>
+        <dt>Status</dt><dd>Halo took every copy it hosts offline at 22:37 UTC and says its firewall logs show no sign of a breach.<sup><a href="https://thehackernews.com/2026/12/halo-takes-its-entire-hosted-psa.html" target="_blank" rel="noopener">[2]</a></sup> It aimed to have them back by 06:30 UTC today. Files for customers who run their own copy were being made available, but no fixed version number had been named.<sup><a href="https://status.haloservicesolutions.com/" target="_blank" rel="noopener">[10]</a></sup></dd>
+        <dt>Why it matters</dt><dd>The risk reaches you through your suppliers. <b>Ask each outside IT provider today whether it uses HaloPSA, whether it runs its own copy, and whether that copy is offline or fixed. Check any password reset or payment change they request by phoning a known number.</b><sup><a href="https://www.huntress.com/blog/halo2shell-halopsa" target="_blank" rel="noopener">[9]</a></sup></dd>
+      </dl>
+    </article>
+    <article class="incident high" data-incident="bank-of-cyprus-dec26" data-name="Bank of Cyprus suspected cyberattack, web banking suspended" id="inc-bank-of-cyprus-dec26">
+      <div class="chips"><span class="chip sev">High</span><span class="chip">Confidence: Medium</span><span class="chip">Bank · Cyprus · New to this brief</span></div>
+      <h3>Bank of Cyprus: web banking off after suspicious activity</h3>
+      <p class="ctx"><b>Background:</b> Bank of Cyprus is one of the island’s largest banks. Joey is its separate app that lets families manage children’s cards and spending.</p>
+      <dl>
+        <dt>Bank said</dt><dd>Its systems spotted unusual activity that may be linked to a cyberattack. Web banking, Joey and three insurance services were suspended as a precaution. It has found no sign of leaked data or unauthorised payments.<sup><a href="https://cyprus-mail.com/2026/12/27/bank-of-cyprus-suspends-services-after-suspected-cyberattack" target="_blank" rel="noopener">[3]</a></sup></dd>
+        <dt>Still working</dt><dd>The mobile app and cards. No return date has been given.<sup><a href="https://cyprus-mail.com/2026/12/27/bank-of-cyprus-suspends-services-after-suspected-cyberattack" target="_blank" rel="noopener">[3]</a><a href="https://insight.tmcnet.com/insight/suspected-cyberattack-prompts-bank-of-cyprus-web-banking-halt-625218" target="_blank" rel="noopener">[11]</a></sup></dd>
+        <dt>Why it matters</dt><dd>Companies often pay staff and suppliers through the website, and this is the last working week of the year. <b>If you or your clients pay through it, agree another route today.</b></dd>
+      </dl>
+    </article>
+    <article class="incident high" data-incident="activemq-dec26" data-name="Apache ActiveMQ Classic critical flaw (CVE-2026-149118)" id="inc-activemq-dec26">
+      <div class="chips"><span class="chip sev">High</span><span class="chip">Confidence: High</span><span class="chip">Vulnerability · Not known to be exploited · New to this brief</span></div>
+      <h3>ActiveMQ: critical flaw in software that passes messages between systems</h3>
+      <p class="ctx"><b>Background:</b> Apache ActiveMQ is free software that carries messages, such as payment instructions, from one application to another. Many large organisations have it built into older systems.</p>
+      <dl>
+        <dt>What happened</dt><dd>CVE-2026-149118 lets a stranger run code on the server before any password check. It works only if a feature called a WebSocket connector is switched on and can be reached.<sup><a href="https://thehackernews.com/2026/12/critical-apache-activemq-flaw-allows.html" target="_blank" rel="noopener">[12]</a></sup></dd>
+        <dt>Status</dt><dd>Fixed in 5.19.13 and 6.4.1. No attacks or public attack code were reported.<sup><a href="https://thehackernews.com/2026/12/critical-apache-activemq-flaw-allows.html" target="_blank" rel="noopener">[12]</a><a href="https://forethreat.com/news/apache-activemq-cve-2026-149118-websocket-unauthenticated-rce/" target="_blank" rel="noopener">[13]</a></sup></dd>
+        <dt>Why it matters</dt><dd>The feature is off by default now, but some earlier releases switched it on, and an upgrade can carry the old setting forward.<sup><a href="https://thehackernews.com/2026/12/critical-apache-activemq-flaw-allows.html" target="_blank" rel="noopener">[12]</a></sup> <b>Upgrade, and check the live settings as well as the version number.</b> Attackers used another ActiveMQ flaw in April.<sup><a href="https://thehackernews.com/2026/12/critical-apache-activemq-flaw-allows.html" target="_blank" rel="noopener">[12]</a></sup></dd>
+      </dl>
+    </article>
+    <article class="incident med" data-incident="vodafone-uk-dec26" data-name="Vodafone UK customer data breach (fewer than 25,000)" id="inc-vodafone-uk-dec26">
+      <div class="chips"><span class="chip sev">Medium</span><span class="chip">Confidence: High</span><span class="chip">Telecoms · UK · Data theft · New to this brief</span></div>
+      <h3>Vodafone UK: some customers’ bank details exposed</h3>
+      <p class="ctx"><b>Background:</b> Vodafone is one of the UK’s biggest mobile phone companies, with about 28 million customers after merging with Three.</p>
+      <dl>
+        <dt>Company said</dt><dd>It found an intruder on 22 December. Fewer than 25,000 customers are affected. It has told the UK’s data protection regulator, the ICO.<sup><a href="https://thenextweb.com/news/vodafone-uk-data-breach-bank-details-customers" target="_blank" rel="noopener">[14]</a></sup></dd>
+        <dt>Data affected</dt><dd>It varies by customer, but may include contact details, bank account numbers and sort codes, part of a card number, and recent phone purchases. PINs and passwords were not included.<sup><a href="https://thenextweb.com/news/vodafone-uk-data-breach-bank-details-customers" target="_blank" rel="noopener">[14]</a></sup></dd>
+        <dt>Why it matters</dt><dd>A scam caller who knows someone’s bank, account number and new phone sounds genuine. <b>Brief your UK call centres, and watch for new Direct Debits set up with these details.</b></dd>
+      </dl>
+    </article>
+    <article class="incident med" data-incident="credit-saison-dec26" data-name="Credit Saison (Japan) monitoring system breach" id="inc-credit-saison-dec26">
+      <div class="chips"><span class="chip sev">Medium</span><span class="chip">Confidence: Medium</span><span class="chip">Card issuer · Japan · New to this brief</span></div>
+      <h3>Credit Saison: a forgotten built-in login let an intruder in</h3>
+      <p class="ctx"><b>Background:</b> Credit Saison is a large Japanese card company. The intruder reached an internal tool that watches over its other systems.</p>
+      <dl>
+        <dt>Company said, as reported</dt><dd>The intruder probably got in on 28 November through a built-in login that had not been fully disabled. It was confirmed on 24 December, 26 days later.<sup><a href="https://japancyberwatch.com/articles/credit-saison-monitoring-system-built-in-id-breach-2026" target="_blank" rel="noopener">[15]</a></sup></dd>
+        <dt>Data affected</dt><dd>1,562 customer reference numbers, some login tokens and a small number of encrypted personal details. No card numbers or PINs are confirmed to have leaked.<sup><a href="https://japancyberwatch.com/articles/credit-saison-monitoring-system-built-in-id-breach-2026" target="_blank" rel="noopener">[15]</a></sup></dd>
+        <dt>Why it matters</dt><dd>Monitoring tools see everything but are rarely watched themselves. <b>Ask your teams to confirm that default logins on such tools are truly off, and test it.</b></dd>
+      </dl>
+    </article>
+  </div>
+  <p class="meta" style="margin-top:10px">Also noted: the West African Development Bank (BOAD), which funds projects in eight countries, confirmed a ransomware attack and a data leak. It has not said what was taken.<sup><a href="https://www.socialnetlink.org/2026/12/27/boad-ransomware-attack-data-leak/" target="_blank" rel="noopener">[16]</a></sup> New Zealand Police say intruders took some information from a system run by a supplier; core police systems were not affected.<sup><a href="https://1news.co.nz/2026/12/27/hackers-retrieve-information-in-attack-on-police-system" target="_blank" rel="noopener">[17]</a></sup> Mistral AI, a French artificial intelligence company, told some customers that an intruder reached temporary workspaces used by its coding assistant on 3 and 4 November.<sup><a href="https://thehackernews.com/2026/12/intruder-breached-mistral-ais-vibe.html" target="_blank" rel="noopener">[18]</a></sup></p>
+</section>
+
+<section>
+  <h2><span class="n">3</span>Updates to ongoing cases</h2>
+  <div class="incidents">
+    <article class="incident high" data-incident="india-banks-dec26" data-name="Indian bank cyber incidents: Bank of India Kenya, Kotak (Dec 2026)" id="inc-india-banks-dec26">
+      <div class="chips"><span class="chip sev">High</span><span class="chip">Confidence: High</span><span class="chip">Update · Banks · India</span></div>
+      <h3>India: Axis Bank, Jio Payments Bank and Saraswat Bank join the list</h3>
+      <p class="ctx"><b>Background:</b> a run of Indian banks have reported cyber incidents this month. The largest theft was ₹92.54 crore (about ₹925 million) from Bank of Maharashtra.<sup><a href="https://www.thetechbag.com/blog/bank-of-india-online-transfers-stopped-cyber-attempt" target="_blank" rel="noopener">[19]</a></sup> No common cause has been confirmed.</p>
+      <dl>
+        <dt>Axis Bank</dt><dd>One of India’s biggest private banks told stock exchanges on Sunday that it had detected an incident. It says services are normal. It has not said what happened, or whether customer data was touched.<sup><a href="https://forethreat.com/news/axis-bank-cyber-security-incident-dec-2026/" target="_blank" rel="noopener">[4]</a></sup></dd>
+        <dt>Jio Payments Bank</dt><dd>This small digital bank lost ₹3.63 crore (about ₹36 million) on 19 December. Police suspect thieves broke into a software supplier that handled payments for the bank’s agents. More than 100 transfers went out in minutes.<sup><a href="https://www.businesstoday.in/technology/news/story/jio-payments-bank-cyber-fraud-rs3-63-crore-lost-through-third-party-system-breach-575824-2026-12-28" target="_blank" rel="noopener">[5]</a></sup></dd>
+        <dt>Saraswat Bank</dt><dd>India’s largest urban cooperative bank, owned by its members, shut its online services on Saturday. It says no account was affected, and expected its app back today.<sup><a href="https://www.freepressjournal.in/mumbai/after-bank-of-maharashtra-saraswat-bank-faces-suspected-cyberattack-temporarily-suspends-mobile-and-internet-banking-services" target="_blank" rel="noopener">[6]</a></sup></dd>
+        <dt>Also</dt><dd>Bank of India’s transfers were still reported as paused. Its shares fell about 4% this morning.<sup><a href="https://www.businesstoday.in/markets/stocks/story/axis-bank-bank-of-india-csb-bank-kvb-sbi-life-shares-stocks-in-focus-after-cybersecurity-incidents-575833-2026-12-28" target="_blank" rel="noopener">[20]</a></sup></dd>
+        <dt>Why it matters</dt><dd>At Jio, the bank saw the fraud but could not stop it until the supplier switched its system off.<sup><a href="https://www.businesstoday.in/technology/news/story/jio-payments-bank-cyber-fraud-rs3-63-crore-lost-through-third-party-system-breach-575824-2026-12-28" target="_blank" rel="noopener">[5]</a></sup> <b>Make sure you can cut off any supplier that can move money, by yourself, at once.</b></dd>
+      </dl>
+    </article>
+    <article class="incident high" data-incident="china-payment-firms-dec26" data-name="China: AI-assisted attack on 50+ payment firms (bank-enterprise links)" id="inc-china-payment-firms-dec26">
+      <div class="chips"><span class="chip sev">High</span><span class="chip">Confidence: Medium</span><span class="chip">Update · Payments · China</span></div>
+      <h3>China: banks warn clients, and some firms unplug the link</h3>
+      <p class="ctx"><b>Background:</b> attackers reportedly used AI to enter companies’ accounting software and send false transfer orders to banks. The orders went down a “direct link”, a connection that lets a company’s software pay straight from its bank account.</p>
+      <dl>
+        <dt>New</dt><dd>The Paper, a Chinese news site, says banks have warned corporate clients. Some firms paused automatic payments, and some staff physically pulled the network cable. It traces some cases to a flaw in Microsoft’s .NET software that was fixed on 8 December.<sup><a href="https://www.thepaper.cn/newsDetail_forward_34800389" target="_blank" rel="noopener">[21]</a></sup> <b>Unverified:</b> single source.</dd>
+        <dt>Not known</dt><dd>No regulator, police force or software supplier has publicly confirmed the cause.<sup><a href="https://m.21jingji.com/article/20261228/herald/3bab8d0c157b610ad54e4797be3e6128.html" target="_blank" rel="noopener">[22]</a></sup> We found no report of the further weekend wave that one source had expected.</dd>
+        <dt>Why it matters</dt><dd>Today is the first full business day since the story broke. <b>Hold unusual orders to new payees until a person confirms them, and ask clients with direct links whether December’s Microsoft updates are installed.</b></dd>
+      </dl>
+    </article>
+  </div>
+  <p class="meta" style="margin-top:10px">Also: Ivanti, a US software maker, still had its cloud help-desk service suspended at 04:35 UTC today, after a security incident.<sup><a href="https://status.ivanticloud.com" target="_blank" rel="noopener">[23]</a></sup> We found no outcome from Sunday’s planned meeting between Bangladesh’s central bank and the banks that lost money,<sup><a href="https://www.tbsnews.net/economy/banking/cyberattacks-steal-tk54cr-four-banks-nagad-tk20cr-recovered-1642561" target="_blank" rel="noopener">[24]</a></sup> no loss figure from Coinbase, the US cryptocurrency exchange, and nothing new on konfipay, the German payment platform, or Nexi, the Italian payments company.</p>
+</section>
+
+<section>
+  <h2><span class="n">4</span>Vulnerabilities to act on</h2>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>Flaw</th><th>What the product is</th><th>What to know</th></tr></thead>
+    <tbody>
+      <tr><td class="cve">No CVE yet</td><td><b>PaperCut NG/MF</b>, office print management</td><td><b>Exploited. Fix due 23:00 UTC tonight.</b> Keep it off the internet until 26.0.8 or 25.0.15 is installed. Version 24 and older get no fix.<sup><a href="https://www.papercut.com/kb/Main/advance-notice-papercut-ng-mf-security-update-scheduled-for-tuesday-29-december-2026/" target="_blank" rel="noopener">[7]</a></sup></td></tr>
+      <tr><td class="cve">Halo2Shell (no CVE yet)</td><td><b>HaloPSA</b>, which IT suppliers use to manage clients</td><td><b>Attack code public; no attacks reported.</b> If you run your own copy, take it offline until a fixed version is installed.<sup><a href="https://www.huntress.com/blog/halo2shell-halopsa" target="_blank" rel="noopener">[9]</a></sup></td></tr>
+      <tr><td class="cve" id="inc-cve-2026-149118">CVE-2026-149118</td><td><b>Apache ActiveMQ Classic</b>, which passes messages between applications</td><td><b>Critical, not known to be exploited.</b> Upgrade to 5.19.13 or 6.4.1, or newer.<sup><a href="https://thehackernews.com/2026/12/critical-apache-activemq-flaw-allows.html" target="_blank" rel="noopener">[12]</a></sup></td></tr>
+      <tr><td class="cve" id="inc-cve-2026-103052">CVE-2026-103052</td><td><b>RSA Authentication Manager</b>, the server behind SecurID login codes</td><td><b>Critical. Attacks not confirmed.</b> Upgrade to 8.9 P4 or newer.<sup><a href="https://community.rsa.com/s/article/RSA-2026-21-Critical-Security-Update-for-RSA-Authentication-Manager" target="_blank" rel="noopener">[25]</a></sup> One automated site lists it as exploited, but gives no evidence.<sup><a href="https://solasintel.com/vulnerabilities/CVE-2026-103052" target="_blank" rel="noopener">[26]</a></sup></td></tr>
+      <tr><td class="cve" id="inc-cve-2026-152079">CVE-2026-152079, CVE-2026-152070</td><td><b>Acronis Backup add-on for cPanel</b>, used by companies that host websites</td><td><b>Exploited. CISA deadline Friday 1 January.</b><sup><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">[27]</a></sup> Install the latest hotfix, and ask your web hosting suppliers to do the same.<sup><a href="https://thehackernews.com/2026/12/hackers-exploit-two-acronis-backup.html" target="_blank" rel="noopener">[28]</a></sup></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="meta" style="margin-top:10px">CISA is the US cyber agency. Its deadlines bind US government bodies, and many banks use them as a benchmark. It has added nothing to its list of exploited flaws since 23 December.<sup><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">[27]</a></sup></p>
+</section>
+
+<section>
+  <h2><span class="n">5</span>Threat actors</h2>
+  <div class="actors">
+    <div class="actor">
+      <h3>FaceStealer (North Korean hacking operation)</h3>
+      <dl>
+        <dt>Type</dt><dd>Cryptocurrency theft. Origin: North Korea, according to the FBI. Confidence: medium, as we read this second-hand.<sup><a href="https://thenextweb.com/news/north-korean-hackers-facestealer-us-ai-chatbots-wsj" target="_blank" rel="noopener">[29]</a></sup></dd>
+        <dt>Methods</dt><dd>A contact’s hijacked account sends a video call. The face is real, recorded earlier, but the sound fails. The victim is told to install a “fix”, which is malicious software that then films them for use on the next victim.<sup><a href="https://thenextweb.com/news/north-korean-hackers-facestealer-us-ai-chatbots-wsj" target="_blank" rel="noopener">[29]</a></sup></dd>
+        <dt>Latest</dt><dd>The Wall Street Journal, citing the hackers’ own server, found more than 1,400 victims. It says they used US chatbots including Gemini, ChatGPT, Claude and Grok. The FBI links the operation to over $400 million in thefts.<sup><a href="https://thenextweb.com/news/north-korean-hackers-facestealer-us-ai-chatbots-wsj" target="_blank" rel="noopener">[29]</a></sup></dd>
+      </dl>
+    </div>
+    <div class="actor">
+      <h3>n0n (extortion group)</h3>
+      <dl>
+        <dt>Type</dt><dd>Threatens to publish stolen data unless paid. Origin: unknown.</dd>
+        <dt>Latest</dt><dd>Today it named AG Insurance, a large Belgian insurer. It claims 179 customer logins and access to a work-accident portal, with a deadline of 31 December. The claim is unverified.<sup><a href="https://www.ransomware.live/id/QUcgSW5zdXJhbmNlQE4wbg" target="_blank" rel="noopener">[30]</a></sup></dd>
+        <dt>Context</dt><dd>AG said on 8 December that copies of customer data may have leaked.<sup><a href="https://news.az/news/belgian-insurer-launches-probe-into-potential-customer-data-breach" target="_blank" rel="noopener">[31]</a></sup> No link to this claim is confirmed.</dd>
+      </dl>
+    </div>
+    <div class="actor">
+      <h3>LockBit 5.0 (ransomware group)</h3>
+      <dl>
+        <dt>Type</dt><dd>Locks or steals data and demands payment. Motive: money.</dd>
+        <dt>Latest</dt><dd>Reportedly claims to hold 257 GB from the West African Development Bank. The bank’s statement names no group and does not confirm the figure.<sup><a href="https://www.socialnetlink.org/2026/12/27/boad-ransomware-attack-data-leak/" target="_blank" rel="noopener">[16]</a></sup></dd>
+      </dl>
+    </div>
+  </div>
+  <p class="meta" style="margin-top:10px">Nobody has been publicly identified for the Maybank Singapore, Bank of Cyprus, Vodafone or Credit Saison incidents.</p>
+</section>
+
+<section>
+  <h2><span class="n">6</span>Regulators and governments</h2>
+  <ul>
+    <li><strong>Singapore:</strong> police and the national Cyber Security Agency said on Sunday that recent data breaches involved AI attack tools, naming ARTEX, CyberStrikeAI and Cairn. These let AI programs hunt for weaknesses and break in with little human help. The operators appear to be overseas, and police say they have identified possible suspects.<sup><a href="https://infohandle.net/2026/12/27/singapore-police-csa-artex-ai-data-breaches/" target="_blank" rel="noopener">[32]</a></sup></li>
+    <li><strong>West Africa:</strong> from Friday, 1 January, banks and payment firms in the West African Monetary Union must report a major cyber incident within 10 hours of finding it. Their security chief must report to the chief executive.<sup><a href="https://www.ecofinagency.com/news-finances/0412-61523-wamu-new-banking-cybersecurity-rules-take-effect-in-january-2027" target="_blank" rel="noopener">[33]</a></sup></li>
+    <li><strong>India:</strong> also from Friday, banks must prove that a customer was at fault for a fraudulent payment. If a third party was breached, customers who report within five days owe nothing.<sup><a href="https://www.businesstoday.in/personal-finance/story/rbi-rules-2027-from-rs25000-fraud-compensation-to-fd-rates-9-banking-changes-you-should-know-575368-2026-12-23" target="_blank" rel="noopener">[34]</a></sup></li>
+    <li>We found nothing new from the US SEC, the UK’s FCA, New York’s DFS or the ECB in the past 24 hours.</li>
+  </ul>
+</section>
+
+<section>
+  <h2><span class="n">7</span>Watchlist: next 1–3 days</h2>
+  <ul>
+    <li><strong>Today:</strong> HaloPSA’s return, and a named fixed version for customers who run their own copy.<sup><a href="https://status.haloservicesolutions.com/" target="_blank" rel="noopener">[10]</a></sup></li>
+    <li><strong>Tonight, 23:00 UTC:</strong> the PaperCut fix. Attackers may study it to find the flaws, so install it quickly.<sup><a href="https://www.papercut.com/kb/Main/advance-notice-papercut-ng-mf-security-update-scheduled-for-tuesday-29-december-2026/" target="_blank" rel="noopener">[7]</a></sup></li>
+    <li><strong>Bank of Cyprus and Maybank Singapore:</strong> dates for web banking to return, and any change to “no data leaked”.</li>
+    <li><strong>Axis Bank:</strong> what the incident was.</li>
+    <li><strong>Thursday 31 December:</strong> n0n’s deadline for AG Insurance.<sup><a href="https://www.ransomware.live/id/QUcgSW5zdXJhbmNlQE4wbg" target="_blank" rel="noopener">[30]</a></sup></li>
+    <li><strong>Friday 1 January:</strong> the Acronis deadline, and the new Indian and West African rules.</li>
+  </ul>
+</section>
+
+<section>
+  <h2><span class="n">8</span>Confidence and gaps</h2>
+  <ul>
+    <li>We read the Maybank, Bank of Cyprus, Axis, Vodafone and Credit Saison statements through news reports, not on the companies’ own sites.</li>
+    <li>HaloPSA is moving by the hour. Our last check was the 05:44 UTC update. “No attacks reported” covers Halo’s own systems and one security firm’s customers, not every server.</li>
+    <li>The Jio details come from one report of a police complaint. How the attackers got in is still a suspicion.</li>
+    <li>BleepingComputer blocked retrieval. We found no fix for the exploited flaw in Microsoft Exchange, the email server software.</li>
+  </ul>
+</section>
+
+<section>
+  <h2><span class="n">9</span>2-minute security fix</h2>
+  <div class="quickfix"><b>Lower the daily transfer limit on your bank account</b>
+    <span class="fixmeta">2 minutes · your bank’s app · your personal accounts</span>
+    <p><b>Why now:</b> Maybank’s first move in Singapore was to cut transfer limits. You can do the same for yourself today. If someone gets into your account, or talks you into a payment, a low limit caps how much can leave in a day.</p>
+    <p class="fixwhere">Where it lives: <b>inside your bank’s own app or website</b>, not in your phone’s settings. Every bank words it differently, and some do not let you change it yourself. Quickest route: open your bank’s app and search for <b>payment limit</b> or <b>transfer limit</b>.</p>
+    <div class="fixroutes">
+      <details open><summary>HSBC UK app</summary><ol>
+        <li>Tap <b>Pay</b>, scroll down and tap <b>Manage payment limits</b>.</li>
+        <li>Choose the account, enter a lower limit and tap <b>Change limit</b>.<sup><a href="https://www.hsbc.co.uk/current-accounts/existing-customers/change-default-payment-limit/" target="_blank" rel="noopener">[35]</a></sup></li>
+        <li>This covers payments to personal accounts in the UK. The limit for paying companies cannot be changed.<sup><a href="https://www.hsbc.co.uk/current-accounts/existing-customers/change-default-payment-limit/" target="_blank" rel="noopener">[35]</a></sup></li>
+      </ol></details>
+      <details><summary>Santander UK app</summary><ol>
+        <li>Tap <b>Pay &amp; transfer</b>.</li>
+        <li>Under <b>Manage</b>, tap <b>Payment limits</b>.</li>
+        <li>Tap the current limit, enter a lower one and approve the change.<sup><a href="https://www.santander.co.uk/mobiledemo/manage-payment-limit" target="_blank" rel="noopener">[36]</a></sup></li>
+      </ol></details>
+      <details><summary>NatWest (app or website)</summary><ol>
+        <li>In the app, look for <b>Payment limits</b>. On the website, look for <b>Manage payment limits</b>.<sup><a href="https://www.natwest.com/support-centre/general-banking-information/general/what-are-the-payment-limits.html" target="_blank" rel="noopener">[37]</a></sup></li>
+      </ol></details>
+      <details><summary>Singapore: lock savings away</summary><ol>
+        <li>UOB’s <b>Money Lock</b>, in the UOB TMRW app, blocks some or all of your savings from leaving online.</li>
+        <li>You can only unlock it in person, at a UOB cash machine in Singapore, so keep enough unlocked for travel.<sup><a href="https://www.uob.com.sg/personal/finlit/articles/money-lock.page" target="_blank" rel="noopener">[38]</a></sup> Other banks may offer something similar.</li>
+      </ol></details>
+      <details><summary>Any other bank, or still can’t find it?</summary><ul>
+        <li>Look under <b>Payments</b>, <b>Security</b> or <b>Settings</b> for “payment limits”, “transfer limits” or “transaction limits”.</li>
+        <li>If there is no such setting, ask through the app’s secure chat, or call the number on the back of your card.</li>
+      </ul></details>
+    </div>
+    <p><b>Once you’re there:</b> pick a figure a little above your largest normal payment. Remember rent, school fees or card bills due in January. You can raise it for a one-off payment and lower it again afterwards.</p>
+    <p><b>Done when:</b> the app confirms the new limit. If anyone ever asks you to raise it, stop: that is a common sign of a scam. Bonus: help an older relative set theirs.</p>
+    <p class="fixnote">For your work devices and accounts, leave this to your IT team.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Glossary</h2>
+  <dl class="gloss">
+    <dt>Web banking</dt><dd>Banking through a website in a browser, as opposed to a phone app.</dd>
+    <dt>Transfer limit</dt><dd>The most money that can leave an account online in one payment or one day.</dd>
+    <dt>PSA software</dt><dd>Professional services automation: the system an IT company uses to run support requests, billing and client records.</dd>
+    <dt>Exploit / attack code</dt><dd>A ready-made program that uses a flaw to break in.</dd>
+    <dt>Exploited</dt><dd>Already being used by attackers, not just possible in theory.</dd>
+    <dt>Vulnerability / CVE</dt><dd>A flaw in software. A CVE number is its public reference.</dd>
+    <dt>Hotfix</dt><dd>A small, urgent repair released between normal software updates.</dd>
+    <dt>Firewall</dt><dd>A barrier that decides which network traffic is let through.</dd>
+    <dt>Message broker</dt><dd>Software that passes messages between applications, for example a payment order from one system to the next.</dd>
+    <dt>WebSocket connector</dt><dd>An optional doorway that lets web pages hold an open connection to a server.</dd>
+    <dt>Sort code</dt><dd>The six-digit number that identifies a UK bank branch.</dd>
+    <dt>Direct Debit</dt><dd>A standing permission for a company to collect money from your bank account.</dd>
+    <dt>Built-in (default) login</dt><dd>An account that comes with a product. If it is not switched off, strangers may be able to use it.</dd>
+    <dt>Login token</dt><dd>A digital pass that keeps you signed in after you enter your password.</dd>
+    <dt>Encrypted</dt><dd>Scrambled, so that only someone with the right key can read it.</dd>
+    <dt>Direct link (bank-enterprise)</dt><dd>A connection that lets a company’s own software send payment orders straight to its bank.</dd>
+    <dt>.NET</dt><dd>Microsoft software that many business programs are built on.</dd>
+    <dt>Crore</dt><dd>An Indian and Bangladeshi unit equal to 10 million.</dd>
+    <dt>Payee</dt><dd>The person or company receiving a payment.</dd>
+    <dt>SecurID</dt><dd>RSA’s small device or app that shows a changing code, used as a second check when logging in.</dd>
+    <dt>cPanel</dt><dd>A control panel that web hosting companies use to run websites.</dd>
+    <dt>CISA’s exploited list (KEV)</dt><dd>The US cyber agency’s public list of flaws that attackers are known to be using, with fix-by dates for US agencies.</dd>
+    <dt>Ransomware / extortion</dt><dd>Locking files, or threatening to publish stolen data, unless the victim pays.</dd>
+    <dt>AI attack tools (ARTEX and others)</dt><dd>Programs that let artificial intelligence look for weaknesses and carry out the steps of a break-in.</dd>
+    <dt>Cryptocurrency</dt><dd>Digital money, such as Bitcoin, that is not issued by a central bank.</dd>
+  </dl>
+</section>
+
+<section class="sources">
+  <h2>Sources</h2>
+  <ol>
+    <li>The Straits Times via Stomp, "MAS closely following up with Maybank Singapore on cyberattack, unauthorised fund transfers of $227k", 28 Dec 2026 <span class="tag">Secondary</span><br><a href="https://www.stomp.sg/trending-now/mas-closely-following-maybank-singapore-cyberattack-unauthorised-fund-transfers-227k" target="_blank" rel="noopener">stomp.sg/trending-now/mas-closely-following-maybank-singapor…</a></li>
+    <li>The Hacker News, "Halo Takes Its Entire Hosted PSA Platform Offline After a No-Login Exploit for HaloPSA Goes Public", 28 Dec 2026 <span class="tag">Secondary</span><br><a href="https://thehackernews.com/2026/12/halo-takes-its-entire-hosted-psa.html" target="_blank" rel="noopener">thehackernews.com/2026/12/halo-takes-its-entire-hosted-psa.html</a></li>
+    <li>Cyprus Mail, "Bank of Cyprus suspends services after suspected cyberattack", 27 Dec 2026 <span class="tag">Secondary</span><br><a href="https://cyprus-mail.com/2026/12/27/bank-of-cyprus-suspends-services-after-suspected-cyberattack" target="_blank" rel="noopener">cyprus-mail.com/2026/12/27/bank-of-cyprus-suspends-services-…</a></li>
+    <li>Forethreat, "Axis Bank says it detected a cyber security incident", quoting the bank's exchange filing, 27 Dec 2026 <span class="tag">Secondary</span><br><a href="https://forethreat.com/news/axis-bank-cyber-security-incident-dec-2026/" target="_blank" rel="noopener">forethreat.com/news/axis-bank-cyber-security-incident-dec-2026</a></li>
+    <li>BusinessToday, "Jio Payments Bank cyber fraud: ₹3.63 crore lost through third party system breach", 28 Dec 2026 <span class="tag">Secondary</span><br><a href="https://www.businesstoday.in/technology/news/story/jio-payments-bank-cyber-fraud-rs3-63-crore-lost-through-third-party-system-breach-575824-2026-12-28" target="_blank" rel="noopener">businesstoday.in/technology/news/story/jio-payments-bank-cyb…</a></li>
+    <li>Free Press Journal, report on Saraswat Bank suspending online services, 27 Dec 2026 <span class="tag">Secondary</span><br><a href="https://www.freepressjournal.in/mumbai/after-bank-of-maharashtra-saraswat-bank-faces-suspected-cyberattack-temporarily-suspends-mobile-and-internet-banking-services" target="_blank" rel="noopener">freepressjournal.in/mumbai/after-bank-of-maharashtra-saraswa…</a></li>
+    <li>PaperCut, "Advance notice: PaperCut NG/MF security update scheduled for Tuesday, 29 December 2026", 24 Dec 2026, checked 28 Dec <span class="tag">Primary</span><br><a href="https://www.papercut.com/kb/Main/advance-notice-papercut-ng-mf-security-update-scheduled-for-tuesday-29-december-2026/" target="_blank" rel="noopener">papercut.com/kb/Main/advance-notice-papercut-ng-mf-security-…</a></li>
+    <li>Reuters via Yahoo Finance, "Malaysia's Maybank restricts web banking in Singapore after cyberattack", 28 Dec 2026 <span class="tag">Secondary</span><br><a href="https://finance.yahoo.com/technology/ai/articles/malaysias-maybank-restricts-banking-singapore-024138915.html" target="_blank" rel="noopener">finance.yahoo.com/technology/ai/articles/malaysias-maybank-r…</a></li>
+    <li>Huntress, research post on the Halo2Shell exploit, 27 Dec 2026 <span class="tag">Primary</span><br><a href="https://www.huntress.com/blog/halo2shell-halopsa" target="_blank" rel="noopener">huntress.com/blog/halo2shell-halopsa</a></li>
+    <li>Halo Service Solutions, status page for the HaloPSA security incident, checked 28 Dec 2026, update of 05:44 UTC <span class="tag">Primary</span><br><a href="https://status.haloservicesolutions.com/" target="_blank" rel="noopener">status.haloservicesolutions.com</a></li>
+    <li>TMCnet, "Suspected Cyberattack Prompts Bank of Cyprus Web Banking Halt", 27 Dec 2026 <span class="tag">Secondary</span><br><a href="https://insight.tmcnet.com/insight/suspected-cyberattack-prompts-bank-of-cyprus-web-banking-halt-625218" target="_blank" rel="noopener">insight.tmcnet.com/insight/suspected-cyberattack-prompts-ban…</a></li>
+    <li>The Hacker News, "Critical Apache ActiveMQ Flaw Allows Unauthenticated RCE on Brokers with WebSockets Enabled", 28 Dec 2026 <span class="tag">Secondary</span><br><a href="https://thehackernews.com/2026/12/critical-apache-activemq-flaw-allows.html" target="_blank" rel="noopener">thehackernews.com/2026/12/critical-apache-activemq-flaw-allows.html</a></li>
+    <li>Forethreat, report on Apache ActiveMQ Classic flaw CVE-2026-149118, 27 Dec 2026 <span class="tag">Secondary</span><br><a href="https://forethreat.com/news/apache-activemq-cve-2026-149118-websocket-unauthenticated-rce/" target="_blank" rel="noopener">forethreat.com/news/apache-activemq-cve-2026-149118-websocket-unauthenticated-rce</a></li>
+    <li>The Next Web, "Vodafone UK says a breach may have exposed some customers' bank details", 27 Dec 2026 <span class="tag">Secondary</span><br><a href="https://thenextweb.com/news/vodafone-uk-data-breach-bank-details-customers" target="_blank" rel="noopener">thenextweb.com/news/vodafone-uk-data-breach-bank-details-customers</a></li>
+    <li>Japan Cyber Watch, "Credit Saison Breach: A Built-In ID, Not Fully Disabled, Opened Its Monitoring System", 27 Dec 2026 <span class="tag">Secondary</span><br><a href="https://japancyberwatch.com/articles/credit-saison-monitoring-system-built-in-id-breach-2026" target="_blank" rel="noopener">japancyberwatch.com/articles/credit-saison-monitoring-system-built-in-id-breach-2026</a></li>
+    <li>Social Net Link, "West African Development Bank BOAD confirms ransomware attack and data leak", 27 Dec 2026 <span class="tag">Secondary</span><br><a href="https://www.socialnetlink.org/2026/12/27/boad-ransomware-attack-data-leak/" target="_blank" rel="noopener">socialnetlink.org/2026/12/27/boad-ransomware-attack-data-leak</a></li>
+    <li>RNZ via 1News, "Hackers 'retrieve information' in attack on police system", 27 Dec 2026 <span class="tag">Secondary</span><br><a href="https://1news.co.nz/2026/12/27/hackers-retrieve-information-in-attack-on-police-system" target="_blank" rel="noopener">1news.co.nz/2026/12/27/hackers-retrieve-information-in-attack-on-police-system</a></li>
+    <li>The Hacker News, "Intruder Breached Mistral AI's Vibe Sandboxes, Exposure of Customer Code and Secrets Unresolved", 28 Dec 2026 <span class="tag">Secondary</span><br><a href="https://thehackernews.com/2026/12/intruder-breached-mistral-ais-vibe.html" target="_blank" rel="noopener">thehackernews.com/2026/12/intruder-breached-mistral-ais-vibe.html</a></li>
+    <li>TechBag, "Bank of India stops online transfers after a cyber attempt, its third report in six days", 26 Dec 2026 <span class="tag">Secondary</span><br><a href="https://www.thetechbag.com/blog/bank-of-india-online-transfers-stopped-cyber-attempt" target="_blank" rel="noopener">thetechbag.com/blog/bank-of-india-online-transfers-stopped-cyber-attempt</a></li>
+    <li>BusinessToday, "Axis Bank, Bank of India, CSB Bank, KVB, SBI Life shares fall up to 4% after cybersecurity incidents", 28 Dec 2026 <span class="tag">Secondary</span><br><a href="https://www.businesstoday.in/markets/stocks/story/axis-bank-bank-of-india-csb-bank-kvb-sbi-life-shares-stocks-in-focus-after-cybersecurity-incidents-575833-2026-12-28" target="_blank" rel="noopener">businesstoday.in/markets/stocks/story/axis-bank-bank-of-indi…</a></li>
+    <li>The Paper, report on attacks on bank-enterprise direct links (in Chinese), 28 Dec 2026 <span class="tag">Secondary</span><br><a href="https://www.thepaper.cn/newsDetail_forward_34800389" target="_blank" rel="noopener">thepaper.cn/newsDetail_forward_34800389</a></li>
+    <li>21st Century Business Herald, report on Kingdee and Yonyou (in Chinese), 28 Dec 2026 <span class="tag">Secondary</span><br><a href="https://m.21jingji.com/article/20261228/herald/3bab8d0c157b610ad54e4797be3e6128.html" target="_blank" rel="noopener">m.21jingji.com/article/20261228/herald/3bab8d0c157b610ad54e4797be3e6128.html</a></li>
+    <li>Ivanti, "Ivanti Cloud Status", checked 28 Dec 2026, update of 04:35 UTC <span class="tag">Primary</span><br><a href="https://status.ivanticloud.com" target="_blank" rel="noopener">status.ivanticloud.com</a></li>
+    <li>The Business Standard (Bangladesh), "Cyberattacks steal Tk54cr from four banks, Nagad; Tk20cr recovered", Dec 2026 <span class="tag">Secondary</span><br><a href="https://www.tbsnews.net/economy/banking/cyberattacks-steal-tk54cr-four-banks-nagad-tk20cr-recovered-1642561" target="_blank" rel="noopener">tbsnews.net/economy/banking/cyberattacks-steal-tk54cr-four-b…</a></li>
+    <li>RSA, "RSA-2026-21: Critical Security Update for RSA Authentication Manager", last modified 16 Nov 2026 <span class="tag">Primary</span><br><a href="https://community.rsa.com/s/article/RSA-2026-21-Critical-Security-Update-for-RSA-Authentication-Manager" target="_blank" rel="noopener">community.rsa.com/s/article/RSA-2026-21-Critical-Security-Up…</a></li>
+    <li>SOLAS Intel, automated entry for CVE-2026-103052, updated 27 Dec 2026 <span class="tag">Secondary</span><br><a href="https://solasintel.com/vulnerabilities/CVE-2026-103052" target="_blank" rel="noopener">solasintel.com/vulnerabilities/CVE-2026-103052</a></li>
+    <li>CISA, "Known Exploited Vulnerabilities Catalog", checked 28 Dec 2026 <span class="tag">Primary</span><br><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">cisa.gov/known-exploited-vulnerabilities-catalog</a></li>
+    <li>The Hacker News, "Hackers Exploit Two Acronis Backup Plugin Flaws Threatening Linux Hosting Servers", 19 Dec 2026 <span class="tag">Secondary</span><br><a href="https://thehackernews.com/2026/12/hackers-exploit-two-acronis-backup.html" target="_blank" rel="noopener">thehackernews.com/2026/12/hackers-exploit-two-acronis-backup.html</a></li>
+    <li>The Next Web, "North Korean hackers used US AI to steal faces and crypto, WSJ reports", 26 Dec 2026 <span class="tag">Secondary</span><br><a href="https://thenextweb.com/news/north-korean-hackers-facestealer-us-ai-chatbots-wsj" target="_blank" rel="noopener">thenextweb.com/news/north-korean-hackers-facestealer-us-ai-chatbots-wsj</a></li>
+    <li>Ransomware.live, tracker entry for the n0n claim against AG Insurance, 28 Dec 2026 <span class="tag">Secondary</span><br><a href="https://www.ransomware.live/id/QUcgSW5zdXJhbmNlQE4wbg" target="_blank" rel="noopener">ransomware.live/id/QUcgSW5zdXJhbmNlQE4wbg</a></li>
+    <li>News.az, report on AG Insurance's statement about a possible customer data leak, 8 Dec 2026 <span class="tag">Secondary</span><br><a href="https://news.az/news/belgian-insurer-launches-probe-into-potential-customer-data-breach" target="_blank" rel="noopener">news.az/news/belgian-insurer-launches-probe-into-potential-customer-data-breach</a></li>
+    <li>Infohandle, report on the joint statement by Singapore police and the Cyber Security Agency, 27 Dec 2026 <span class="tag">Secondary</span><br><a href="https://infohandle.net/2026/12/27/singapore-police-csa-artex-ai-data-breaches/" target="_blank" rel="noopener">infohandle.net/2026/12/27/singapore-police-csa-artex-ai-data-breaches</a></li>
+    <li>Ecofin Agency, "WAMU: New Banking Cybersecurity Rules Take Effect in January 2027", Dec 2026 <span class="tag">Secondary</span><br><a href="https://www.ecofinagency.com/news-finances/0412-61523-wamu-new-banking-cybersecurity-rules-take-effect-in-january-2027" target="_blank" rel="noopener">ecofinagency.com/news-finances/0412-61523-wamu-new-banking-c…</a></li>
+    <li>BusinessToday, "RBI rules 2027: From ₹25,000 fraud compensation to FD rates, 9 banking changes you should know", 23 Dec 2026 <span class="tag">Secondary</span><br><a href="https://www.businesstoday.in/personal-finance/story/rbi-rules-2027-from-rs25000-fraud-compensation-to-fd-rates-9-banking-changes-you-should-know-575368-2026-12-23" target="_blank" rel="noopener">businesstoday.in/personal-finance/story/rbi-rules-2027-from-…</a></li>
+    <li>HSBC UK, help page on changing a daily payment limit, checked 28 Dec 2026 <span class="tag">Primary</span><br><a href="https://www.hsbc.co.uk/current-accounts/existing-customers/change-default-payment-limit/" target="_blank" rel="noopener">hsbc.co.uk/current-accounts/existing-customers/change-default-payment-limit</a></li>
+    <li>Santander UK, "Manage payment limit" app guide, checked 28 Dec 2026 <span class="tag">Primary</span><br><a href="https://www.santander.co.uk/mobiledemo/manage-payment-limit" target="_blank" rel="noopener">santander.co.uk/mobiledemo/manage-payment-limit</a></li>
+    <li>NatWest, "What are the payment limits?", checked 28 Dec 2026 <span class="tag">Primary</span><br><a href="https://www.natwest.com/support-centre/general-banking-information/general/what-are-the-payment-limits.html" target="_blank" rel="noopener">natwest.com/support-centre/general-banking-information/gener…</a></li>
+    <li>UOB, Money Lock guide, checked 28 Dec 2026 <span class="tag">Primary</span><br><a href="https://www.uob.com.sg/personal/finlit/articles/money-lock.page" target="_blank" rel="noopener">uob.com.sg/personal/finlit/articles/money-lock.page</a></li>
+  </ol>
+  <p class="meta" style="margin-top:10px">Automated open-source intelligence; verify before acting.</p>
+</section>
+
+<footer>Automated open-source intelligence; verify before acting. Audio is a machine-read summary of the page. <span class="sisterline">Also read the <a class="sister" href="https://ai.availabiliti.com/" target="_blank" rel="noopener">AI Brief ↗</a></span></footer>
+</div>
+<script>
+(function(){
+  var a=document.getElementById('audio'); if(!a) return;
+  var p=a.closest('.player'), pp=document.getElementById('pp'), seek=document.getElementById('seek'),
+      tcur=document.getElementById('tcur'), tdur=document.getElementById('tdur'), rate=document.getElementById('rate');
+  function fmt(t){t=Math.max(0,Math.floor(t||0));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0');}
+  // Speed: one button that cycles 1x -> 1.25x -> 1.5x, remembered on this device.
+  var RATES=[1,1.25,1.5], KR='cyberbrief-rate';
+  function setRate(r){a.playbackRate=r;a.defaultPlaybackRate=r;rate.textContent=r+'×';rate.classList.toggle('on',r!==1);
+    rate.setAttribute('aria-label','Playback speed, '+r+' times');try{localStorage.setItem(KR,String(r));}catch(e){}}
+  var r0=1;try{r0=parseFloat(localStorage.getItem(KR))||1;}catch(e){} if(RATES.indexOf(r0)<0)r0=1; setRate(r0);
+  rate.addEventListener('click',function(){setRate(RATES[(RATES.indexOf(a.playbackRate)+1)%RATES.length]||1);});
+  a.addEventListener('loadedmetadata',function(){a.playbackRate=a.defaultPlaybackRate;});
+  // Play / pause
+  pp.addEventListener('click',function(){if(a.paused){a.play().catch(function(){});}else{a.pause();}});
+  function state(){var on=!a.paused&&!a.ended;p.classList.toggle('playing',on);pp.setAttribute('aria-label',on?'Pause':'Play');}
+  ['play','playing','pause','ended','emptied'].forEach(function(ev){a.addEventListener(ev,state);});
+  // Scrubber and times
+  var dragging=false;
+  function paint(t){var d=a.duration;var f=(isFinite(d)&&d>0)?Math.min(1,t/d):0;seek.style.setProperty('--p',(f*100).toFixed(2)+'%');tcur.textContent=fmt(t);}
+  function tick(){if(dragging)return;var d=a.duration;seek.value=(isFinite(d)&&d>0)?Math.round(a.currentTime/d*1000):0;paint(a.currentTime);}
+  function durUp(){tdur.textContent=isFinite(a.duration)&&a.duration>0?fmt(a.duration):'--:--';tick();}
+  ['timeupdate','seeked','loadedmetadata','durationchange','emptied'].forEach(function(ev){a.addEventListener(ev,ev==='timeupdate'||ev==='seeked'?tick:durUp);});
+  durUp(); state();
+  seek.addEventListener('input',function(){dragging=true;var d=a.duration;if(isFinite(d))paint(seek.value/1000*d);});
+  seek.addEventListener('change',function(){var d=a.duration;if(isFinite(d)&&d>0){try{a.currentTime=seek.value/1000*d;}catch(e){} a.dispatchEvent(new Event('cb-userseek'));}dragging=false;tick();});
+  // Skip 10 seconds (buttons, lock screen and headphones)
+  function skip(s){var d=a.duration,t=(a.currentTime||0)+s;if(isFinite(d)&&d>0)t=Math.min(t,d-0.25);
+    try{a.currentTime=Math.max(0,t);}catch(e){} a.dispatchEvent(new Event('cb-userseek'));tick();}
+  document.querySelectorAll('.player .skip').forEach(function(b){b.addEventListener('click',function(){skip(parseFloat(b.dataset.s));});});
+  if('mediaSession' in navigator){try{
+    navigator.mediaSession.setActionHandler('seekbackward',function(e){skip(-((e&&e.seekOffset)||10));});
+    navigator.mediaSession.setActionHandler('seekforward',function(e){skip((e&&e.seekOffset)||10);});}catch(e){}}
+  if('mediaSession' in navigator){try{navigator.mediaSession.metadata=new MediaMetadata({title:'Cyber Brief, 28 Dec 2026',artist:'Daily threat intelligence'});}catch(e){}}
+})();
+</script>
+<style>
+.cb-col > h2{margin-bottom:0}
+.cb-col > h2 .cb-tog{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;width:100%;cursor:pointer;font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+.cb-col > h2 .cb-tog:focus-visible{outline:2px solid var(--warm);outline-offset:3px;border-radius:6px}
+.cb-col > h2 .cb-tog::after{content:"";margin-left:auto;flex:none;width:9px;height:9px;border-right:2.5px solid var(--muted);border-bottom:2.5px solid var(--muted);transform:rotate(45deg);transition:transform .18s}
+.cb-col.cb-open > h2 .cb-tog::after{transform:rotate(-135deg)}
+.cb-col > h2 .cb-hint{font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.cb-col.cb-open > h2 .cb-hint{display:none}
+.cb-col > .cb-body{margin-top:10px}
+.cb-col:not(.cb-open) > .cb-body{display:none}
+</style>
+<script>
+/* Glossary, Sources, the incident/story index, the full glossary and the archive start collapsed.
+   Tap the heading to open; links that point inside a closed section open it automatically. */
+(function(){
+  function wanted(s){
+    if(s.hidden||s.classList.contains('cb-col'))return false;
+    if(['incidents','glossary','archive'].indexOf(s.id)>=0||s.classList.contains('sources'))return true;
+    var h=s.querySelector(':scope > h2');return !!h&&h.textContent.trim()==='Glossary';
+  }
+  function setOpen(s,o){s.classList.toggle('cb-open',o);var b=s.querySelector(':scope > h2 .cb-tog');if(b)b.setAttribute('aria-expanded',o?'true':'false');}
+  function prep(s){
+    var h=s.querySelector(':scope > h2');if(!h)return;
+    s.classList.add('cb-col');
+    var body=document.createElement('div');body.className='cb-body';
+    while(h.nextSibling)body.appendChild(h.nextSibling);
+    s.appendChild(body);
+    var b=document.createElement('button');b.type='button';b.className='cb-tog';b.setAttribute('aria-expanded','false');
+    while(h.firstChild)b.appendChild(h.firstChild);
+    var hint=document.createElement('span');hint.className='cb-hint';hint.textContent='Tap to open';b.appendChild(hint);
+    h.appendChild(b);
+    b.addEventListener('click',function(){setOpen(s,!s.classList.contains('cb-open'));});
+  }
+  function scan(){[].forEach.call(document.querySelectorAll('section'),function(s){if(wanted(s))prep(s);});}
+  function reveal(){
+    var h=decodeURIComponent((location.hash||'').slice(1));if(!h)return;
+    var ids=[h,h.replace(/^d-\d{4}-\d{2}-\d{2}-?/,'')];
+    for(var i=0;i<ids.length;i++){
+      if(!ids[i])continue;var el=document.getElementById(ids[i]);if(!el)continue;
+      var s=el.classList.contains('cb-col')?el:el.closest('.cb-col');
+      if(s&&!s.classList.contains('cb-open')){setOpen(s,true);setTimeout(function(){el.scrollIntoView({block:'start'});},30);}
+      if(el.tagName==='DETAILS')el.open=true;
+      return;
+    }
+  }
+  scan();
+  new MutationObserver(function(){scan();}).observe(document.body,{childList:true,subtree:true});
+  window.addEventListener('hashchange',function(){setTimeout(reveal,80);});
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="#"]');if(a)setTimeout(reveal,120);});
+  setTimeout(reveal,150);
+})();
+</script>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){});
+  /* Save every brief for offline reading each time the app opens online; on Android also refresh in the background. */
+  navigator.serviceWorker.ready.then(function(reg){
+    if(navigator.onLine&&reg.active)reg.active.postMessage('save-briefs');
+    if('periodicSync' in reg){try{reg.periodicSync.register('save-briefs',{minInterval:12*60*60*1000}).catch(function(){});}catch(e){}}
+  }).catch(function(){});});}</script>
+</body>
+</html>
