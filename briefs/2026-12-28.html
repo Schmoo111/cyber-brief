@@ -301,7 +301,7 @@ header .briefnav .bp.on{background:#fff;color:var(--brand)}
   <span class="eyebrow">Daily threat intelligence · Global banking</span>
   <h1>Cyber Brief</h1>
   <p class="dateline">Monday 28 December 2026 · Edition 41</p>
-  <div class="meta headmeta">Compiled ~05:50 UTC; covers roughly 27–28 Dec. <details class="more"><summary>More</summary><p>Built from live web search. Technical terms are explained in the glossary at the end.</p></details></div>
+  <div class="meta headmeta">Compiled ~05:50 UTC; covers roughly 27–28 Dec. <details class="more"><summary>More</summary><p>Built from live web search. Technical terms are explained in the glossary at the end. · Updated 7:00 am ET</p></details></div>
 <nav class="briefnav" aria-label="Briefs"><span class="bp on" aria-current="page">Cyber</span><a class="bp" href="https://ai.availabiliti.com/" target="_blank" rel="noopener">AI</a><a class="bp" href="https://pqc.availabiliti.com/" target="_blank" rel="noopener">PQC</a></nav></header>
 <div class="player" role="region" aria-label="Audio briefing" data-date="2026-12-28" data-base="../" data-voices="emma,boss" data-voice="emma">
   <div class="lbl"><strong>Listen to the brief</strong><span id="dur">Spoken summary</span></div>
@@ -348,6 +348,69 @@ header .briefnav .bp.on{background:#fff;color:var(--brand)}
 })();
 </script>
 
+<section class="latest">
+  <h2>Latest updates</h2>
+  <div class="update">
+    <h3>Update at 7:00 am ET, 28 December</h3>
+    <ul>
+      <li><strong>J&amp;T Banka, a Czech bank, has shut online banking for all 120,000 customers.</strong> It says intruders reached some personal data. The bank announced this on Sunday, but our morning edition missed it.<sup><a href="https://www.newstream.cz/zpravy-z-firem/hackeri-se-dostali-i-k-osobnim-udajum-klientu-j-t-banky-klienti-musi-byt-na-pozoru-pred-zneuzitim" target="_blank" rel="noopener">[39]</a></sup></li>
+      <li><strong>HaloPSA is back online, and a fix is available for companies that run their own copy.</strong><sup><a href="https://status.haloservicesolutions.com/" target="_blank" rel="noopener">[44]</a></sup></li>
+      <li><strong>Bank of Cyprus has restored every service.</strong> It still reports no leaked data or unauthorised payments.<sup><a href="https://cyprus-mail.com/2026/12/28/bank-of-cyprus-restores-services-after-suspected-cyberattack" target="_blank" rel="noopener">[43]</a></sup></li>
+      <li><strong>Cacti, a network monitoring tool, has a critical flaw with no fix yet.</strong><sup><a href="https://github.com/Cacti/cacti/security/advisories/GHSA-qpc4-4j9q-wc9g" target="_blank" rel="noopener">[45]</a></sup></li>
+    </ul>
+    <div class="incidents">
+      <article class="incident high" data-incident="czech-banks-dec26" data-name="Czech banks: J&amp;T Banka attack and Penta Bank outage (Dec 2026)" id="inc-czech-banks-dec26">
+        <div class="chips"><span class="chip sev">High</span><span class="chip">Confidence: High</span><span class="chip">Banks · Czech Republic and Slovakia · New to this brief</span></div>
+        <h3>J&amp;T Banka: all 120,000 customers locked out, some personal data accessed</h3>
+        <p class="ctx"><b>Background:</b> J&amp;T Banka is a Czech private and investment bank that also operates in Slovakia. Penta Bank is a smaller Czech bank.</p>
+        <dl>
+          <dt>J&amp;T said</dt><dd>It has been under attack since 25 December. Online and mobile banking are restricted, and outgoing payments are limited. Cards still work. Someone gained access to some customers’ personal data, and the bank is still working out how much. No customer has lost money.<sup><a href="https://www.newstream.cz/zpravy-z-firem/hackeri-se-dostali-i-k-osobnim-udajum-klientu-j-t-banky-klienti-musi-byt-na-pozoru-pred-zneuzitim" target="_blank" rel="noopener">[39]</a></sup></dd>
+          <dt>Penta said</dt><dd>It switched off online and mobile banking on 22 December as a precaution, and says money and data are safe.<sup><a href="https://cnn.iprima.cz/banky-celi-kybernetickym-utokum-klienti-penty-uz-sesty-den-nemohou-na-sve-ucty-530718" target="_blank" rel="noopener">[41]</a></sup> Its website still showed the restriction today.<sup><a href="https://www.pentabank.cz/" target="_blank" rel="noopener">[42]</a></sup> It has not said whether anyone broke in.<sup><a href="https://www.aktu.news/ceske-banky-celi-vlne-kyberutoku-j-t-banka-vypnula-bankovnictvi-vsem-klientum-hackeri-se-dostali-k-osobnim-udajum" target="_blank" rel="noopener">[40]</a></sup></dd>
+          <dt>Not known</dt><dd>Who is behind the J&amp;T attack, how they got in, and when services will return. No link between the Czech cases is confirmed.<sup><a href="https://www.aktu.news/ceske-banky-celi-vlne-kyberutoku-j-t-banka-vypnula-bankovnictvi-vsem-klientum-hackeri-se-dostali-k-osobnim-udajum" target="_blank" rel="noopener">[40]</a></sup></dd>
+          <dt>Why it matters</dt><dd>On 21 December about 30 customers of Fio banka, another Czech bank, lost roughly €500,000, which it refunded.<sup><a href="https://cnn.iprima.cz/banky-celi-kybernetickym-utokum-klienti-penty-uz-sesty-den-nemohou-na-sve-ucty-530718" target="_blank" rel="noopener">[41]</a></sup> <b>If you pay or receive money through these banks, expect delays, and phone a known number before accepting any new account details.</b></dd>
+        </dl>
+      </article>
+      <article class="incident high" data-incident="halopsa-dec26" data-name="HaloPSA no-login exploit (Halo2Shell)" id="inc-halopsa-dec26">
+        <div class="chips"><span class="chip sev">High</span><span class="chip">Confidence: High</span><span class="chip">Update · Vulnerability · Supplier software</span></div>
+        <h3>HaloPSA: hosted copies are fixed and back; self-hosted ones need action</h3>
+        <p class="ctx"><b>Background:</b> HaloPSA is the software many outside IT companies use to manage their clients. Attack code published on Sunday lets a stranger take over a server without a password.</p>
+        <dl>
+          <dt>New</dt><dd>Halo patched every copy it hosts and brought them back by 06:25 UTC. Files containing the fixes are now available to customers who run their own copy. The status page gives no version number.<sup><a href="https://status.haloservicesolutions.com/" target="_blank" rel="noopener">[44]</a></sup></dd>
+          <dt>Status</dt><dd>At 10:20 UTC Halo said all copies remained online. It expects to publish the cause within seven days.<sup><a href="https://status.haloservicesolutions.com/" target="_blank" rel="noopener">[44]</a></sup> We found no confirmed attacks, but security firm Huntress warns that its monitoring could miss the early steps of one.<sup><a href="https://www.huntress.com/blog/halo2shell-halopsa" target="_blank" rel="noopener">[9]</a></sup></dd>
+          <dt>Why it matters</dt><dd>The remaining risk is suppliers who run their own copy. <b>Ask them to confirm in writing that the fix is installed, and that they have checked for new accounts, access keys and password resets since Sunday evening.</b></dd>
+        </dl>
+      </article>
+      <article class="incident high" data-incident="cacti-nginx-bypass-dec26" data-name="Cacti login bypass on some nginx servers (GHSA-qpc4-4j9q-wc9g)" id="inc-cacti-nginx-bypass-dec26">
+        <div class="chips"><span class="chip sev">High</span><span class="chip">Confidence: Medium</span><span class="chip">Vulnerability · Method public · No fix yet · New to this brief</span></div>
+        <h3>Cacti: strangers can make themselves administrators</h3>
+        <p class="ctx"><b>Background:</b> Cacti is free software that IT teams use to watch over network equipment. Here, a specially written web address tricks it into skipping the login page.</p>
+        <dl>
+          <dt>What happened</dt><dd>The advisory, published on Sunday, rates the flaw 9.8 out of 10 and lists no fixed version.<sup><a href="https://github.com/Cacti/cacti/security/advisories/GHSA-qpc4-4j9q-wc9g" target="_blank" rel="noopener">[45]</a></sup> It works only where nginx, a popular web server, is set up in a certain way. Demonstration code is public, but no attacks are confirmed.<sup><a href="https://thehackernews.com/2026/12/critical-cacti-flaw-lets-attackers.html" target="_blank" rel="noopener">[46]</a></sup></dd>
+          <dt>Why it matters</dt><dd>A monitoring tool holds a map of your network. <b>Limit who can reach Cacti, have the web server settings corrected, and check for accounts nobody recognises.</b> Rogue accounts stay in place after the settings are fixed.<sup><a href="https://thehackernews.com/2026/12/critical-cacti-flaw-lets-attackers.html" target="_blank" rel="noopener">[46]</a></sup></dd>
+        </dl>
+      </article>
+      <article class="incident med" data-incident="bank-of-cyprus-dec26" data-name="Bank of Cyprus suspected cyberattack, web banking suspended" id="inc-bank-of-cyprus-dec26">
+        <div class="chips"><span class="chip sev">Medium</span><span class="chip">Confidence: High</span><span class="chip">Update · Bank · Cyprus</span></div>
+        <h3>Bank of Cyprus: everything is back</h3>
+        <p class="ctx"><b>Background:</b> Bank of Cyprus, one of the island’s largest banks, switched off web banking on Sunday after spotting unusual activity.</p>
+        <dl>
+          <dt>Bank said</dt><dd>All services were fully available again on Monday. It believes the activity was part of a wider, automated attack campaign around the world. No attacker has been named.<sup><a href="https://cyprus-mail.com/2026/12/28/bank-of-cyprus-restores-services-after-suspected-cyberattack" target="_blank" rel="noopener">[43]</a></sup></dd>
+          <dt>Why it matters</dt><dd>It switched off early and was back in about a day. <b>That is a useful yardstick: could you shut one channel, check it and reopen it that fast?</b></dd>
+        </dl>
+      </article>
+      <article class="incident med" data-incident="kyobo-securities-dec26" data-name="Kyobo Securities (South Korea) website data leak (992 people)" id="inc-kyobo-securities-dec26">
+        <div class="chips"><span class="chip sev">Medium</span><span class="chip">Confidence: High</span><span class="chip">Broker · South Korea · Data theft · New to this brief</span></div>
+        <h3>Kyobo Securities: a page with no login leaked customer details</h3>
+        <p class="ctx"><b>Background:</b> Kyobo Securities is a South Korean stockbroker.</p>
+        <dl>
+          <dt>Company said</dt><dd>Early on 25 December someone repeatedly queried a website lookup service that needed no login. Details of 857 customers and 135 staff leaked, including names, phone numbers, addresses and encrypted ID numbers. It took about 14 hours to notice. No misuse has been reported.<sup><a href="https://www.etoday.co.kr/news/view/2665955" target="_blank" rel="noopener">[47]</a></sup></dd>
+          <dt>Why it matters</dt><dd>The numbers are small, but the weakness is common. <b>Ask for a list of every page on your website that returns personal data without a login.</b></dd>
+        </dl>
+      </article>
+    </div>
+    <p class="meta" style="margin-top:10px">Also: Saraswat Bank in India reopened its branches this morning and expected online services back by this evening.<sup><a href="https://news24online.com/india/saraswat-bank-cyber-incident-digital-banking-restoration/966595" target="_blank" rel="noopener">[48]</a></sup> Vim, a text editor widely used by software engineers, has a flaw that can run an attacker’s commands when someone opens a booby-trapped file. A fix is out and no attacks are reported.<sup><a href="https://thehackernews.com/2026/12/vim-flaw-can-run-commands-when-users.html" target="_blank" rel="noopener">[49]</a></sup></p>
+  </div>
+</section>
 <section>
   <h2><span class="n">1</span>Top line</h2>
   <ul>
@@ -599,6 +662,12 @@ header .briefnav .bp.on{background:#fff;color:var(--brand)}
     <dt>Ransomware / extortion</dt><dd>Locking files, or threatening to publish stolen data, unless the victim pays.</dd>
     <dt>AI attack tools (ARTEX and others)</dt><dd>Programs that let artificial intelligence look for weaknesses and carry out the steps of a break-in.</dd>
     <dt>Cryptocurrency</dt><dd>Digital money, such as Bitcoin, that is not issued by a central bank.</dd>
+    <dt>Private bank</dt><dd>A bank that mainly looks after the money and investments of wealthy customers.</dd>
+    <dt>nginx</dt><dd>Popular software that delivers websites to visitors. Said “engine X”.</dd>
+    <dt>Login bypass</dt><dd>A flaw that lets someone reach protected pages without signing in.</dd>
+    <dt>Network monitoring tool</dt><dd>Software that keeps watch on a company’s network equipment and raises an alarm when something fails.</dd>
+    <dt>Self-hosted</dt><dd>Software a customer runs on its own servers, so the customer must install the fixes itself.</dd>
+    <dt>Access key (API key)</dt><dd>A long code that lets one program sign in to another without a person typing a password.</dd>
   </dl>
 </section>
 
@@ -643,6 +712,17 @@ header .briefnav .bp.on{background:#fff;color:var(--brand)}
     <li>Santander UK, "Manage payment limit" app guide, checked 28 Dec 2026 <span class="tag">Primary</span><br><a href="https://www.santander.co.uk/mobiledemo/manage-payment-limit" target="_blank" rel="noopener">santander.co.uk/mobiledemo/manage-payment-limit</a></li>
     <li>NatWest, "What are the payment limits?", checked 28 Dec 2026 <span class="tag">Primary</span><br><a href="https://www.natwest.com/support-centre/general-banking-information/general/what-are-the-payment-limits.html" target="_blank" rel="noopener">natwest.com/support-centre/general-banking-information/gener…</a></li>
     <li>UOB, Money Lock guide, checked 28 Dec 2026 <span class="tag">Primary</span><br><a href="https://www.uob.com.sg/personal/finlit/articles/money-lock.page" target="_blank" rel="noopener">uob.com.sg/personal/finlit/articles/money-lock.page</a></li>
+    <li>Newstream.cz with the Czech News Agency (ČTK), "J&amp;T Banka: hackers also reached clients' personal data" (in Czech), 28 Dec 2026 <span class="tag">Secondary</span><br><a href="https://www.newstream.cz/zpravy-z-firem/hackeri-se-dostali-i-k-osobnim-udajum-klientu-j-t-banky-klienti-musi-byt-na-pozoru-pred-zneuzitim" target="_blank" rel="noopener">newstream.cz/zpravy-z-firem/hackeri-se-dostali-i-k-osobnim-…</a></li>
+    <li>Aktu.news, report on the wave of attacks on Czech banks (in Czech), Dec 2026 <span class="tag">Secondary</span><br><a href="https://www.aktu.news/ceske-banky-celi-vlne-kyberutoku-j-t-banka-vypnula-bankovnictvi-vsem-klientum-hackeri-se-dostali-k-osobnim-udajum" target="_blank" rel="noopener">aktu.news/ceske-banky-celi-vlne-kyberutoku-j-t-banka-vypnul…</a></li>
+    <li>CNN Prima News, report on Penta Bank, J&amp;T Banka and other Czech incidents (in Czech), 27 Dec 2026 <span class="tag">Secondary</span><br><a href="https://cnn.iprima.cz/banky-celi-kybernetickym-utokum-klienti-penty-uz-sesty-den-nemohou-na-sve-ucty-530718" target="_blank" rel="noopener">cnn.iprima.cz/banky-celi-kybernetickym-utokum-klienti-penty…</a></li>
+    <li>Penta Bank, notice on its home page (in Czech), checked 28 Dec 2026 <span class="tag">Primary</span><br><a href="https://www.pentabank.cz/" target="_blank" rel="noopener">pentabank.cz</a></li>
+    <li>Cyprus Mail, "Bank of Cyprus restores services after suspected cyberattack", 28 Dec 2026 <span class="tag">Secondary</span><br><a href="https://cyprus-mail.com/2026/12/28/bank-of-cyprus-restores-services-after-suspected-cyberattack" target="_blank" rel="noopener">cyprus-mail.com/2026/12/28/bank-of-cyprus-restores-services…</a></li>
+    <li>Halo Service Solutions, status page for the HaloPSA security incident, checked 28 Dec 2026, updates of 06:25 and 10:20 UTC <span class="tag">Primary</span><br><a href="https://status.haloservicesolutions.com/" target="_blank" rel="noopener">status.haloservicesolutions.com</a></li>
+    <li>Cacti project, security advisory GHSA-qpc4-4j9q-wc9g, 27 Dec 2026 <span class="tag">Primary</span><br><a href="https://github.com/Cacti/cacti/security/advisories/GHSA-qpc4-4j9q-wc9g" target="_blank" rel="noopener">github.com/Cacti/cacti/security/advisories/GHSA-qpc4-4j9q-w…</a></li>
+    <li>The Hacker News, "Critical Cacti Flaw Lets Attackers Create Admin Accounts Without Logging In on Some Nginx Setups", 28 Dec 2026 <span class="tag">Secondary</span><br><a href="https://thehackernews.com/2026/12/critical-cacti-flaw-lets-attackers.html" target="_blank" rel="noopener">thehackernews.com/2026/12/critical-cacti-flaw-lets-attacker…</a></li>
+    <li>eToday, report on the Kyobo Securities data leak (in Korean), 28 Dec 2026 <span class="tag">Secondary</span><br><a href="https://www.etoday.co.kr/news/view/2665955" target="_blank" rel="noopener">etoday.co.kr/news/view/2665955</a></li>
+    <li>News24, report on Saraswat Bank restoring digital services, 28 Dec 2026 <span class="tag">Secondary</span><br><a href="https://news24online.com/india/saraswat-bank-cyber-incident-digital-banking-restoration/966595" target="_blank" rel="noopener">news24online.com/india/saraswat-bank-cyber-incident-digital…</a></li>
+    <li>The Hacker News, "Vim Flaw Can Run Commands When Users Open a Text File Despite Strict Modeline Checks", 28 Dec 2026 <span class="tag">Secondary</span><br><a href="https://thehackernews.com/2026/12/vim-flaw-can-run-commands-when-users.html" target="_blank" rel="noopener">thehackernews.com/2026/12/vim-flaw-can-run-commands-when-us…</a></li>
   </ol>
   <p class="meta" style="margin-top:10px">Automated open-source intelligence; verify before acting.</p>
 </section>
