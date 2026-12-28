@@ -301,7 +301,7 @@ header .briefnav .bp.on{background:#fff;color:var(--brand)}
   <span class="eyebrow">Daily threat intelligence · Global banking</span>
   <h1>Cyber Brief</h1>
   <p class="dateline">Monday 28 December 2026 · Edition 41</p>
-  <div class="meta headmeta">Compiled ~05:50 UTC; covers roughly 27–28 Dec. <details class="more"><summary>More</summary><p>Built from live web search. Technical terms are explained in the glossary at the end. · Updated 7:00 am ET</p></details></div>
+  <div class="meta headmeta">Compiled ~05:50 UTC; covers roughly 27–28 Dec. <details class="more"><summary>More</summary><p>Built from live web search. Technical terms are explained in the glossary at the end. · Updated 7:00 am ET · 12:00 pm ET</p></details></div>
 <nav class="briefnav" aria-label="Briefs"><span class="bp on" aria-current="page">Cyber</span><a class="bp" href="https://ai.availabiliti.com/" target="_blank" rel="noopener">AI</a><a class="bp" href="https://pqc.availabiliti.com/" target="_blank" rel="noopener">PQC</a></nav></header>
 <div class="player" role="region" aria-label="Audio briefing" data-date="2026-12-28" data-base="../" data-voices="emma,boss" data-voice="emma">
   <div class="lbl"><strong>Listen to the brief</strong><span id="dur">Spoken summary</span></div>
@@ -350,6 +350,50 @@ header .briefnav .bp.on{background:#fff;color:var(--brand)}
 
 <section class="latest">
   <h2>Latest updates</h2>
+  <div class="update">
+    <h3>Update at 12:00 pm ET, 28 December</h3>
+    <ul>
+      <li><strong>Two Indian payment firms say thieves sent false payout orders from their bank accounts.</strong> Together they report losing about ₹13.4 crore (₹134 million).<sup><a href="https://businesstoday.in/technology/story/hackers-siphon-off-crores-from-fintech-firms-now-cyber-sleuths-are-tracking-a-new-wave-of-ai-powered-attacks-575919-2026-12-28" target="_blank" rel="noopener">[52]</a></sup></li>
+      <li><strong>HaloPSA now has named fixed versions for companies that run their own copy.</strong> Our morning watchlist was waiting for this.<sup><a href="https://www.huntress.com/blog/halo2shell-halopsa" target="_blank" rel="noopener">[50]</a></sup></li>
+      <li><strong>Frost Bank, a large regional bank in Texas, lost its app and website on Sunday.</strong> They were still reported down at 7:40 am today. The bank has not given a cause and no attack is confirmed, so do not assume one.<sup><a href="https://thetechhacker.com/news/frost-bank-outage-app-website-down-december-28/" target="_blank" rel="noopener">[56]</a><a href="https://playciso.com/blog/frost-bank-down-outage-app-website-december-2026" target="_blank" rel="noopener">[57]</a></sup></li>
+      <li><strong>DNB Finans in Norway says the ID numbers of almost 10,000 car-finance customers may be exposed.</strong> It announced this on Sunday, but we missed it.<sup><a href="https://e24.no/boers-og-finans/i/2v3zax/dnb-datter-rammet-av-datainnbrudd" target="_blank" rel="noopener">[58]</a></sup></li>
+    </ul>
+    <div class="incidents">
+      <article class="incident high" data-incident="india-banks-dec26" data-name="Indian bank cyber incidents: Bank of India Kenya, Kotak (Dec 2026)" id="inc-india-banks-dec26">
+        <div class="chips"><span class="chip sev">High</span><span class="chip">Confidence: Medium</span><span class="chip">Update · Payments · India</span></div>
+        <h3>India: payment firms robbed through their bank links, and a lender reports an incident</h3>
+        <p class="ctx"><b>Background:</b> both payment firms are in Bengaluru and move money for other businesses. They keep client money in escrow accounts, which hold funds on someone else’s behalf. Their software sends payout orders straight to a bank.</p>
+        <dl>
+          <dt>Antique Network Solution told police</dt><dd>242 false payouts took ₹9.04 crore between 18 and 21 December. It says intruders got into its cloud systems, used a leaked digital certificate (a computer’s ID card), and copied the format of its payout orders to City Union Bank, an Indian lender. It alleges they used AI tools to do it.<sup><a href="https://businesstoday.in/technology/story/hackers-siphon-off-crores-from-fintech-firms-now-cyber-sleuths-are-tracking-a-new-wave-of-ai-powered-attacks-575919-2026-12-28" target="_blank" rel="noopener">[52]</a></sup></dd>
+          <dt>Omniware Technologies told police</dt><dd>243 false transactions took nearly ₹4.35 crore. It reported this on 19 November.<sup><a href="https://businesstoday.in/technology/story/hackers-siphon-off-crores-from-fintech-firms-now-cyber-sleuths-are-tracking-a-new-wave-of-ai-powered-attacks-575919-2026-12-28" target="_blank" rel="noopener">[52]</a></sup></dd>
+          <dt>CreditAccess Grameen said</dt><dd>India’s largest microfinance lender, which makes small loans, reported a cyber incident today. It sees no financial impact so far. It did not say what happened, or whether customer data was touched.<sup><a href="https://tribuneindia.com/news/axis-bank-incident/creditaccess-grameen-reports-cyber-incident-as-cybersecurity-concerns-mount-across-indias-financial-sector" target="_blank" rel="noopener">[53]</a></sup></dd>
+          <dt>Government</dt><dd>India’s IT ministry met regulators today to check readiness. No new measures were announced.<sup><a href="https://www.nationpress.com/business/cybersecurity-top-priority-says-it-secy-krishnan" target="_blank" rel="noopener">[54]</a></sup> BusinessToday reports no evidence so far that the attacks on banks are coordinated.<sup><a href="https://www.businesstoday.in/technology/news/story/cyberattacks-hit-8-indian-banks-in-14-days-what-happened-at-axis-saraswat-boi-and-others-575956-2026-12-28" target="_blank" rel="noopener">[55]</a></sup></dd>
+          <dt>Why it matters</dt><dd>A bank can receive a perfectly formed order that its client never sent. <b>Ask whether your bank would spot hundreds of unusual payouts from one payment firm, and could stop them without waiting for the client.</b></dd>
+        </dl>
+      </article>
+      <article class="incident high" data-incident="halopsa-dec26" data-name="HaloPSA no-login exploit (Halo2Shell)" id="inc-halopsa-dec26">
+        <div class="chips"><span class="chip sev">High</span><span class="chip">Confidence: High</span><span class="chip">Update · Vulnerability · Supplier software</span></div>
+        <h3>HaloPSA: the fixed versions now have numbers</h3>
+        <p class="ctx"><b>Background:</b> HaloPSA is the software many outside IT companies use to manage their clients. Attack code published on Sunday lets a stranger take over an unfixed server without a password.</p>
+        <dl>
+          <dt>New</dt><dd>The fixed versions are 2.250.115 (the standard release) and 2.264.9 (the test release).<sup><a href="https://www.huntress.com/blog/halo2shell-halopsa" target="_blank" rel="noopener">[50]</a></sup></dd>
+          <dt>Status</dt><dd>At 15:41 UTC Halo said it knew of no further flaws of this kind. Features that work without a login stay switched off, with news on those due within 48 hours.<sup><a href="https://status.haloservicesolutions.com/" target="_blank" rel="noopener">[51]</a></sup> Huntress, a security firm, had seen no attacks among its customers.<sup><a href="https://www.huntress.com/blog/halo2shell-halopsa" target="_blank" rel="noopener">[50]</a></sup></dd>
+          <dt>Why it matters</dt><dd>You can now ask suppliers a precise question. <b>Ask those running their own copy which version they are on, and whether they have checked for signs of a break-in.</b></dd>
+        </dl>
+      </article>
+      <article class="incident med" data-incident="dnb-finans-dec26" data-name="DNB Finans (Norway) car-finance customer data breach (almost 10,000 people)" id="inc-dnb-finans-dec26">
+        <div class="chips"><span class="chip sev">Medium</span><span class="chip">Confidence: High</span><span class="chip">Car finance · Nordics · Data exposure · New to this brief</span></div>
+        <h3>DNB Finans: an outside service opened the door to customer records</h3>
+        <p class="ctx"><b>Background:</b> DNB Finans provides car loans and leasing. It belongs to DNB, Norway’s largest bank.</p>
+        <dl>
+          <dt>Company said</dt><dd>An intruder briefly got in through a portal linked to an outside service. Names, national ID numbers, contact details and finance agreements may have been seen. It has told the data protection regulator.<sup><a href="https://e24.no/boers-og-finans/i/2v3zax/dnb-datter-rammet-av-datainnbrudd" target="_blank" rel="noopener">[58]</a></sup> Bank accounts, passwords and BankID, Norway’s digital identity login, were not affected.<sup><a href="https://www.digi.no/sikkerhet/datainnbrudd-hos-dnb-kan-ha-fatt-info-om-nesten-10000-kunder/7198164" target="_blank" rel="noopener">[59]</a></sup></dd>
+          <dt>Not known</dt><dd>Which outside service it was, and whether data was copied.<sup><a href="https://e24.no/boers-og-finans/i/2v3zax/dnb-datter-rammet-av-datainnbrudd" target="_blank" rel="noopener">[58]</a></sup></dd>
+          <dt>Why it matters</dt><dd>National ID numbers cannot be changed easily, so they stay useful to fraudsters. <b>Check which outside portals can show your customers’ ID numbers, and whether they need to.</b></dd>
+        </dl>
+      </article>
+    </div>
+    <p class="meta" style="margin-top:10px">Also: CyberElements Gate, a remote access server from the French software company Systancia, has a flaw (CVE-2026-145722) rated 10 out of 10. It lets a stranger run commands without logging in. A patch is available.<sup><a href="https://tldrdailynews.com/news/cybersecurity/cybersecurity/systancia-patches-critical-rce-flaw-in-cyberelements-gate-after-wild-exploitation-d2ag0bd7yk" target="_blank" rel="noopener">[61]</a></sup> The flaw’s official description says attackers have used it, but a US government assessment on the same record says no exploitation is known. If you or your European suppliers use it, patch now.<sup><a href="https://cve.day/CVE-2026-145722" target="_blank" rel="noopener">[60]</a></sup> Maybank’s Singapore branches were crowded today, with waits of up to three hours, as customers checked their balances.<sup><a href="https://kiosknews.app/article/74bf1a5d888a66f4" target="_blank" rel="noopener">[62]</a></sup> Darrois Villey, a Paris law firm that advises large companies, confirmed a cyberattack. Anubis, an extortion group, claims it took almost a terabyte of files, including merger documents, and threatens to publish them tomorrow. That claim is unverified.<sup><a href="https://therecord.media/france-cyberattack-ransomware-anubis" target="_blank" rel="noopener">[63]</a></sup> Ivanti’s cloud help-desk service was still suspended at 07:28 UTC.<sup><a href="https://status.ivanticloud.com" target="_blank" rel="noopener">[64]</a></sup> The PaperCut fix is still scheduled for 23:00 UTC tonight.<sup><a href="https://www.papercut.com/kb/Main/advance-notice-papercut-ng-mf-security-update-scheduled-for-tuesday-29-december-2026/" target="_blank" rel="noopener">[7]</a></sup> We found no return date for J&amp;T Banka’s online services, and no new additions to CISA’s list of exploited flaws.</p>
+  </div>
   <div class="update">
     <h3>Update at 7:00 am ET, 28 December</h3>
     <ul>
@@ -668,6 +712,11 @@ header .briefnav .bp.on{background:#fff;color:var(--brand)}
     <dt>Network monitoring tool</dt><dd>Software that keeps watch on a company’s network equipment and raises an alarm when something fails.</dd>
     <dt>Self-hosted</dt><dd>Software a customer runs on its own servers, so the customer must install the fixes itself.</dd>
     <dt>Access key (API key)</dt><dd>A long code that lets one program sign in to another without a person typing a password.</dd>
+    <dt>Escrow account</dt><dd>An account that holds money on behalf of someone else until it is due to be paid out.</dd>
+    <dt>Digital certificate</dt><dd>A file that works like an ID card for a computer, proving to another system who it is.</dd>
+    <dt>Microfinance</dt><dd>Very small loans, usually to people who cannot easily borrow from a bank.</dd>
+    <dt>Remote access gateway</dt><dd>A server that lets staff and suppliers connect to a company’s internal systems from outside.</dd>
+    <dt>BankID</dt><dd>A digital identity used in Norway to log in to banks and public services.</dd>
   </dl>
 </section>
 
@@ -723,6 +772,21 @@ header .briefnav .bp.on{background:#fff;color:var(--brand)}
     <li>eToday, report on the Kyobo Securities data leak (in Korean), 28 Dec 2026 <span class="tag">Secondary</span><br><a href="https://www.etoday.co.kr/news/view/2665955" target="_blank" rel="noopener">etoday.co.kr/news/view/2665955</a></li>
     <li>News24, report on Saraswat Bank restoring digital services, 28 Dec 2026 <span class="tag">Secondary</span><br><a href="https://news24online.com/india/saraswat-bank-cyber-incident-digital-banking-restoration/966595" target="_blank" rel="noopener">news24online.com/india/saraswat-bank-cyber-incident-digital…</a></li>
     <li>The Hacker News, "Vim Flaw Can Run Commands When Users Open a Text File Despite Strict Modeline Checks", 28 Dec 2026 <span class="tag">Secondary</span><br><a href="https://thehackernews.com/2026/12/vim-flaw-can-run-commands-when-users.html" target="_blank" rel="noopener">thehackernews.com/2026/12/vim-flaw-can-run-commands-when-us…</a></li>
+    <li>Huntress, research post on the Halo2Shell exploit, update of 28 Dec 2026, 9:30 am ET <span class="tag">Primary</span><br><a href="https://www.huntress.com/blog/halo2shell-halopsa" target="_blank" rel="noopener">huntress.com/blog/halo2shell-halopsa</a></li>
+    <li>Halo Service Solutions, status page for the HaloPSA security incident, checked 28 Dec 2026, update of 15:41 UTC <span class="tag">Primary</span><br><a href="https://status.haloservicesolutions.com/" target="_blank" rel="noopener">status.haloservicesolutions.com</a></li>
+    <li>BusinessToday, "Hackers siphon off crores from fintech firms. Now cyber sleuths are tracking a new wave of AI powered attacks", 28 Dec 2026 <span class="tag">Secondary</span><br><a href="https://businesstoday.in/technology/story/hackers-siphon-off-crores-from-fintech-firms-now-cyber-sleuths-are-tracking-a-new-wave-of-ai-powered-attacks-575919-2026-12-28" target="_blank" rel="noopener">businesstoday.in/technology/story/hackers-siphon-off-crores-…</a></li>
+    <li>ANI via The Tribune, "CreditAccess Grameen reports cyber incident as cybersecurity concerns mount across India's financial sector", 28 Dec 2026 <span class="tag">Secondary</span><br><a href="https://tribuneindia.com/news/axis-bank-incident/creditaccess-grameen-reports-cyber-incident-as-cybersecurity-concerns-mount-across-indias-financial-sector" target="_blank" rel="noopener">tribuneindia.com/news/axis-bank-incident/creditaccess-gramee…</a></li>
+    <li>NationPress, report on IT Secretary S Krishnan's remarks on cybersecurity, 28 Dec 2026 <span class="tag">Secondary</span><br><a href="https://www.nationpress.com/business/cybersecurity-top-priority-says-it-secy-krishnan" target="_blank" rel="noopener">nationpress.com/business/cybersecurity-top-priority-says-it-…</a></li>
+    <li>BusinessToday, "Cyberattacks hit 8 Indian banks in 14 days: What happened at Axis, Saraswat, BOI and others?", 28 Dec 2026 <span class="tag">Secondary</span><br><a href="https://www.businesstoday.in/technology/news/story/cyberattacks-hit-8-indian-banks-in-14-days-what-happened-at-axis-saraswat-boi-and-others-575956-2026-12-28" target="_blank" rel="noopener">businesstoday.in/technology/news/story/cyberattacks-hit-8-in…</a></li>
+    <li>The Tech Hacker, "Frost Bank Outage: App and Website Down Since Sunday", citing local broadcaster KSAT, 28 Dec 2026 <span class="tag">Secondary</span><br><a href="https://thetechhacker.com/news/frost-bank-outage-app-website-down-december-28/" target="_blank" rel="noopener">thetechhacker.com/news/frost-bank-outage-app-website-down-de…</a></li>
+    <li>PlayCISO, "Frost Bank Down: What the Bank Says, and What to Do Now", 28 Dec 2026 <span class="tag">Secondary</span><br><a href="https://playciso.com/blog/frost-bank-down-outage-app-website-december-2026" target="_blank" rel="noopener">playciso.com/blog/frost-bank-down-outage-app-website-decembe…</a></li>
+    <li>E24, report on the data breach at DNB Finans (in Norwegian), 27 Dec 2026 <span class="tag">Secondary</span><br><a href="https://e24.no/boers-og-finans/i/2v3zax/dnb-datter-rammet-av-datainnbrudd" target="_blank" rel="noopener">e24.no/boers-og-finans/i/2v3zax/dnb-datter-rammet-av-datainn…</a></li>
+    <li>Digi.no, "Datainnbrudd hos DNB" (in Norwegian), 28 Dec 2026 <span class="tag">Secondary</span><br><a href="https://www.digi.no/sikkerhet/datainnbrudd-hos-dnb-kan-ha-fatt-info-om-nesten-10000-kunder/7198164" target="_blank" rel="noopener">digi.no/sikkerhet/datainnbrudd-hos-dnb-kan-ha-fatt-info-om-n…</a></li>
+    <li>CVE.day, record for CVE-2026-145722 in Systancia CyberElements, 28 Dec 2026 <span class="tag">Secondary</span><br><a href="https://cve.day/CVE-2026-145722" target="_blank" rel="noopener">cve.day/CVE-2026-145722</a></li>
+    <li>TLDR Daily News, "Systancia Patches Critical RCE Flaw in CyberElements Gate After Wild Exploitation", 28 Dec 2026 <span class="tag">Secondary</span><br><a href="https://tldrdailynews.com/news/cybersecurity/cybersecurity/systancia-patches-critical-rce-flaw-in-cyberelements-gate-after-wild-exploitation-d2ag0bd7yk" target="_blank" rel="noopener">tldrdailynews.com/news/cybersecurity/cybersecurity/systancia…</a></li>
+    <li>Channel News Asia via Kiosk, "Surge in Maybank customers to branches for account checks after cyberattack", 28 Dec 2026 <span class="tag">Secondary</span><br><a href="https://kiosknews.app/article/74bf1a5d888a66f4" target="_blank" rel="noopener">kiosknews.app/article/74bf1a5d888a66f4</a></li>
+    <li>The Record, "French law firm whose clients include Telegram's Durov confirms cyberattack", 28 Dec 2026 <span class="tag">Secondary</span><br><a href="https://therecord.media/france-cyberattack-ransomware-anubis" target="_blank" rel="noopener">therecord.media/france-cyberattack-ransomware-anubis</a></li>
+    <li>Ivanti, cloud status page, checked 28 Dec 2026, update of 07:28 UTC <span class="tag">Primary</span><br><a href="https://status.ivanticloud.com" target="_blank" rel="noopener">status.ivanticloud.com</a></li>
   </ol>
   <p class="meta" style="margin-top:10px">Automated open-source intelligence; verify before acting.</p>
 </section>
