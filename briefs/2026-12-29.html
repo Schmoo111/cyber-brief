@@ -301,7 +301,7 @@ header .briefnav .bp.on{background:#fff;color:var(--brand)}
   <span class="eyebrow">Daily threat intelligence · Global banking</span>
   <h1>Cyber Brief</h1>
   <p class="dateline">Tuesday 29 December 2026 · Edition 42</p>
-  <div class="meta headmeta">Compiled ~06:00 UTC; covers roughly 28–29 Dec. <details class="more"><summary>More</summary><p>Built from live web search. Technical terms are explained in the glossary at the end. · Updated 7:00 am ET</p></details></div>
+  <div class="meta headmeta">Compiled ~06:00 UTC; covers roughly 28–29 Dec. <details class="more"><summary>More</summary><p>Built from live web search. Technical terms are explained in the glossary at the end. · Updated 7:00 am ET · 12:00 pm ET</p></details></div>
 <nav class="briefnav" aria-label="Briefs"><span class="bp on" aria-current="page">Cyber</span><a class="bp" href="https://ai.availabiliti.com/" target="_blank" rel="noopener">AI</a><a class="bp" href="https://pqc.availabiliti.com/" target="_blank" rel="noopener">PQC</a></nav></header>
 <div class="player" role="region" aria-label="Audio briefing" data-date="2026-12-29" data-base="../" data-voices="emma,boss" data-voice="emma">
   <div class="lbl"><strong>Listen to the brief</strong><span id="dur">Spoken summary</span></div>
@@ -350,6 +350,69 @@ header .briefnav .bp.on{background:#fff;color:var(--brand)}
 
 <section class="latest">
   <h2>Latest updates</h2>
+  <div class="update">
+    <h3>Update at 12:00 pm ET, 29 December</h3>
+    <ul>
+      <li><strong>Google says an intruder copied code from two of its Gemini AI models over Christmas.</strong> It found no sign that customer data was reached.<sup><a href="https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/" target="_blank" rel="noopener">[49]</a></sup></li>
+      <li><strong>Banks are still switching services off as a precaution, now in Belgium too.</strong> Nagelmackers, a Belgian private bank, found a suspected break-in on two servers.<sup><a href="https://www.lalibre.be/dernieres-depeches/2026/12/29/cyberattaques-les-banques-degroof-petercam-et-nagelmackers-hors-ligne-par-precaution-XKUNUPOQKBBMVOJA2YT7ATPNEE/" target="_blank" rel="noopener">[53]</a><a href="https://itdaily.com/news/security/nagelmackers-degroof-petercam-offline/" target="_blank" rel="noopener">[54]</a></sup></li>
+      <li><strong>NIBC in the Netherlands has let savers log in again.</strong> BNG Bank stays offline today, and more councils report late payments.<sup><a href="https://www.rd.nl/artikel/meerdere-banken-offline-vanwege-veiligheidsincident-klanten-nibc-kunnen-weer-bij-spaarrekening" target="_blank" rel="noopener">[52]</a></sup></li>
+      <li><strong>Two new software flaws need checking:</strong> BunkerBuster in Linux, and one in the website tool Livewire. No attacks are reported on either.<sup><a href="https://thehackernews.com/2026/12/new-bunkerbuster-linux-kernel-flaw-lets.html" target="_blank" rel="noopener">[57]</a><a href="https://thehackernews.com/2026/12/laravel-livewire-patches-critical-flaw.html" target="_blank" rel="noopener">[58]</a></sup></li>
+    </ul>
+    <div class="incidents">
+      <article class="incident high" data-incident="google-gemini-code-dec26" data-name="Google Gemini 4 code theft from a testing environment (Dec 2026)" id="inc-google-gemini-code-dec26">
+        <div class="chips"><span class="chip sev">High</span><span class="chip">Confidence: High</span><span class="chip">Technology supplier · Code theft · New to this brief</span></div>
+        <h3>Google: code from two Gemini AI models was copied</h3>
+        <p class="ctx"><b>Background:</b> Google, owned by Alphabet, runs a major cloud service. Gemini is its family of AI models, used in its chat assistant and in tools that companies build.</p>
+        <dl>
+          <dt>Company said</dt><dd>On 24 and 25 December an intruder used a weakness involving an employee’s login to enter a separate testing system. They copied code from versions of Gemini 4 Hydrogen and Gemini 4 Carbon. Access is now blocked and police are involved.<sup><a href="https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/" target="_blank" rel="noopener">[49]</a></sup> Alphabet reported it to US investors as a material cyber incident.<sup><a href="https://www.sec.gov/Archives/edgar/data/0001652044/000165204426000091/goog-20261224.htm" target="_blank" rel="noopener">[50]</a></sup></dd>
+          <dt>Not affected</dt><dd>Google sees no sign of tampering, insider help, or access to customer, user or training data.<sup><a href="https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/" target="_blank" rel="noopener">[49]</a></sup></dd>
+          <dt>Not known</dt><dd>Who did it, how much was taken, and whether it included “weights”, the learned numbers that would let someone run a copy. Google does not mention them.<sup><a href="https://thenextweb.com/news/google-gemini-4-code-stolen-hydrogen-carbon-breach" target="_blank" rel="noopener">[51]</a></sup></dd>
+          <dt>Why it matters</dt><dd>Google’s notice gives customers no advice. <b>If your bank uses Gemini, ask whether this changes your risk.</b></dd>
+        </dl>
+      </article>
+      <article class="incident high" data-incident="belgian-banks-dec26" data-name="Belgian banks: Nagelmackers and Degroof Petercam offline (Dec 2026)" id="inc-belgian-banks-dec26">
+        <div class="chips"><span class="chip sev">High</span><span class="chip">Confidence: Medium</span><span class="chip">Banks · Belgium · New to this brief</span></div>
+        <h3>Belgium: two private banks go offline, one after a suspected break-in</h3>
+        <p class="ctx"><b>Background:</b> Nagelmackers and Degroof Petercam look after savings and investments for wealthier customers. Nagelmackers has about 100,000 customers.<sup><a href="https://itdaily.com/news/security/nagelmackers-degroof-petercam-offline/" target="_blank" rel="noopener">[54]</a></sup></p>
+        <dl>
+          <dt>Nagelmackers said</dt><dd>It found an incident on two servers running less important applications. It sees no customer data leak and no fraudulent payments.<sup><a href="https://www.lalibre.be/dernieres-depeches/2026/12/29/cyberattaques-les-banques-degroof-petercam-et-nagelmackers-hors-ligne-par-precaution-XKUNUPOQKBBMVOJA2YT7ATPNEE/" target="_blank" rel="noopener">[53]</a></sup> It closed its website and app because the flaws could have been a way into more sensitive systems.<sup><a href="https://www.rtbf.be/article/on-a-du-revenir-a-l-ancienne-quand-les-cyberattaques-ramenent-les-banques-au-telephone-et-aux-guichets-11835326" target="_blank" rel="noopener">[55]</a></sup></dd>
+          <dt>Degroof Petercam said</dt><dd>Its shutdown is a precaution while it runs security checks, and its core banking system is unaffected. Neither bank has a reopening date. Beobank, a Belgian retail bank, has only paused instant payments.<sup><a href="https://itdaily.com/news/security/nagelmackers-degroof-petercam-offline/" target="_blank" rel="noopener">[54]</a></sup></dd>
+          <dt>Why it matters</dt><dd>Customers cannot tell a precaution from a break-in. <b>Decide now who in your bank can order a shutdown, and how customers would still pay.</b></dd>
+        </dl>
+      </article>
+      <article class="incident high" data-incident="dutch-banks-dec26" data-name="Dutch banks: Ayvens, NIBC and BNG service shutdowns (Dec 2026)" id="inc-dutch-banks-dec26">
+        <div class="chips"><span class="chip sev">High</span><span class="chip">Confidence: Medium</span><span class="chip">Update · Banks · Netherlands</span></div>
+        <h3>Netherlands: NIBC partly back, BNG still down</h3>
+        <p class="ctx"><b>Background:</b> three Dutch banks have switched off services since Monday. Councils use BNG to pay benefits.</p>
+        <dl>
+          <dt>New</dt><dd>NIBC savers can log in, but cannot open new accounts. Two more banks have limited payments as a precaution: NWB Bank, which lends to public bodies, and the private bank InsingerGilissen. NWB says it had no incident. More councils report late benefits; Eindhoven paid through another bank.<sup><a href="https://www.rd.nl/artikel/meerdere-banken-offline-vanwege-veiligheidsincident-klanten-nibc-kunnen-weer-bij-spaarrekening" target="_blank" rel="noopener">[52]</a></sup></dd>
+          <dt>Authorities said</dt><dd>The national cyber agency, NCSC, cannot yet say whether the cases are connected. The central bank, DNB, says fixing them is up to the banks.<sup><a href="https://www.rd.nl/artikel/meerdere-banken-offline-vanwege-veiligheidsincident-klanten-nibc-kunnen-weer-bij-spaarrekening" target="_blank" rel="noopener">[52]</a></sup></dd>
+          <dt>Why it matters</dt><dd>A second route kept Eindhoven paying. <b>Check that your key payments have one, and that it is tested.</b></dd>
+        </dl>
+      </article>
+      <article class="incident med" data-incident="bunkerbuster-dec26" data-name="BunkerBuster Linux firewall bypass (CVE-2026-157642)" id="inc-bunkerbuster-dec26">
+        <div class="chips"><span class="chip sev">Medium</span><span class="chip">Confidence: Medium</span><span class="chip">Vulnerability · Not known to be exploited · New to this brief</span></div>
+        <h3>BunkerBuster: a way past Linux’s built-in firewall</h3>
+        <p class="ctx"><b>Background:</b> Linux runs most of the world’s servers. Its firewall decides which network “doors”, called ports, outsiders may use. IPv6 is the newer system of internet addresses.</p>
+        <dl>
+          <dt>What happened</dt><dd>Researchers at Ikotas Labs showed that IPv6 traffic, split into pieces in a certain way, makes the firewall check one door while the traffic goes to another. In their test they reached a blocked login service, but still needed a password.<sup><a href="https://thehackernews.com/2026/12/new-bunkerbuster-linux-kernel-flaw-lets.html" target="_blank" rel="noopener">[57]</a></sup></dd>
+          <dt>Status</dt><dd>CVE-2026-157642 dates from 2014. The core Linux project has a fix, but Ubuntu, Debian, Red Hat and Amazon had not released theirs when this was reported.<sup><a href="https://thehackernews.com/2026/12/new-bunkerbuster-linux-kernel-flaw-lets.html" target="_blank" rel="noopener">[57]</a></sup></dd>
+          <dt>Why it matters</dt><dd>It can expose services that teams believe are hidden. <b>List internet-facing Linux servers that use IPv6, and install your supplier’s fix when it arrives.</b></dd>
+        </dl>
+      </article>
+      <article class="incident high" data-incident="livewire-dec26" data-name="Laravel Livewire code execution flaw (Dec 2026)" id="inc-livewire-dec26">
+        <div class="chips"><span class="chip sev">High</span><span class="chip">Confidence: Medium</span><span class="chip">Vulnerability · Not known to be exploited · New to this brief</span></div>
+        <h3>Livewire: a stranger could take over some websites</h3>
+        <p class="ctx"><b>Background:</b> Laravel is a popular kit for building websites in the PHP language. Livewire is an add-on that makes its pages interactive.</p>
+        <dl>
+          <dt>What happened</dt><dd>The website can be tricked into approving an attacker’s data, which it then trusts. That can expose secret keys and records, or let the attacker run code without logging in. Sites that use Livewire’s page-by-page lists are at risk.<sup><a href="https://thehackernews.com/2026/12/laravel-livewire-patches-critical-flaw.html" target="_blank" rel="noopener">[58]</a></sup></dd>
+          <dt>Status</dt><dd>Rated critical. Upgrade to 4.4.14 or newer; there is no other workaround. It has no CVE number, so scanning tools may miss it.<sup><a href="https://thehackernews.com/2026/12/laravel-livewire-patches-critical-flaw.html" target="_blank" rel="noopener">[58]</a></sup></dd>
+          <dt>Why it matters</dt><dd><b>Ask web teams and suppliers whether they use Livewire 4.</b></dd>
+        </dl>
+      </article>
+    </div>
+    <p class="meta" style="margin-top:10px">Also: Cass Information Systems, a US payments company that owns a bank, says an intruder reached its church management software, took data on some donors and started a few payments, which were cancelled. Its bank’s systems show no sign of access.<sup><a href="https://www.sec.gov/Archives/edgar/data/0000708781/000070878126000040/cass-20261221.htm" target="_blank" rel="noopener">[59]</a></sup> On Citrix, a sales research firm estimates about 1,700 organisations use the breached service, including banks; Citrix has given no number.<sup><a href="https://therecord.media/citrix-cyberattack-breach-cloud" target="_blank" rel="noopener">[60]</a></sup> In Germany, the car-finance bank BDK shut some systems over Christmas and plans to do so again at New Year, with no sign of a hack.<sup><a href="https://turkiyetoday.com/business/cyberthreat-fears-disrupt-banks-in-netherlands-belgium-germany-3235515" target="_blank" rel="noopener">[56]</a></sup> We found no new CISA additions today, and no sign yet that Anubis has published files from Darrois Villey.</p>
+  </div>
   <div class="update">
     <h3>Update at 7:00 am ET, 29 December</h3>
     <ul>
@@ -662,6 +725,15 @@ header .briefnav .bp.on{background:#fff;color:var(--brand)}
     <dt>AI assistant (agent)</dt><dd>A program that uses artificial intelligence to carry out tasks on a computer by itself.</dd>
     <dt>Takaful</dt><dd>Insurance that follows Islamic principles, in which customers pool money to cover each other.</dd>
     <dt>Precautionary shutdown</dt><dd>Switching a service off on purpose, before harm is confirmed, to keep an intruder out.</dd>
+    <dt>AI model</dt><dd>A program trained on huge amounts of text or images so that it can answer questions, write or carry out tasks.</dd>
+    <dt>Model weights</dt><dd>The numbers an AI model learns in training. With them and enough computing power, someone could run a copy.</dd>
+    <dt>Linux</dt><dd>A free operating system that runs most of the world’s servers and cloud machines.</dd>
+    <dt>Firewall</dt><dd>A guard that decides which network traffic may pass.</dd>
+    <dt>Port</dt><dd>A numbered “door” on a computer. Each service listens at its own door.</dd>
+    <dt>IPv6</dt><dd>The newer system of internet addresses, created because the older one ran short of numbers.</dd>
+    <dt>Laravel / Livewire</dt><dd>A popular kit for building websites in PHP, and an add-on that makes its pages interactive.</dd>
+    <dt>Instant payment</dt><dd>A bank transfer that arrives within seconds, at any hour.</dd>
+    <dt>Form 8-K</dt><dd>A notice US-listed companies file to tell investors about important events, including serious cyber incidents.</dd>
   </dl>
 </section>
 
@@ -716,6 +788,18 @@ header .briefnav .bp.on{background:#fff;color:var(--brand)}
     <li>The Hacker News, "Hackers Exploit CVSS 10.0 ByteDance UI-TARS Flaw Still Unpatched in 3 npm Packages", 29 Dec 2026 <span class="tag">Secondary</span><br><a href="https://thehackernews.com/2026/12/hackers-exploit-cvss-100-bytedance-ui.html" target="_blank" rel="noopener">thehackernews.com/2026/12/hackers-exploit-cvss-100-bytedance…</a></li>
     <li>Upstox News, "Bank cyber attacks: Govt tells public sector banks to review security, recovery plans", 29 Dec 2026 <span class="tag">Secondary</span><br><a href="https://upstox.com/news/business-news/latest-updates/bank-cyber-attacks-govt-tells-public-sector-banks-to-review-security-recovery-plans/article-205736/" target="_blank" rel="noopener">upstox.com/news/business-news/latest-updates/bank-cyber-atta…</a></li>
     <li>Newsbook Malta, "BOV confirms customer data breach as online and mobile banking remain suspended", 28 Dec 2026 <span class="tag">Secondary</span><br><a href="https://newsbook.com.mt/en/bov-suspends-online-banking-again-following-cybersecurity-incident/" target="_blank" rel="noopener">newsbook.com.mt/en/bov-suspends-online-banking-again-followi…</a></li>
+    <li>Google, "Unauthorized exfiltration from a testing environment", 29 Dec 2026 <span class="tag">Primary</span><br><a href="https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/" target="_blank" rel="noopener">blog.google/innovation-and-ai/technology/safety-security/una…</a></li>
+    <li>Alphabet Inc., SEC Form 8-K, Item 1.05 (Material Cybersecurity Incidents), signed 29 Dec 2026 <span class="tag">Primary</span><br><a href="https://www.sec.gov/Archives/edgar/data/0001652044/000165204426000091/goog-20261224.htm" target="_blank" rel="noopener">sec.gov/Archives/edgar/data/0001652044/000165204426000091/go…</a></li>
+    <li>The Next Web, "Google says a hacker stole Gemini 4 Carbon and Hydrogen code", 29 Dec 2026 <span class="tag">Secondary</span><br><a href="https://thenextweb.com/news/google-gemini-4-code-stolen-hydrogen-carbon-breach" target="_blank" rel="noopener">thenextweb.com/news/google-gemini-4-code-stolen-hydrogen-car…</a></li>
+    <li>Reformatorisch Dagblad, live blog on the bank outages (in Dutch), read as updated 16:37 Dutch time, 29 Dec 2026 <span class="tag">Secondary</span><br><a href="https://www.rd.nl/artikel/meerdere-banken-offline-vanwege-veiligheidsincident-klanten-nibc-kunnen-weer-bij-spaarrekening" target="_blank" rel="noopener">rd.nl/artikel/meerdere-banken-offline-vanwege-veiligheidsinc…</a></li>
+    <li>La Libre, "Les banques Degroof Petercam et Nagelmackers hors ligne par précaution" (in French), 29 Dec 2026 <span class="tag">Secondary</span><br><a href="https://www.lalibre.be/dernieres-depeches/2026/12/29/cyberattaques-les-banques-degroof-petercam-et-nagelmackers-hors-ligne-par-precaution-XKUNUPOQKBBMVOJA2YT7ATPNEE/" target="_blank" rel="noopener">lalibre.be/dernieres-depeches/2026/12/29/cyberattaques-les-b…</a></li>
+    <li>ITdaily, "Nagelmackers and Degroof Petercam offline, Beobank pauses instant payments", 29 Dec 2026 <span class="tag">Secondary</span><br><a href="https://itdaily.com/news/security/nagelmackers-degroof-petercam-offline/" target="_blank" rel="noopener">itdaily.com/news/security/nagelmackers-degroof-petercam-offl…</a></li>
+    <li>RTBF, report on banks returning to phones and counters after cyberattacks (in French), Dec 2026 <span class="tag">Secondary</span><br><a href="https://www.rtbf.be/article/on-a-du-revenir-a-l-ancienne-quand-les-cyberattaques-ramenent-les-banques-au-telephone-et-aux-guichets-11835326" target="_blank" rel="noopener">rtbf.be/article/on-a-du-revenir-a-l-ancienne-quand-les-cyber…</a></li>
+    <li>Türkiye Today, "Cyberthreat fears disrupt banks in Netherlands, Belgium, Germany", 29 Dec 2026 <span class="tag">Secondary</span><br><a href="https://turkiyetoday.com/business/cyberthreat-fears-disrupt-banks-in-netherlands-belgium-germany-3235515" target="_blank" rel="noopener">turkiyetoday.com/business/cyberthreat-fears-disrupt-banks-in…</a></li>
+    <li>The Hacker News, "New ‘BunkerBuster’ Linux Kernel Flaw Lets Attackers Reach Services Blocked by IPv6 Firewall Rules", 29 Dec 2026 <span class="tag">Secondary</span><br><a href="https://thehackernews.com/2026/12/new-bunkerbuster-linux-kernel-flaw-lets.html" target="_blank" rel="noopener">thehackernews.com/2026/12/new-bunkerbuster-linux-kernel-flaw…</a></li>
+    <li>The Hacker News, "Laravel Livewire Patches Critical Flaw That Could Let Unauthenticated Attackers Execute PHP Code", 29 Dec 2026 <span class="tag">Secondary</span><br><a href="https://thehackernews.com/2026/12/laravel-livewire-patches-critical-flaw.html" target="_blank" rel="noopener">thehackernews.com/2026/12/laravel-livewire-patches-critical-…</a></li>
+    <li>Cass Information Systems, SEC Form 8-K, Item 8.01, 28 Dec 2026 <span class="tag">Primary</span><br><a href="https://www.sec.gov/Archives/edgar/data/0000708781/000070878126000040/cass-20261221.htm" target="_blank" rel="noopener">sec.gov/Archives/edgar/data/0000708781/000070878126000040/ca…</a></li>
+    <li>The Record, "Citrix says breach exposed customers’ device management credentials", 29 Dec 2026 <span class="tag">Secondary</span><br><a href="https://therecord.media/citrix-cyberattack-breach-cloud" target="_blank" rel="noopener">therecord.media/citrix-cyberattack-breach-cloud</a></li>
   </ol>
   <p class="meta" style="margin-top:10px">Automated open-source intelligence; verify before acting.</p>
 </section>
