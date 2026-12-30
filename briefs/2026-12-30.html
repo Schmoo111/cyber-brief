@@ -301,7 +301,7 @@ header .briefnav .bp.on{background:#fff;color:var(--brand)}
   <span class="eyebrow">Daily threat intelligence · Global banking</span>
   <h1>Cyber Brief</h1>
   <p class="dateline">Wednesday 30 December 2026 · Edition 43</p>
-  <div class="meta headmeta">Compiled ~06:00 UTC; covers roughly 29–30 Dec. <details class="more"><summary>More</summary><p>Built from live web search. Technical terms are explained in the glossary at the end. · Updated 7:00 am ET</p></details></div>
+  <div class="meta headmeta">Compiled ~06:00 UTC; covers roughly 29–30 Dec. <details class="more"><summary>More</summary><p>Built from live web search. Technical terms are explained in the glossary at the end. · Updated 7:00 am ET · 12:00 pm ET</p></details></div>
 <nav class="briefnav" aria-label="Briefs"><span class="bp on" aria-current="page">Cyber</span><a class="bp" href="https://ai.availabiliti.com/" target="_blank" rel="noopener">AI</a><a class="bp" href="https://pqc.availabiliti.com/" target="_blank" rel="noopener">PQC</a></nav></header>
 <div class="player" role="region" aria-label="Audio briefing" data-date="2026-12-30" data-base="../" data-voices="emma,boss" data-voice="emma">
   <div class="lbl"><strong>Listen to the brief</strong><span id="dur">Spoken summary</span></div>
@@ -350,6 +350,59 @@ header .briefnav .bp.on{background:#fff;color:var(--brand)}
 
 <section class="latest">
   <h2>Latest updates</h2>
+  <div class="update">
+    <h3>Update at 12:00 pm ET, 30 December</h3>
+    <ul>
+      <li><strong>China’s biggest banks are putting people back into company payments</strong> after last week’s thefts, sources told Reuters.<sup><a href="https://krro.com/2026/12/30/chinese-banks-tighten-payment-controls-after-ai-powered-cyberattacks-sources-say/" target="_blank" rel="noopener">[45]</a></sup></li>
+      <li><strong>One attacker got logged-in sessions from 94 Citrix NetScaler remote-access gateways,</strong> using a flaw fixed in August.<sup><a href="https://thehackernews.com/2026/12/hacker-exploits-critical-citrix.html" target="_blank" rel="noopener">[42]</a><a href="https://socradar.io/blog/cve-2026-19490-netscaler-mass-exploitation/" target="_blank" rel="noopener">[43]</a></sup></li>
+      <li><strong>Hanseatic Bank in Germany has confirmed a cyberattack</strong> that exposed customer details through a supplier.<sup><a href="https://www.teltarif.de/hanseatic-bank-cyberangriff-kundendaten-online-banking-app/news/108833.html" target="_blank" rel="noopener">[47]</a></sup></li>
+      <li><strong>Ubiquiti has fixed critical flaws in its UniFi routers and firewalls.</strong> No attacks are known.<sup><a href="https://thehackernews.com/2026/12/ubiquiti-patches-critical.html" target="_blank" rel="noopener">[44]</a></sup></li>
+    </ul>
+    <div class="incidents">
+      <article class="incident high" data-incident="china-payment-firms-dec26" data-name="China: AI-assisted attack on 50+ payment firms (bank-enterprise links)" id="inc-china-payment-firms-dec26">
+        <div class="chips"><span class="chip sev">High</span><span class="chip">Confidence: Medium</span><span class="chip">Update · Payments · China</span></div>
+        <h3>China: big banks bring back human checks on company payments</h3>
+        <p class="ctx"><b>Background:</b> last week attackers planted malware in companies’ accounting software and sent false payment orders to their banks. A “direct link” lets that software pay with no person in between. The orders carried valid digital credentials, so the banks paid.</p>
+        <dl>
+          <dt>New</dt><dd>China’s biggest banks are resuming manual checks on corporate payments, four unnamed people told Reuters. The big four state banks have also urged clients to disconnect outside software that could give hackers a way in.<sup><a href="https://krro.com/2026/12/30/chinese-banks-tighten-payment-controls-after-ai-powered-cyberattacks-sources-say/" target="_blank" rel="noopener">[45]</a></sup></dd>
+          <dt>Officials said</dt><dd>The Ministry of Public Security confirmed on Tuesday that payment systems at “multiple institutions” were breached. It gave no names or amounts.<sup><a href="https://krro.com/2026/12/30/chinese-banks-tighten-payment-controls-after-ai-powered-cyberattacks-sources-say/" target="_blank" rel="noopener">[45]</a></sup></dd>
+          <dt>Why it matters</dt><dd>Automatic payment links exist everywhere. <b>Confirm large or unusual client payments with a person, through a separate channel.</b></dd>
+        </dl>
+      </article>
+      <article class="incident high" data-incident="netscaler-19490-dec26" data-name="Citrix NetScaler login bypass used at scale (CVE-2026-19490)" id="inc-netscaler-19490-dec26">
+        <div class="chips"><span class="chip sev">High</span><span class="chip">Confidence: Medium</span><span class="chip">Vulnerability · Exploited · New to this brief</span></div>
+        <h3>Citrix NetScaler: one attacker opened 94 sessions in seconds</h3>
+        <p class="ctx"><b>Background:</b> NetScaler is a gateway that many large firms use for staff remote access. This flaw lets a stranger get a logged-in session without a password. Citrix fixed it in August.</p>
+        <dl>
+          <dt>What happened</dt><dd>SOCRadar, a security company, found the attacker’s own files open online. On 24 December they checked 9,337 gateways in 69 countries. Of those, 94 handed over a session.<sup><a href="https://thehackernews.com/2026/12/hacker-exploits-critical-citrix.html" target="_blank" rel="noopener">[42]</a><a href="https://socradar.io/blog/cve-2026-19490-netscaler-mass-exploitation/" target="_blank" rel="noopener">[43]</a></sup></dd>
+          <dt>Limits</dt><dd>The files show no stolen data or ransomware, and no victim has confirmed them. Others have downloaded them, so more attempts are likely.<sup><a href="https://socradar.io/blog/cve-2026-19490-netscaler-mass-exploitation/" target="_blank" rel="noopener">[43]</a></sup></dd>
+          <dt>Who</dt><dd>Unknown. SOCRadar thinks an AI agent may have been involved.<sup><a href="https://socradar.io/blog/cve-2026-19490-netscaler-mass-exploitation/" target="_blank" rel="noopener">[43]</a></sup></dd>
+          <dt>Why it matters</dt><dd>Installing the fix does not end sessions already handed out. <b>Upgrade to the latest fixed version, end all sessions, then check for a break-in.</b><sup><a href="https://socradar.io/blog/cve-2026-19490-netscaler-mass-exploitation/" target="_blank" rel="noopener">[43]</a></sup></dd>
+        </dl>
+      </article>
+      <article class="incident high" data-incident="hanseatic-bank-dec26" data-name="Hanseatic Bank (Germany) customer data breach via supplier" id="inc-hanseatic-bank-dec26">
+        <div class="chips"><span class="chip sev">High</span><span class="chip">Confidence: High</span><span class="chip">Bank · Germany · Supplier breach · New to this brief</span></div>
+        <h3>Germany: Hanseatic Bank confirms a cyberattack through a supplier</h3>
+        <p class="ctx"><b>Background:</b> Hanseatic Bank is a Hamburg bank best known for credit cards. Its app and online banking have been off since 21 December, with no return date. It first blamed technical updates. Cards still work.<sup><a href="https://www.teltarif.de/hanseatic-bank-cyberangriff-kundendaten-online-banking-app/news/108833.html" target="_blank" rel="noopener">[47]</a><a href="https://www.it-finanzmagazin.de/hanseatic-bank-cyberangriff-dienstleister-256537/" target="_blank" rel="noopener">[48]</a></sup></p>
+        <dl>
+          <dt>What happened</dt><dd>Attackers came in through an outside service provider, which the bank has not named.<sup><a href="https://www.teltarif.de/hanseatic-bank-cyberangriff-kundendaten-online-banking-app/news/108833.html" target="_blank" rel="noopener">[47]</a><a href="https://www.it-finanzmagazin.de/hanseatic-bank-cyberangriff-dienstleister-256537/" target="_blank" rel="noopener">[48]</a></sup></dd>
+          <dt>Data affected</dt><dd>Personal details of a “limited number” of customers. One customer’s letter lists name, birth date, address, phone and email. No financial losses are reported.<sup><a href="https://www.teltarif.de/hanseatic-bank-cyberangriff-kundendaten-online-banking-app/news/108833.html" target="_blank" rel="noopener">[47]</a><a href="https://www.it-finanzmagazin.de/hanseatic-bank-cyberangriff-dienstleister-256537/" target="_blank" rel="noopener">[48]</a></sup></dd>
+          <dt>Why it matters</dt><dd><b>Agree honest holding statements before you need them.</b></dd>
+        </dl>
+      </article>
+      <article class="incident high" data-incident="ubiquiti-unifi-dec26" data-name="Ubiquiti UniFi OS critical flaws (CVE-2026-162357, Dec 2026)" id="inc-ubiquiti-unifi-dec26">
+        <div class="chips"><span class="chip sev">High</span><span class="chip">Confidence: Medium</span><span class="chip">Vulnerability · Not known to be exploited · New to this brief</span></div>
+        <h3>Ubiquiti: critical fixes for UniFi routers and firewalls</h3>
+        <p class="ctx"><b>Background:</b> Ubiquiti makes network equipment sold as UniFi, common in small offices, branches and homes. UniFi OS is the software that runs it.</p>
+        <dl>
+          <dt>What happened</dt><dd>Ubiquiti fixed ten flaws. One, rated 9.0 out of 10, can let someone already on the network skip the login. Two rated 9.6 can lead to changes in user accounts.<sup><a href="https://thehackernews.com/2026/12/ubiquiti-patches-critical.html" target="_blank" rel="noopener">[44]</a></sup></dd>
+          <dt>Status</dt><dd>No known attacks. Most devices need UniFi OS 6.1.13 or newer. Express 7 needs 5.2.18, and self-hosted UniFi OS Server needs 6.0.27.<sup><a href="https://thehackernews.com/2026/12/ubiquiti-patches-critical.html" target="_blank" rel="noopener">[44]</a></sup></dd>
+          <dt>Why it matters</dt><dd><b>Ask whether any branch, supplier or senior executive’s home office uses UniFi.</b></dd>
+        </dl>
+      </article>
+    </div>
+    <p class="meta" style="margin-top:10px">Also: India’s central bank has told banks to rehearse more than two dozen attack and fraud scenarios, Reuters reports from unnamed sources.<sup><a href="https://www.tribuneindia.com/news/business/rbi-asks-banks-to-simulate-over-two-dozen-cyberattack-scenarios-amid-rising-ai-led-threats-report" target="_blank" rel="noopener">[46]</a></sup> BNG, the Dutch councils’ bank, has begun testing a step-by-step return, but councils still cannot send payments through it.<sup><a href="https://www.rd.nl/a/bng-begint-testen-voor-herstel-diensten-na-veiligheidsincident" target="_blank" rel="noopener">[49]</a></sup> Bank of Valletta processed salaries and student grants overnight. Its app and online banking are still off.<sup><a href="https://newsbook.com.mt/en/bov-makes-further-progress-payment-processing-online-services-restored/" target="_blank" rel="noopener">[50]</a></sup> Pakistan’s cybersecurity task force met for the first time and called cybersecurity a matter of national security.<sup><a href="https://www.24newshd.tv/30-Dec-2026/pm-s-cybersecurity-task-force-holds-first-meeting" target="_blank" rel="noopener">[52]</a></sup> France’s prime minister warned that more public services will be switched off as a precaution during an “unprecedented” wave of attacks.<sup><a href="https://www.franceinfo.fr/internet/securite-sur-internet/cyberattaques/une-ampleur-et-une-intensite-sans-precedent-face-a-la-vague-de-cyberattaques-en-france-sebastien-lecornu-promet-d-accelerer-la-securisation-des-systemes-informatiques-existants-de-l-etat_8349866.html" target="_blank" rel="noopener">[51]</a></sup> Slovakia’s Government Office, which supports its prime minister, took some services offline after a cyberattack.<sup><a href="https://therecord.media/slovakia-cyberattack-government-office" target="_blank" rel="noopener">[53]</a></sup> CISA’s exploited list has not changed today.<sup><a href="https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json" target="_blank" rel="noopener">[23]</a></sup></p>
+  </div>
   <div class="update">
     <h3>Update at 7:00 am ET, 30 December</h3>
     <ul>
@@ -679,6 +732,10 @@ header .briefnav .bp.on{background:#fff;color:var(--brand)}
     <dt>iOS</dt><dd>The software that runs an iPhone.</dd>
     <dt>Crypto wallet</dt><dd>An app that holds the keys to someone’s cryptocurrency. Whoever has the keys can take the money.</dd>
     <dt>Maker-checker</dt><dd>A rule that one person enters a payment and a different person approves it.</dd>
+    <dt>Bank-enterprise direct link</dt><dd>A connection that lets a company’s own software pay straight from its bank account.</dd>
+    <dt>Remote-access gateway</dt><dd>The box that lets staff reach company systems from outside the office.</dd>
+    <dt>Session</dt><dd>The period when a system treats you as logged in. Whoever holds the session does not need the password.</dd>
+    <dt>AI agent</dt><dd>An AI program that carries out a series of steps by itself.</dd>
   </dl>
 </section>
 
@@ -726,6 +783,18 @@ header .briefnav .bp.on{background:#fff;color:var(--brand)}
     <li>BusinessToday, report on how the Bank of Maharashtra money was moved, 30 Dec 2026 <span class="tag">Secondary</span><br><a href="https://businesstoday.in/india/story/bank-of-maharashtra-scam-how-a-pune-couple-allegedly-used-500-accounts-57-banks-to-route-92-5-crore-576408-2026-12-30" target="_blank" rel="noopener">businesstoday.in/india/story/bank-of-maharashtra-scam-how-a…</a></li>
     <li>Newsbook Malta, "Central Bank steps in to help banks amid rising cyber threats", 29 Dec 2026 <span class="tag">Secondary</span><br><a href="https://newsbook.com.mt/en/central-bank-steps-in-to-help-banks-amid-rising-cyber-threats/" target="_blank" rel="noopener">newsbook.com.mt/en/central-bank-steps-in-to-help-banks-amid…</a></li>
     <li>HOL, "Oscar Health data breaches exposed data of 8.1 million people", Dec 2026 <span class="tag">Secondary</span><br><a href="https://hol.org/blog/oscar-health-data-breach" target="_blank" rel="noopener">hol.org/blog/oscar-health-data-breach</a></li>
+    <li>The Hacker News, "Hacker Exploits Critical Citrix NetScaler Flaw to Obtain 94 Unauthorized Sessions in 8 Seconds", 30 Dec 2026 <span class="tag">Secondary</span><br><a href="https://thehackernews.com/2026/12/hacker-exploits-critical-citrix.html" target="_blank" rel="noopener">thehackernews.com/2026/12/hacker-exploits-critical-citrix.h…</a></li>
+    <li>SOCRadar, research on mass exploitation of the NetScaler flaw CVE-2026-19490, Dec 2026 <span class="tag">Primary</span><br><a href="https://socradar.io/blog/cve-2026-19490-netscaler-mass-exploitation/" target="_blank" rel="noopener">socradar.io/blog/cve-2026-19490-netscaler-mass-exploitation</a></li>
+    <li>The Hacker News, "Ubiquiti Patches Critical Authentication Bypass Flaw in UniFi Routers, Gateways, and Firewalls", 30 Dec 2026 <span class="tag">Secondary</span><br><a href="https://thehackernews.com/2026/12/ubiquiti-patches-critical.html" target="_blank" rel="noopener">thehackernews.com/2026/12/ubiquiti-patches-critical.html</a></li>
+    <li>Reuters via KRRO, "Chinese banks tighten payment controls after AI-powered cyberattacks, sources say", 30 Dec 2026 <span class="tag">Secondary</span><br><a href="https://krro.com/2026/12/30/chinese-banks-tighten-payment-controls-after-ai-powered-cyberattacks-sources-say/" target="_blank" rel="noopener">krro.com/2026/12/30/chinese-banks-tighten-payment-controls-…</a></li>
+    <li>ANI via The Tribune, "RBI asks banks to simulate over two dozen cyberattack scenarios amid rising AI-led threats: Report" (citing Reuters), 30 Dec 2026 <span class="tag">Secondary</span><br><a href="https://www.tribuneindia.com/news/business/rbi-asks-banks-to-simulate-over-two-dozen-cyberattack-scenarios-amid-rising-ai-led-threats-report" target="_blank" rel="noopener">tribuneindia.com/news/business/rbi-asks-banks-to-simulate-o…</a></li>
+    <li>teltarif.de, "Hanseatic Bank bestätigt Cyberangriff: Kundendaten betroffen" (in German), 30 Dec 2026 <span class="tag">Secondary</span><br><a href="https://www.teltarif.de/hanseatic-bank-cyberangriff-kundendaten-online-banking-app/news/108833.html" target="_blank" rel="noopener">teltarif.de/hanseatic-bank-cyberangriff-kundendaten-online-…</a></li>
+    <li>IT Finanzmagazin, "Hanseatic Bank bestätigt Cyberangriff über Dienstleister" (in German), Dec 2026 <span class="tag">Secondary</span><br><a href="https://www.it-finanzmagazin.de/hanseatic-bank-cyberangriff-dienstleister-256537/" target="_blank" rel="noopener">it-finanzmagazin.de/hanseatic-bank-cyberangriff-dienstleist…</a></li>
+    <li>Reformatorisch Dagblad, "BNG begint testen voor herstel diensten na veiligheidsincident" (in Dutch), 30 Dec 2026 <span class="tag">Secondary</span><br><a href="https://www.rd.nl/a/bng-begint-testen-voor-herstel-diensten-na-veiligheidsincident" target="_blank" rel="noopener">rd.nl/a/bng-begint-testen-voor-herstel-diensten-na-veilighe…</a></li>
+    <li>Newsbook Malta, report on Bank of Valletta’s payment processing and services, 30 Dec 2026 <span class="tag">Secondary</span><br><a href="https://newsbook.com.mt/en/bov-makes-further-progress-payment-processing-online-services-restored/" target="_blank" rel="noopener">newsbook.com.mt/en/bov-makes-further-progress-payment-proce…</a></li>
+    <li>Franceinfo, report on the French prime minister’s statement on cyberattacks (in French), 30 Dec 2026 <span class="tag">Secondary</span><br><a href="https://www.franceinfo.fr/internet/securite-sur-internet/cyberattaques/une-ampleur-et-une-intensite-sans-precedent-face-a-la-vague-de-cyberattaques-en-france-sebastien-lecornu-promet-d-accelerer-la-securisation-des-systemes-informatiques-existants-de-l-etat_8349866.html" target="_blank" rel="noopener">franceinfo.fr/internet/securite-sur-internet/cyberattaques/…</a></li>
+    <li>24News HD, "PM’s cybersecurity task force holds first meeting", 30 Dec 2026 <span class="tag">Secondary</span><br><a href="https://www.24newshd.tv/30-Dec-2026/pm-s-cybersecurity-task-force-holds-first-meeting" target="_blank" rel="noopener">24newshd.tv/30-Dec-2026/pm-s-cybersecurity-task-force-holds…</a></li>
+    <li>The Record, "Slovakia confirms cyberattack on government systems", 30 Dec 2026 <span class="tag">Secondary</span><br><a href="https://therecord.media/slovakia-cyberattack-government-office" target="_blank" rel="noopener">therecord.media/slovakia-cyberattack-government-office</a></li>
   </ol>
   <p class="meta" style="margin-top:10px">Automated open-source intelligence; verify before acting.</p>
 </section>
