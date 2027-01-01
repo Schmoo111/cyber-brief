@@ -301,7 +301,7 @@ header .briefnav .bp.on{background:#fff;color:var(--brand)}
   <span class="eyebrow">Daily threat intelligence · Global banking</span>
   <h1>Cyber Brief</h1>
   <p class="dateline">Friday 1 January 2027 · Edition 45</p>
-  <div class="meta headmeta">Compiled ~05:50 UTC; covers roughly 31 Dec–1 Jan. <details class="more"><summary>More</summary><p>Built from live web search. Technical terms are explained in the glossary at the end.</p></details></div>
+  <div class="meta headmeta">Compiled ~05:50 UTC; covers roughly 31 Dec–1 Jan. <details class="more"><summary>More</summary><p>Built from live web search. Technical terms are explained in the glossary at the end. · Updated 7:00 am ET</p></details></div>
 <nav class="briefnav" aria-label="Briefs"><span class="bp on" aria-current="page">Cyber</span><a class="bp" href="https://ai.availabiliti.com/" target="_blank" rel="noopener">AI</a><a class="bp" href="https://pqc.availabiliti.com/" target="_blank" rel="noopener">PQC</a></nav></header>
 <div class="player" role="region" aria-label="Audio briefing" data-date="2027-01-01" data-base="../" data-voices="emma,boss" data-voice="emma">
   <div class="lbl"><strong>Listen to the brief</strong><span id="dur">Spoken summary</span></div>
@@ -348,6 +348,53 @@ header .briefnav .bp.on{background:#fff;color:var(--brand)}
 })();
 </script>
 
+<section class="latest">
+  <h2>Latest updates</h2>
+  <div class="update">
+    <h3>Update at 7:00 am ET, 1 January</h3>
+    <ul>
+      <li><strong>Foxit, which makes PDF software for businesses, says attackers stole some customers’ keys.</strong> They were used to sign in to Microsoft staff login systems. Customers must cancel the keys themselves.<sup><a href="https://www.foxit.com/support/security-advisories/" target="_blank" rel="noopener">[28]</a><a href="https://thehackernews.com/2027/01/foxit-confirms-admin-console-breach.html" target="_blank" rel="noopener">[29]</a></sup></li>
+      <li><strong>Pexip has published two critical flaws in its video-meeting servers.</strong> We found no reports of attacks.<sup><a href="https://docs.pexip.com/admin/security_bulletins.htm" target="_blank" rel="noopener">[30]</a></sup></li>
+      <li><strong>Banks in the West African Monetary Union must now report a major cyber incident within 10 hours.</strong> The rule starts today. A fuller report is due 72 hours after that first notice.<sup><a href="https://www.ecofinagency.com/news-finances/0412-61523-wamu-new-banking-cybersecurity-rules-take-effect-in-january-2027" target="_blank" rel="noopener">[35]</a></sup></li>
+      <li><strong>Virginia has declared a state of emergency over cyberattacks on its agencies.</strong><sup><a href="https://www.governor.virginia.gov/newsroom/news-releases/2026/december-releases/name-1131771-en.html" target="_blank" rel="noopener">[34]</a></sup></li>
+    </ul>
+    <div class="incidents">
+      <article class="incident high" data-incident="foxit-dec26" data-name="Foxit Admin Console breach (Microsoft Entra keys stolen)" id="inc-foxit-dec26">
+        <div class="chips"><span class="chip sev">High</span><span class="chip">Confidence: High</span><span class="chip">Software supplier · Stolen keys · New to this brief</span></div>
+        <h3>Foxit: stolen keys used against 100 organisations in 16 minutes</h3>
+        <p class="ctx"><b>Background:</b> Foxit makes PDF software that many companies use instead of Adobe’s. Its Admin Console is where IT teams manage staff accounts. It can hold a “client secret”: a password that lets one program sign in to another, here Microsoft’s staff login system, Entra ID.</p>
+        <dl>
+          <dt>What happened</dt><dd>Attackers used a flaw that let them cross from one Foxit customer’s account into others. They took some customers’ settings and keys. The first signs date back to 24 November.<sup><a href="https://www.foxit.com/support/security-advisories/" target="_blank" rel="noopener">[28]</a></sup></dd>
+          <dt>How the keys were used</dt><dd>On 31 December, one internet address tried them on Foxit’s connections at 100 organisations. Not every key still worked. Huntress, a security company, counted 591 sign-ins in 16 minutes.<sup><a href="https://thehackernews.com/2027/01/foxit-confirms-admin-console-breach.html" target="_blank" rel="noopener">[29]</a></sup> Lists of staff and groups are the likeliest data exposed. Where a key had wider rights, more could be.<sup><a href="https://www.foxit.com/support/security-advisories/" target="_blank" rel="noopener">[28]</a><a href="https://thehackernews.com/2027/01/foxit-confirms-admin-console-breach.html" target="_blank" rel="noopener">[29]</a></sup></dd>
+          <dt>Status</dt><dd>Foxit has closed the flaw, but that does not cancel stolen keys. It does not yet know how many customers are affected, or what else was taken.<sup><a href="https://www.foxit.com/support/security-advisories/" target="_blank" rel="noopener">[28]</a></sup></dd>
+          <dt>Why it matters</dt><dd><b>Ask today whether your bank, or any supplier, links Foxit to Microsoft. If so, delete the key, pause the link, and save the sign-in records.</b></dd>
+        </dl>
+      </article>
+      <article class="incident med" data-incident="pexip-dec26" data-name="Pexip Infinity critical flaws (CVE-2026-156884, CVE-2026-138585)" id="inc-pexip-dec26">
+        <div class="chips"><span class="chip sev">Medium</span><span class="chip">Confidence: High</span><span class="chip">Newly disclosed · Video meetings · New to this brief</span></div>
+        <h3>Pexip: two critical flaws in private video-meeting servers</h3>
+        <p class="ctx"><b>Background:</b> Pexip Infinity is video-meeting software that organisations can run on their own servers, often because they want to keep calls private.</p>
+        <dl>
+          <dt>What happened</dt><dd>Pexip has published two critical flaws. A stranger could crash a meeting server over the network, and possibly run their own commands on it with limited rights.<sup><a href="https://docs.pexip.com/admin/security_bulletins.htm" target="_blank" rel="noopener">[30]</a></sup></dd>
+          <dt>Status</dt><dd>We found no reports of attacks. There is no workaround: upgrade to version 42.2 or newer, which also fixes a third, less serious flaw.<sup><a href="https://docs.pexip.com/admin/security_bulletins.htm" target="_blank" rel="noopener">[30]</a></sup></dd>
+          <dt>Why it matters</dt><dd><b>Check whether your bank runs its own, and upgrade it.</b></dd>
+        </dl>
+      </article>
+      <article class="incident med" data-incident="anthropic-sift-dec26" data-name="Anthropic shared Claude chat titles with fraud vendor Sift" id="inc-anthropic-sift-dec26">
+        <div class="chips"><span class="chip sev">Medium</span><span class="chip">Confidence: High</span><span class="chip">AI supplier · Accidental sharing · New to this brief</span></div>
+        <h3>Anthropic: chat titles were sent to an outside company by mistake</h3>
+        <p class="ctx"><b>Background:</b> Anthropic makes the Claude AI assistant. Sift is a company it uses to spot fake accounts and fraud. Chat titles can repeat words from a user’s question.</p>
+        <dl>
+          <dt>What happened</dt><dd>Anthropic says it unintentionally sent Sift the titles of chats, projects and documents made in Claude on the web and desktop, on all plans, from June 2024 to December 2026. Some page addresses and, in limited cases, phone locations were also sent.<sup><a href="https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider" target="_blank" rel="noopener">[31]</a></sup></dd>
+          <dt>Not shared</dt><dd>Full conversations. Direct connections to Claude through its API, or through Amazon, Google or Microsoft’s cloud services, were not affected.<sup><a href="https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider" target="_blank" rel="noopener">[31]</a></sup></dd>
+          <dt>Status</dt><dd>Anthropic says it is fixing this for all users, and Sift is deleting the data.<sup><a href="https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider" target="_blank" rel="noopener">[31]</a><a href="https://thehackernews.com/2027/01/anthropic-admits-sharing-claude-chat.html" target="_blank" rel="noopener">[32]</a></sup></dd>
+          <dt>Why it matters</dt><dd>A title can reveal a deal or client name. <b>If staff use Claude, have them update the phone app and restart the desktop app, and ask Anthropic what was sent from your account.</b></dd>
+        </dl>
+      </article>
+    </div>
+    <p><b>Also:</b> Ubeeo, a Dutch supplier of job application software with more than 250 clients, was broken into and assumes data was stolen. We saw no bank named.<sup><a href="https://nltimes.nl/2027/01/01/shinyhunters-claims-recruitment-platform-hack-affecting-thousands-dutch-applicants" target="_blank" rel="noopener">[33]</a></sup> France’s tax website is closed as a precaution until Monday 4 January, the tax authority says.<sup><a href="https://www.ici.fr/infos/faits-divers-justice/cyberattaques-le-site-des-impots-suspendu-jusqu-au-4-janvier-le-traitement-des-permis-de-conduire-egalement-touche-6626586" target="_blank" rel="noopener">[37]</a></sup> Another report says Tuesday 5 January.<sup><a href="https://therecord.media/france-cyberattacks-website-offline" target="_blank" rel="noopener">[38]</a></sup> Ripio, a Latin American cryptocurrency exchange, told Argentina’s regulator that an intruder reached its internal systems and cloud accounts. It says balances are intact, but has not settled whether personal data was seen.<sup><a href="https://crypto.news/ripio-hack-cloud-accounts-customer-data" target="_blank" rel="noopener">[36]</a></sup></p>
+  </div>
+</section>
 <section>
   <h2><span class="n">1</span>Top line</h2>
   <ul>
@@ -614,6 +661,10 @@ header .briefnav .bp.on{background:#fff;color:var(--brand)}
     <dt>Cloud service</dt><dd>Software or storage run on a supplier’s computers and reached over the internet.</dd>
     <dt>Unverified</dt><dd>A claim made by one source, or by an attacker, that nobody independent has confirmed.</dd>
     <dt>Locked Folder / Hidden album</dt><dd>A part of your photos app that opens only with your face, fingerprint or passcode.</dd>
+    <dt>Microsoft Entra ID</dt><dd>Microsoft’s system for managing staff logins, used by Microsoft 365.</dd>
+    <dt>Client secret</dt><dd>A password that lets one program sign in to another.</dd>
+    <dt>Admin console</dt><dd>The control page where an IT team manages a product’s users and settings.</dd>
+    <dt>Workaround</dt><dd>A temporary way to reduce a risk when you cannot install the fix.</dd>
   </dl>
 </section>
 
@@ -647,6 +698,17 @@ header .briefnav .bp.on{background:#fff;color:var(--brand)}
     <li>Apple, "Hide photos and videos on Apple devices", checked 1 Jan 2027 <span class="tag">Primary</span><br><a href="https://support.apple.com/en-gb/guide/personal-safety/ipsb4de8251c/web" target="_blank" rel="noopener">support.apple.com/en-gb/guide/personal-safety/ipsb4de8251c/…</a></li>
     <li>Google Photos Help, Locked Folder on Android, checked 1 Jan 2027 <span class="tag">Primary</span><br><a href="https://support.google.com/photos/answer/10694388?hl=en&amp;co=GENIE.Platform%3DAndroid" target="_blank" rel="noopener">support.google.com/photos/answer/10694388?hl=en&amp;co=GENIE.Pl…</a></li>
     <li>Google Photos Help, Locked Folder on iPhone and iPad, checked 1 Jan 2027 <span class="tag">Primary</span><br><a href="https://support.google.com/photos/answer/10694388?hl=en&amp;co=GENIE.Platform%3DiOS" target="_blank" rel="noopener">support.google.com/photos/answer/10694388?hl=en&amp;co=GENIE.Pl…</a></li>
+    <li>Foxit, security advisories: Admin Console incident, 31 Dec 2026 <span class="tag">Primary</span><br><a href="https://www.foxit.com/support/security-advisories/" target="_blank" rel="noopener">foxit.com/support/security-advisories</a></li>
+    <li>The Hacker News, "Foxit Confirms Admin Console Breach, Urges Microsoft Entra Users to Revoke App Secrets", 1 Jan 2027 <span class="tag">Secondary</span><br><a href="https://thehackernews.com/2027/01/foxit-confirms-admin-console-breach.html" target="_blank" rel="noopener">thehackernews.com/2027/01/foxit-confirms-admin-console-brea…</a></li>
+    <li>Pexip, security bulletins, Dec 2026, checked 1 Jan 2027 <span class="tag">Primary</span><br><a href="https://docs.pexip.com/admin/security_bulletins.htm" target="_blank" rel="noopener">docs.pexip.com/admin/security_bulletins.htm</a></li>
+    <li>Anthropic, "Chat titles and location data erroneously shared with our fraud prevention provider", checked 1 Jan 2027 <span class="tag">Primary</span><br><a href="https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider" target="_blank" rel="noopener">support.claude.com/en/articles/19350237-chat-titles-and-loc…</a></li>
+    <li>The Hacker News, "Anthropic Admits Sharing Claude Chat Titles With Fraud Detection Firm for 2.5 Years", 1 Jan 2027 <span class="tag">Secondary</span><br><a href="https://thehackernews.com/2027/01/anthropic-admits-sharing-claude-chat.html" target="_blank" rel="noopener">thehackernews.com/2027/01/anthropic-admits-sharing-claude-c…</a></li>
+    <li>NL Times, "ShinyHunters claims recruitment platform hack affecting thousands of Dutch applicants", 1 Jan 2027 <span class="tag">Secondary</span><br><a href="https://nltimes.nl/2027/01/01/shinyhunters-claims-recruitment-platform-hack-affecting-thousands-dutch-applicants" target="_blank" rel="noopener">nltimes.nl/2027/01/01/shinyhunters-claims-recruitment-platf…</a></li>
+    <li>Governor of Virginia, "Governor Spanberger Declares State of Emergency Over Escalating Cyber Threats", 31 Dec 2026 <span class="tag">Primary</span><br><a href="https://www.governor.virginia.gov/newsroom/news-releases/2026/december-releases/name-1131771-en.html" target="_blank" rel="noopener">governor.virginia.gov/newsroom/news-releases/2026/december-…</a></li>
+    <li>Ecofin Agency, "WAMU: New Banking Cybersecurity Rules Take Effect in January 2027", 4 Dec 2026 <span class="tag">Secondary</span><br><a href="https://www.ecofinagency.com/news-finances/0412-61523-wamu-new-banking-cybersecurity-rules-take-effect-in-january-2027" target="_blank" rel="noopener">ecofinagency.com/news-finances/0412-61523-wamu-new-banking-…</a></li>
+    <li>crypto.news, report on the Ripio intrusion and its regulatory filings, checked 1 Jan 2027 <span class="tag">Secondary</span><br><a href="https://crypto.news/ripio-hack-cloud-accounts-customer-data" target="_blank" rel="noopener">crypto.news/ripio-hack-cloud-accounts-customer-data</a></li>
+    <li>ICI, report on the French tax website closure (in French), 31 Dec 2026 <span class="tag">Secondary</span><br><a href="https://www.ici.fr/infos/faits-divers-justice/cyberattaques-le-site-des-impots-suspendu-jusqu-au-4-janvier-le-traitement-des-permis-de-conduire-egalement-touche-6626586" target="_blank" rel="noopener">ici.fr/infos/faits-divers-justice/cyberattaques-le-site-des…</a></li>
+    <li>The Record, "France pulls the plug on state websites amid 'unprecedented' hacks", 31 Dec 2026 <span class="tag">Secondary</span><br><a href="https://therecord.media/france-cyberattacks-website-offline" target="_blank" rel="noopener">therecord.media/france-cyberattacks-website-offline</a></li>
   </ol>
   <p class="meta" style="margin-top:10px">Automated open-source intelligence; verify before acting.</p>
 </section>
