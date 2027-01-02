@@ -292,6 +292,12 @@ header .briefnav a.bp:hover{background:rgba(255,255,255,.22)}
 header .briefnav .bp.on{background:#fff;color:var(--brand)}
 @media (max-width:420px){header .briefnav{top:8px;right:8px}header .briefnav .bp{padding:4px 8px;font-size:10px;letter-spacing:.04em}}
 
+header .langsw{align-self:flex-start;display:inline-flex;gap:3px;margin-top:8px;padding:3px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.24);position:relative;z-index:1}
+header .langsw .ls{font:600 12px var(--body);line-height:1.3;padding:5px 12px;border-radius:999px;color:var(--on-brand);text-decoration:none}
+header .langsw a.ls:hover{background:rgba(255,255,255,.22)}
+header .langsw .ls.on{background:#fff;color:var(--brand)}
+header .langsw .ls.off{opacity:.45;cursor:not-allowed}
+
 </style>
 </head>
 <body>
@@ -302,7 +308,7 @@ header .briefnav .bp.on{background:#fff;color:var(--brand)}
   <h1>Cyber Brief</h1>
   <p class="dateline">Thursday 26 November 2026 · Edition 9</p>
   <div class="meta headmeta">Compiled ~05:55 UTC; covers roughly 25–26 Nov. <details class="more"><summary>More</summary><p>Built from live web search. Technical terms are explained in the glossary at the end.</p></details></div>
-<nav class="briefnav" aria-label="Briefs"><span class="bp on" aria-current="page">Cyber</span><a class="bp" href="https://ai.availabiliti.com/" target="_blank" rel="noopener">AI</a><a class="bp" href="https://pqc.availabiliti.com/" target="_blank" rel="noopener">PQC</a></nav></header>
+<div class="langsw" role="group" aria-label="Language / Taal"><span class="ls on" aria-current="true" lang="en">English</span><span class="ls off" aria-disabled="true" title="Geen Nederlandse versie voor deze dag" lang="nl">Nederlands</span></div><nav class="briefnav" aria-label="Briefs"><span class="bp on" aria-current="page">Cyber</span><a class="bp" href="https://ai.availabiliti.com/" target="_blank" rel="noopener">AI</a><a class="bp" href="https://pqc.availabiliti.com/" target="_blank" rel="noopener">PQC</a></nav></header>
 <div class="player" role="region" aria-label="Audio briefing" data-date="2026-11-26" data-base="../" data-voices="emma" data-voice="emma">
   <div class="lbl"><strong>Listen to the brief</strong><span id="dur">Spoken summary</span></div>
   <button type="button" class="rate" id="rate" aria-label="Playback speed, 1 times">1×</button>
@@ -668,7 +674,7 @@ header .briefnav .bp.on{background:#fff;color:var(--brand)}
   document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="#"]');if(a)setTimeout(reveal,120);});
   setTimeout(reveal,150);
 })();
-</script>
+</script><script>document.addEventListener('click',function(e){var l=e.target.closest&&e.target.closest('.langsw a[data-lang]');if(l){try{localStorage.setItem('cyberbrief-lang',l.getAttribute('data-lang'));}catch(x){}}});</script>
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){});
   /* Save every brief for offline reading each time the app opens online; on Android also refresh in the background. */
   navigator.serviceWorker.ready.then(function(reg){
